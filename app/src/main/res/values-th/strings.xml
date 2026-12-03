@@ -173,4 +173,40 @@
     <string name="bedtime_time_format_pm">%1$d:%2$02d PM</string>
     <string name="bedtime_time_format_am">%1$d:%2$02d AM</string>
     <string name="next_break_bedtime_bullet">• พักครั้งต่อไป: เข้านอนเวลา %1$s</string>
+
+    <!-- Brand, UI Actions & Onboarding -->
+    <string name="splash_brand_minimal">MINIMAL</string>
+    <string name="splash_brand_tv">TV</string>
+    <string name="btn_reset_filters">แสดงแอปทั้งหมด</string>
+    <string name="btn_dismiss">ปิด</string>
+    <string name="btn_replay_onboarding">เปิดคู่มือการตั้งค่าอีกครั้ง</string>
+    <string name="btn_confirm">ยืนยัน</string>
+    <string name="pin_masked_char">•</string>
+    <string name="onboarding_step_indicator">ขั้นตอนที่ %1$d จาก %2$d</string>
+    <string name="onboarding_btn_skip">ข้าม</string>
+    <string name="onboarding_btn_back">ย้อนกลับ</string>
+    <string name="onboarding_btn_next">ดำเนินการต่อ</string>
+    <string name="onboarding_btn_finish">เริ่มใช้งาน Launcher</string>
+    <string name="onboarding_welcome_title">ยินดีต้อนรับสู่ Minimal TV Launcher</string>
+    <string name="onboarding_welcome_desc">หน้าจอหลักที่เรียบง่ายและไร้โฆษณาสำหรับ Android TV และครอบครัว จัดวางแอปโปรดให้เข้าถึงง่ายโดยไม่รกตา</string>
+    <string name="onboarding_feature_clean_title">ตารางแอปสะอาดตาสำหรับห้องนั่งเล่น</string>
+    <string name="onboarding_feature_clean_desc">ควบคุมด้วยรีโมตได้รวดเร็ว พร้อมหมวดหมู่อัจฉริยะและค้นหาทันใจ</string>
+    <string name="onboarding_feature_guard_title">ระบบควบคุมโดยผู้ปกครองในตัว</string>
+    <string name="onboarding_feature_guard_desc">ล็อกแอป จำกัดเวลาหน้าจอรายวัน และตั้งเวลานอนได้ง่ายๆ</string>
+    <string name="onboarding_feature_privacy_title">ออฟไลน์ 100% และเป็นส่วนตัว</string>
+    <string name="onboarding_feature_privacy_desc">ไม่มีโฆษณา ไม่ต้องใช้บัญชี และไม่เก็บข้อมูลส่งออกภายนอก</string>
+    <string name="onboarding_disclosure_title">แจ้งเตือนการดูแลโดยผู้ปกครอง</string>
+    <string name="onboarding_disclosure_desc">แอปนี้มีเครื่องมือดูแลบนอุปกรณ์ที่ออกแบบมาสำหรับผู้ปกครองโดยเฉพาะ เพื่อบริหารจัดการการรับชมทีวีของเด็ก:</string>
+    <string name="onboarding_disclosure_point_1">บันทึกเวลาหน้าจอรายวันและประวัติการเปิดแอปภายในเครื่องทีวีนี้เท่านั้น</string>
+    <string name="onboarding_disclosure_point_2">ข้อมูลทั้งหมดจะอยู่บนอุปกรณ์ของคุณเท่านั้นและจะไม่ถูกส่งไปยังเซิร์ฟเวอร์ภายนอก</string>
+    <string name="onboarding_disclosure_point_3">สถานะการดูแลจะแสดงให้เห็นชัดเจนบนหน้าจอหลักเสมอโดยไม่ซ่อนเร้น</string>
+    <string name="onboarding_disclosure_consent">ฉันเข้าใจและดำเนินการต่อในฐานะผู้ปกครอง</string>
+    <string name="onboarding_setup_title">ปรับแต่งห้องนั่งเล่นของคุณ</string>
+    <string name="onboarding_setup_desc">เลือกธีมแสงและขีดจำกัดเวลาหน้าจอรายวันที่ต้องการ คุณสามารถปรับเปลี่ยนได้ทุกเมื่อในการตั้งค่าผู้ปกครอง</string>
+    <string name="onboarding_theme_section">ธีมห้องนั่งเล่น</string>
+    <string name="onboarding_limit_section">เวลาหน้าจอที่อนุญาตรายวัน</string>
+    <string name="onboarding_pin_title">ปกป้องการตั้งค่าด้วยรหัส PIN</string>
+    <string name="onboarding_pin_desc">ตั้งรหัส PIN ผู้ปกครอง 4 หลักตอนนี้ หรือเว้นว่างไว้เพื่อใช้รหัสเริ่มต้น (0000)</string>
+    <string name="onboarding_pin_default_note">รหัส PIN เริ่มต้น: 0000</string>
+    <string name="onboarding_pin_custom_ready">รหัส PIN 4 หลักที่กำหนดเองพร้อมใช้งาน</string>
 </resources>

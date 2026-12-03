@@ -15,6 +15,13 @@ class LauncherRepository(
     private val context: Context,
     private val dao: LauncherDao
 ) {
+    companion object {
+        const val INITIAL_PROMPT_LAUNCH_THRESHOLD = 30
+        const val PROMPT_SNOOZE_LAUNCHES = 50
+        const val POST_RATE_SHARE_DELAY_LAUNCHES = 40
+        const val MIN_PROMPT_COOLDOWN_MS = 14L * 24 * 60 * 60 * 1000 // 14 days
+    }
+
     val settingsFlow: Flow<ParentalSettings?> = dao.getSettingsFlow()
     val restrictionsFlow: Flow<List<AppRestriction>> = dao.getAllAppRestrictionsFlow()
     val recentLogsFlow: Flow<List<LaunchLog>> = dao.getRecentLogsFlow()
@@ -22,10 +29,14 @@ class LauncherRepository(
     suspend fun getSettings(): ParentalSettings {
         val existing = dao.getSettings()
         if (existing == null) {
+            val now = System.currentTimeMillis()
             val defaultSettings = ParentalSettings(
                 profileName = context.getString(R.string.default_profile_name),
                 pin = "0000",
-                lastActiveDate = getCurrentDateString()
+                lastActiveDate = getCurrentDateString(),
+                nextPromptLaunchThreshold = INITIAL_PROMPT_LAUNCH_THRESHOLD,
+                hasCompletedOnboarding = false,
+                lastPromptTimestampMs = now
             )
             dao.saveSettings(defaultSettings)
             return defaultSettings
@@ -62,31 +73,85 @@ class LauncherRepository(
         dao.saveSettings(settings.copy(appLaunchCount = settings.appLaunchCount + 1))
     }
 
+    suspend fun completeOnboarding(
+        themeMode: String,
+        dailyLimitMinutes: Int,
+        customPin: String? = null
+    ) {
+        val settings = getSettings()
+        val updatedPin = if (!customPin.isNullOrBlank() && customPin.length == 4) customPin else settings.pin
+        dao.saveSettings(
+            settings.copy(
+                themeMode = themeMode,
+                dailyLimitMinutes = dailyLimitMinutes,
+                pin = updatedPin,
+                hasCompletedOnboarding = true,
+                lastActiveTimestamp = System.currentTimeMillis()
+            )
+        )
+    }
+
     suspend fun setHasRatedApp(rated: Boolean) {
         val settings = getSettings()
-        dao.saveSettings(settings.copy(hasRatedApp = rated, hasDismissedRatingPrompt = rated))
+        val now = System.currentTimeMillis()
+        dao.saveSettings(
+            settings.copy(
+                hasRatedApp = rated,
+                hasDismissedRatingPrompt = rated,
+                lastPromptTimestampMs = now,
+                nextPromptLaunchThreshold = settings.appLaunchCount + POST_RATE_SHARE_DELAY_LAUNCHES
+            )
+        )
     }
 
     suspend fun setHasSharedApp(shared: Boolean) {
         val settings = getSettings()
-        dao.saveSettings(settings.copy(hasSharedApp = shared, hasDismissedSharePrompt = shared))
+        dao.saveSettings(
+            settings.copy(
+                hasSharedApp = shared,
+                hasDismissedSharePrompt = shared,
+                lastPromptTimestampMs = System.currentTimeMillis()
+            )
+        )
     }
 
     suspend fun dismissRatingPrompt(permanent: Boolean) {
         val settings = getSettings()
+        val now = System.currentTimeMillis()
         if (permanent) {
-            dao.saveSettings(settings.copy(hasDismissedRatingPrompt = true))
+            dao.saveSettings(
+                settings.copy(
+                    hasDismissedRatingPrompt = true,
+                    lastPromptTimestampMs = now
+                )
+            )
         } else {
-            dao.saveSettings(settings.copy(nextPromptLaunchThreshold = settings.appLaunchCount + 10))
+            dao.saveSettings(
+                settings.copy(
+                    nextPromptLaunchThreshold = settings.appLaunchCount + PROMPT_SNOOZE_LAUNCHES,
+                    lastPromptTimestampMs = now
+                )
+            )
         }
     }
 
     suspend fun dismissSharePrompt(permanent: Boolean) {
         val settings = getSettings()
+        val now = System.currentTimeMillis()
         if (permanent) {
-            dao.saveSettings(settings.copy(hasDismissedSharePrompt = true))
+            dao.saveSettings(
+                settings.copy(
+                    hasDismissedSharePrompt = true,
+                    lastPromptTimestampMs = now
+                )
+            )
         } else {
-            dao.saveSettings(settings.copy(nextPromptLaunchThreshold = settings.appLaunchCount + 10))
+            dao.saveSettings(
+                settings.copy(
+                    nextPromptLaunchThreshold = settings.appLaunchCount + PROMPT_SNOOZE_LAUNCHES,
+                    lastPromptTimestampMs = now
+                )
+            )
         }
     }
 

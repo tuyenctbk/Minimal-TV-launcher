@@ -173,4 +173,40 @@
     <string name="bedtime_time_format_pm">%1$d:%2$02d PM</string>
     <string name="bedtime_time_format_am">%1$d:%2$02d AM</string>
     <string name="next_break_bedtime_bullet">• Rehat Seterusnya: Waktu Tidur pada %1$s</string>
+
+    <!-- Brand, UI Actions & Onboarding -->
+    <string name="splash_brand_minimal">MINIMAL</string>
+    <string name="splash_brand_tv">TV</string>
+    <string name="btn_reset_filters">Papar Semua Aplikasi</string>
+    <string name="btn_dismiss">Tutup</string>
+    <string name="btn_replay_onboarding">Ulang Panduan Persediaan</string>
+    <string name="btn_confirm">Sahkan</string>
+    <string name="pin_masked_char">•</string>
+    <string name="onboarding_step_indicator">Langkah %1$d daripada %2$d</string>
+    <string name="onboarding_btn_skip">Langkau</string>
+    <string name="onboarding_btn_back">Kembali</string>
+    <string name="onboarding_btn_next">Teruskan</string>
+    <string name="onboarding_btn_finish">Mula Gunakan Pelancar</string>
+    <string name="onboarding_welcome_title">Selamat Datang ke Minimal TV Launcher</string>
+    <string name="onboarding_welcome_desc">Skrin utama yang tenang dan bebas iklan dibina untuk Android TV dan keluarga. Pastikan aplikasi kegemaran sentiasa kemas di hadapan.</string>
+    <string name="onboarding_feature_clean_title">Grid Ruang Tamu Kemas</string>
+    <string name="onboarding_feature_clean_desc">Navigasi alat kawalan jauh pantas dengan kategori pintar dan carian segera.</string>
+    <string name="onboarding_feature_guard_title">Kawalan Ibu Bapa Terbina</string>
+    <string name="onboarding_feature_guard_desc">Kunci aplikasi, tetapkan had masa skrin harian dan jadual waktu tidur.</string>
+    <string name="onboarding_feature_privacy_title">100% Luar Talian &amp; Peribadi</string>
+    <string name="onboarding_feature_privacy_desc">Tiada iklan, tiada akaun dan tiada pengumpulan data luaran.</string>
+    <string name="onboarding_disclosure_title">Notis Pengawasan Ibu Bapa</string>
+    <string name="onboarding_disclosure_desc">Aplikasi ini menyertakan alat pemantauan ibu bapa pada peranti khusus untuk ibu bapa dan penjaga mengurus tontonan TV kanak-kanak:</string>
+    <string name="onboarding_disclosure_point_1">Menjejak masa skrin harian dan sejarah pelancaran aplikasi secara setempat pada TV ini.</string>
+    <string name="onboarding_disclosure_point_2">Semua data kekal pada peranti anda dan tidak pernah dihantar ke pelayan luar.</string>
+    <string name="onboarding_disclosure_point_3">Status pengawasan sentiasa dipaparkan dengan jelas pada skrin utama — tidak pernah disembunyikan.</string>
+    <string name="onboarding_disclosure_consent">Saya faham dan meneruskan sebagai ibu bapa/penjaga</string>
+    <string name="onboarding_setup_title">Peribadikan Ruang Tamu Anda</string>
+    <string name="onboarding_setup_desc">Pilih tema pencahayaan dan had masa skrin harian pilihan anda. Anda boleh mengubahnya bila-bila masa dalam Tetapan Ibu Bapa.</string>
+    <string name="onboarding_theme_section">Tema Ruang Tamu</string>
+    <string name="onboarding_limit_section">Had Masa Skrin Harian</string>
+    <string name="onboarding_pin_title">Lindungi Tetapan dengan PIN</string>
+    <string name="onboarding_pin_desc">Masukkan PIN ibu bapa 4 digit tersuai sekarang, atau biarkan kosong untuk PIN lalai (0000).</string>
+    <string name="onboarding_pin_default_note">PIN lalai: 0000</string>
+    <string name="onboarding_pin_custom_ready">PIN 4 digit tersuai sedia</string>
 </resources>

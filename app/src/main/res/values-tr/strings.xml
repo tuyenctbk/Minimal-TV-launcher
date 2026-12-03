@@ -173,4 +173,40 @@
     <string name="bedtime_time_format_pm">%1$d:%2$02d ÖS</string>
     <string name="bedtime_time_format_am">%1$d:%2$02d ÖÖ</string>
     <string name="next_break_bedtime_bullet">• Sonraki Mola: Uyku Vakti %1$s</string>
+
+    <!-- Brand, UI Actions & Onboarding -->
+    <string name="splash_brand_minimal">MINIMAL</string>
+    <string name="splash_brand_tv">TV</string>
+    <string name="btn_reset_filters">Tüm Uygulamaları Göster</string>
+    <string name="btn_dismiss">Kapat</string>
+    <string name="btn_replay_onboarding">Kurulum Rehberini Tekrar Oynat</string>
+    <string name="btn_confirm">Onayla</string>
+    <string name="pin_masked_char">•</string>
+    <string name="onboarding_step_indicator">Adım %1$d / %2$d</string>
+    <string name="onboarding_btn_skip">Atla</string>
+    <string name="onboarding_btn_back">Geri</string>
+    <string name="onboarding_btn_next">Devam Et</string>
+    <string name="onboarding_btn_finish">Başlatıcıyı Kullanmaya Başla</string>
+    <string name="onboarding_welcome_title">Minimal TV Launcher\'a Hoş Geldiniz</string>
+    <string name="onboarding_welcome_desc">Android TV ve aileler için tasarlanmış sakin, reklamsız bir ana ekran. Favori uygulamalarınız karmaşa olmadan her zaman önde.</string>
+    <string name="onboarding_feature_clean_title">Sade Oturma Odası Izgarası</string>
+    <string name="onboarding_feature_clean_desc">Akıllı kategoriler ve anlık arama ile hızlı kumanda gezintisi.</string>
+    <string name="onboarding_feature_guard_title">Dahili Ebeveyn Denetimi</string>
+    <string name="onboarding_feature_guard_desc">Uygulamaları kilitleyin, günlük ekran süresi ve uyku vakti belirleyin.</string>
+    <string name="onboarding_feature_privacy_title">%100 Çevrimdışı ve Gizli</string>
+    <string name="onboarding_feature_privacy_desc">Reklam yok, hesap yok ve dışarıya hiçbir veri aktarımı yok.</string>
+    <string name="onboarding_disclosure_title">Ebeveyn Denetimi Bildirimi</string>
+    <string name="onboarding_disclosure_desc">Bu uygulama, yalnızca ebeveynlerin ve vasilerin çocukların TV kullanımını yönetmesi için tasarlanmış cihaz içi denetim araçları içerir:</string>
+    <string name="onboarding_disclosure_point_1">Günlük ekran süresini ve uygulama açılış geçmişini yalnızca bu TV\'de yerel olarak takip eder.</string>
+    <string name="onboarding_disclosure_point_2">Tüm veriler yalnızca cihazınızda kalır ve asla harici sunuculara gönderilmez.</string>
+    <string name="onboarding_disclosure_point_3">Denetim durumu ana ekranda her zaman açıkça gösterilir — asla gizlenmez.</string>
+    <string name="onboarding_disclosure_consent">Anlıyorum ve ebeveyn/vasi olarak devam ediyorum</string>
+    <string name="onboarding_setup_title">Oturma Odanızı Kişiselleştirin</string>
+    <string name="onboarding_setup_desc">Tercih ettiğiniz temayı ve günlük ekran süresi sınırını seçin. Bunları istediğiniz zaman Ebeveyn Ayarları\'ndan değiştirebilirsiniz.</string>
+    <string name="onboarding_theme_section">Oturma Odası Teması</string>
+    <string name="onboarding_limit_section">Günlük Ekran Süresi Sınırı</string>
+    <string name="onboarding_pin_title">Ayarları PIN ile Koruyun</string>
+    <string name="onboarding_pin_desc">Şimdi 4 haneli özel bir ebeveyn PIN\'i girin veya varsayılan PIN (0000) için boş bırakın.</string>
+    <string name="onboarding_pin_default_note">Varsayılan PIN: 0000</string>
+    <string name="onboarding_pin_custom_ready">Özel 4 haneli PIN hazır</string>
 </resources>

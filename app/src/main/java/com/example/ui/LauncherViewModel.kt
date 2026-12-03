@@ -81,10 +81,12 @@ class LauncherViewModel(
 
     // Screen navigation overlay states (not Room managed to avoid DB roundtrips)
     var showParentalSettings by mutableStateOf(false)
+    var showOnboardingOverride by mutableStateOf(false)
     var showPinPromptForSettings by mutableStateOf(false)
     var showPinRecoveryDialog by mutableStateOf(false)
     var pinPromptSuccessCallback: (() -> Unit)? by mutableStateOf(null)
     var pinErrorTrigger by mutableIntStateOf(0)
+    var bedtimeWarningDismissedForDay by mutableStateOf("")
 
     private var trackingJob: Job? = null
 
@@ -129,10 +131,11 @@ class LauncherViewModel(
                     )
                 }
 
-                // Check Bedtime and Screentime constraints
-                val bedtimeActive = !bypassed && isBedtimeActive(settings)
+                // Check Bedtime and Screentime constraints (never lock during first-time onboarding)
+                val onboardingPending = !settings.hasCompletedOnboarding || showOnboardingOverride
+                val bedtimeActive = !onboardingPending && !bypassed && isBedtimeActive(settings)
                 val totalLimitMs = settings.dailyLimitMinutes * 60 * 1000L
-                val screentimeExhausted = !bypassed && settings.dailyLimitMinutes > 0 && settings.usageTodayMs >= totalLimitMs
+                val screentimeExhausted = !onboardingPending && !bypassed && settings.dailyLimitMinutes > 0 && settings.usageTodayMs >= totalLimitMs
 
                 val (isLocked, lockReason) = when {
                     bedtimeActive -> true to LockReason.BEDTIME
@@ -171,8 +174,13 @@ class LauncherViewModel(
                 delay(5000) // Update every 5 seconds — accurate and lightweight for TV devices
                 val state = _uiState.value
                 val isBypassed = _isParentBypassed.value
-                // Only count active screentime when in kid session, NOT locked, and NOT inside settings
-                val shouldCount = state is LauncherUiState.Success && !isBypassed && !state.isLocked && !showParentalSettings
+                // Only count active screentime when onboarding is complete, in kid session, NOT locked, and NOT inside settings
+                val shouldCount = state is LauncherUiState.Success &&
+                    state.settings.hasCompletedOnboarding &&
+                    !showOnboardingOverride &&
+                    !isBypassed &&
+                    !state.isLocked &&
+                    !showParentalSettings
                 repository.updateScreentimeTracking(isActive = shouldCount)
                 _clockTick.value = System.currentTimeMillis()
             }
@@ -399,6 +407,44 @@ class LauncherViewModel(
                 android.widget.Toast.makeText(context, context.getString(R.string.toast_share_unable), android.widget.Toast.LENGTH_SHORT).show()
             }
         }
+    }
+
+    fun completeOnboarding(themeMode: String, dailyLimitMinutes: Int, customPin: String? = null) {
+        viewModelScope.launch {
+            _themeMode.value = themeMode
+            repository.completeOnboarding(
+                themeMode = themeMode,
+                dailyLimitMinutes = dailyLimitMinutes,
+                customPin = customPin
+            )
+            showOnboardingOverride = false
+            _clockTick.value = System.currentTimeMillis()
+        }
+    }
+
+    fun replayOnboarding() {
+        showParentalSettings = false
+        showOnboardingOverride = true
+    }
+
+    fun shouldShowRatingPrompt(settings: ParentalSettings, nowMs: Long = System.currentTimeMillis()): Boolean {
+        if (!settings.hasCompletedOnboarding || settings.hasRatedApp || settings.hasDismissedRatingPrompt) {
+            return false
+        }
+        val cooldownPassed = (nowMs - settings.lastPromptTimestampMs) >= LauncherRepository.MIN_PROMPT_COOLDOWN_MS
+        return settings.appLaunchCount >= settings.nextPromptLaunchThreshold && cooldownPassed
+    }
+
+    fun shouldShowSharePrompt(settings: ParentalSettings, nowMs: Long = System.currentTimeMillis()): Boolean {
+        if (!settings.hasCompletedOnboarding || !settings.hasRatedApp || settings.hasSharedApp || settings.hasDismissedSharePrompt) {
+            return false
+        }
+        val cooldownPassed = (nowMs - settings.lastPromptTimestampMs) >= LauncherRepository.MIN_PROMPT_COOLDOWN_MS
+        return settings.appLaunchCount >= settings.nextPromptLaunchThreshold && cooldownPassed
+    }
+
+    fun dismissBedtimeWarning(todayKey: String) {
+        bedtimeWarningDismissedForDay = todayKey
     }
 
     fun dismissRatingPrompt(permanent: Boolean) {

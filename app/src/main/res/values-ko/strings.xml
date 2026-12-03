@@ -173,4 +173,40 @@
     <string name="bedtime_time_format_pm">오후 %1$d:%2$02d</string>
     <string name="bedtime_time_format_am">오전 %1$d:%2$02d</string>
     <string name="next_break_bedtime_bullet">• 다음 휴식: 취침 시간 %1$s</string>
+
+    <!-- Brand, UI Actions & Onboarding -->
+    <string name="splash_brand_minimal">MINIMAL</string>
+    <string name="splash_brand_tv">TV</string>
+    <string name="btn_reset_filters">모든 앱 보기</string>
+    <string name="btn_dismiss">닫기</string>
+    <string name="btn_replay_onboarding">설정 가이드 다시 보기</string>
+    <string name="btn_confirm">확인</string>
+    <string name="pin_masked_char">•</string>
+    <string name="onboarding_step_indicator">%2$d단계 중 %1$d단계</string>
+    <string name="onboarding_btn_skip">건너뛰기</string>
+    <string name="onboarding_btn_back">이전</string>
+    <string name="onboarding_btn_next">계속</string>
+    <string name="onboarding_btn_finish">런처 시작하기</string>
+    <string name="onboarding_welcome_title">Minimal TV Launcher에 오신 것을 환영합니다</string>
+    <string name="onboarding_welcome_desc">Android TV와 가족을 위한 광고 없는 깔끔한 홈 화면입니다. 복잡함 없이 자주 쓰는 앱만 한눈에 모아보세요.</string>
+    <string name="onboarding_feature_clean_title">깔끔한 거실용 앱 그리드</string>
+    <string name="onboarding_feature_clean_desc">리모컨 방향키에 최적화된 빠른 탐색과 스마트 카테고리, 즉시 검색을 제공합니다.</string>
+    <string name="onboarding_feature_guard_title">기본 내장 자녀 보호 기능</string>
+    <string name="onboarding_feature_guard_desc">앱 잠금, 일일 시청 시간 제한 및 취침 시간 스케줄을 간편하게 설정하세요.</string>
+    <string name="onboarding_feature_privacy_title">100% 오프라인 및 개인정보 보호</string>
+    <string name="onboarding_feature_privacy_desc">광고 없음, 계정 불필요, 외부 데이터 수집 전혀 없음.</string>
+    <string name="onboarding_disclosure_title">보호자 감독 안내</string>
+    <string name="onboarding_disclosure_desc">이 앱은 부모와 보호자가 자녀의 TV 시청을 관리하기 위해 설계된 기기 내 자녀 보호 모니터링 도구를 포함합니다:</string>
+    <string name="onboarding_disclosure_point_1">일일 화면 사용 시간과 앱 실행 기록을 이 TV 기기 내부에만 기록합니다.</string>
+    <string name="onboarding_disclosure_point_2">모든 데이터는 기기 내에만 저장되며 외부 서버로 전송되지 않습니다.</string>
+    <string name="onboarding_disclosure_point_3">보호자 감독 상태는 항상 홈 화면에 명확히 표시되며 숨겨지지 않습니다.</string>
+    <string name="onboarding_disclosure_consent">내용을 이해했으며 부모/보호자로 계속합니다</string>
+    <string name="onboarding_setup_title">거실 환경 맞춤 설정</string>
+    <string name="onboarding_setup_desc">원하는 화면 테마와 일일 시청 시간 제한을 선택하세요. 보호자 설정에서 언제든 변경할 수 있습니다.</string>
+    <string name="onboarding_theme_section">거실 테마</string>
+    <string name="onboarding_limit_section">일일 화면 시간 제한</string>
+    <string name="onboarding_pin_title">PIN으로 설정 보호</string>
+    <string name="onboarding_pin_desc">지금 4자리 보호자 PIN을 설정하거나 비워 두어 기본 PIN(0000)을 사용할 수 있습니다.</string>
+    <string name="onboarding_pin_default_note">기본 PIN: 0000</string>
+    <string name="onboarding_pin_custom_ready">사용자 지정 4자리 PIN 준비됨</string>
 </resources>

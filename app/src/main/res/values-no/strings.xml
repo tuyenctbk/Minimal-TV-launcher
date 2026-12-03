@@ -173,4 +173,40 @@
     <string name="bedtime_time_format_pm">%1$d:%2$02d</string>
     <string name="bedtime_time_format_am">%1$d:%2$02d</string>
     <string name="next_break_bedtime_bullet">• Neste pause: Leggetid kl. %1$s</string>
+
+    <!-- Brand, UI Actions & Onboarding -->
+    <string name="splash_brand_minimal">MINIMAL</string>
+    <string name="splash_brand_tv">TV</string>
+    <string name="btn_reset_filters">Vis alle apper</string>
+    <string name="btn_dismiss">Lukk</string>
+    <string name="btn_replay_onboarding">Spill av oppsettguiden på nytt</string>
+    <string name="btn_confirm">Bekreft</string>
+    <string name="pin_masked_char">•</string>
+    <string name="onboarding_step_indicator">Trinn %1$d av %2$d</string>
+    <string name="onboarding_btn_skip">Hopp over</string>
+    <string name="onboarding_btn_back">Tilbake</string>
+    <string name="onboarding_btn_next">Fortsett</string>
+    <string name="onboarding_btn_finish">Start launcheren</string>
+    <string name="onboarding_welcome_title">Velkommen til Minimal TV Launcher</string>
+    <string name="onboarding_welcome_desc">En rolig, reklamefri startskjerm laget for Android TV og familier. Hold favorittapper lett tilgjengelig uten rot.</string>
+    <string name="onboarding_feature_clean_title">Ryddig stue-rutenett</string>
+    <string name="onboarding_feature_clean_desc">Rask fjernkontrollnavigasjon med smarte kategorier og raskt søk.</string>
+    <string name="onboarding_feature_guard_title">Innebygd foreldrekontroll</string>
+    <string name="onboarding_feature_guard_desc">Lås apper, sett daglige skjermtidsgrenser og planlegg leggetid.</string>
+    <string name="onboarding_feature_privacy_title">100 % frakoblet og privat</string>
+    <string name="onboarding_feature_privacy_desc">Ingen reklame, ingen kontoer og ingen ekstern datainnsamling.</string>
+    <string name="onboarding_disclosure_title">Varsel om foreldretilsyn</string>
+    <string name="onboarding_disclosure_desc">Denne appen inneholder lokale verktøy for foreldretilsyn designet utelukkende for foreldre og foresatte for å administrere barns TV-tid:</string>
+    <string name="onboarding_disclosure_point_1">Sporer daglig skjermtid og app-historikk lokalt på denne TV-en.</string>
+    <string name="onboarding_disclosure_point_2">Alle data forblir kun på enheten din og sendes aldri til eksterne servere.</string>
+    <string name="onboarding_disclosure_point_3">Tilsynsstatus vises alltid tydelig på startskjermen — aldri skjult.</string>
+    <string name="onboarding_disclosure_consent">Jeg forstår og fortsetter som forelder/foresatt</string>
+    <string name="onboarding_setup_title">Tilpass stuen din</string>
+    <string name="onboarding_setup_desc">Velg ønsket tema og daglig skjermtidsgrense. Du kan endre dette når som helst i Foreldreinnstillinger.</string>
+    <string name="onboarding_theme_section">Stuetema</string>
+    <string name="onboarding_limit_section">Daglig skjermtidsgrense</string>
+    <string name="onboarding_pin_title">Beskytt innstillinger med PIN</string>
+    <string name="onboarding_pin_desc">Skriv inn en egen 4-sifret PIN-kode nå, eller la feltet stå tomt for standard PIN (0000).</string>
+    <string name="onboarding_pin_default_note">Standard PIN: 0000</string>
+    <string name="onboarding_pin_custom_ready">Egen 4-sifret PIN klar</string>
 </resources>

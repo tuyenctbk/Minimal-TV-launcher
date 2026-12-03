@@ -173,4 +173,40 @@
     <string name="bedtime_time_format_pm">%1$d:%2$02d</string>
     <string name="bedtime_time_format_am">%1$d:%2$02d</string>
     <string name="next_break_bedtime_bullet">• Další přestávka: Večerka v %1$s</string>
+
+    <!-- Brand, UI Actions & Onboarding -->
+    <string name="splash_brand_minimal">MINIMAL</string>
+    <string name="splash_brand_tv">TV</string>
+    <string name="btn_reset_filters">Zobrazit všechny aplikace</string>
+    <string name="btn_dismiss">Zavřít</string>
+    <string name="btn_replay_onboarding">Znovu spustit průvodce</string>
+    <string name="btn_confirm">Potvrdit</string>
+    <string name="pin_masked_char">•</string>
+    <string name="onboarding_step_indicator">Krok %1$d z %2$d</string>
+    <string name="onboarding_btn_skip">Přeskočit nastavení</string>
+    <string name="onboarding_btn_back">Zpět</string>
+    <string name="onboarding_btn_next">Pokračovat</string>
+    <string name="onboarding_btn_finish">Spustit launcher</string>
+    <string name="onboarding_welcome_title">Vítejte v Minimal TV Launcher</string>
+    <string name="onboarding_welcome_desc">Klidná domovská obrazovka bez reklam pro Android TV a rodiny. Mějte oblíbené aplikace přehledně na dosah.</string>
+    <string name="onboarding_feature_clean_title">Čistá mřížka pro obývák</string>
+    <string name="onboarding_feature_clean_desc">Rychlá navigace ovladačem s chytrými kategoriemi a vyhledáváním.</string>
+    <string name="onboarding_feature_guard_title">Vestavěná rodičovská kontrola</string>
+    <string name="onboarding_feature_guard_desc">Zamykejte aplikace, nastavte denní limity a čas na spaní.</string>
+    <string name="onboarding_feature_privacy_title">100% offline a soukromé</string>
+    <string name="onboarding_feature_privacy_desc">Žádné reklamy, žádné účty a žádný externí sběr dat.</string>
+    <string name="onboarding_disclosure_title">Upozornění na rodičovský dohled</string>
+    <string name="onboarding_disclosure_desc">Tato aplikace obsahuje lokální nástroje rodičovského dohledu určené výhradně pro rodiče a zákonné zástupce ke správě sledování TV dětmi:</string>
+    <string name="onboarding_disclosure_point_1">Lokálně sleduje denní čas u obrazovky a historii spouštění aplikací v této TV.</string>
+    <string name="onboarding_disclosure_point_2">Veškerá data zůstávají výhradně v zařízení a nikdy se neodesílají na externí servery.</string>
+    <string name="onboarding_disclosure_point_3">Stav dohledu je vždy jasně zobrazen na domovské obrazovce — nikdy není skrytý.</string>
+    <string name="onboarding_disclosure_consent">Rozumím a pokračuji jako rodič/zákonný zástupce</string>
+    <string name="onboarding_setup_title">Přizpůsobte si obývací pokoj</string>
+    <string name="onboarding_setup_desc">Vyberte preferovaný motiv a denní limit obrazovky. Kdykoli je můžete změnit v Rodičovském nastavení.</string>
+    <string name="onboarding_theme_section">Motiv obývacího pokoje</string>
+    <string name="onboarding_limit_section">Denní limit času u obrazovky</string>
+    <string name="onboarding_pin_title">Chraňte nastavení kódem PIN</string>
+    <string name="onboarding_pin_desc">Zadejte vlastní 4místný rodičovský PIN, nebo pole ponechte prázdné pro výchozí PIN (0000).</string>
+    <string name="onboarding_pin_default_note">Výchozí PIN: 0000</string>
+    <string name="onboarding_pin_custom_ready">Vlastní 4místný PIN připraven</string>
 </resources>

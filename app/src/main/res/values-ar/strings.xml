@@ -173,4 +173,40 @@
     <string name="bedtime_time_format_pm">%1$d:%2$02d م</string>
     <string name="bedtime_time_format_am">%1$d:%2$02d ص</string>
     <string name="next_break_bedtime_bullet">• الاستراحة التالية: وقت النوم في %1$s</string>
+
+    <!-- Brand, UI Actions & Onboarding -->
+    <string name="splash_brand_minimal">MINIMAL</string>
+    <string name="splash_brand_tv">TV</string>
+    <string name="btn_reset_filters">عرض كل التطبيقات</string>
+    <string name="btn_dismiss">تجاهل</string>
+    <string name="btn_replay_onboarding">إعادة عرض دليل الإعداد</string>
+    <string name="btn_confirm">تأكيد</string>
+    <string name="pin_masked_char">•</string>
+    <string name="onboarding_step_indicator">الخطوة %1$d من %2$d</string>
+    <string name="onboarding_btn_skip">تخطي الإعداد</string>
+    <string name="onboarding_btn_back">رجوع</string>
+    <string name="onboarding_btn_next">متابعة</string>
+    <string name="onboarding_btn_finish">بدء استخدام المشغّل</string>
+    <string name="onboarding_welcome_title">مرحباً بك في Minimal TV Launcher</string>
+    <string name="onboarding_welcome_desc">شاشة رئيسية هادئة وخالية من الإعلانات مصممة لأجهزة Android TV والعائلات. اجعل تطبيقاتك المفضلة في المقدمة دون فوضى.</string>
+    <string name="onboarding_feature_clean_title">شبكة نظيفة لغرفة المعيشة</string>
+    <string name="onboarding_feature_clean_desc">تنقل سريع بجهاز التحكم مع تصنيفات ذكية وبحث فوري.</string>
+    <string name="onboarding_feature_guard_title">رقابة أبوية مدمجة</string>
+    <string name="onboarding_feature_guard_desc">اقفل التطبيقات المشتتة وحدد وقت الشاشة اليومي وجدول وقت النوم.</string>
+    <string name="onboarding_feature_privacy_title">خصوصية تامة ودون إنترنت</string>
+    <string name="onboarding_feature_privacy_desc">بلا إعلانات، بلا حسابات، وبدون أي جمع بيانات خارجي.</string>
+    <string name="onboarding_disclosure_title">إشعار الرقابة الأبوية</string>
+    <string name="onboarding_disclosure_desc">يتضمن هذا التطبيق أدوات مراقبة أبوية على الجهاز مصممة حصرياً للآباء والأوصياء لإدارة مشاهدة الأطفال للتلفاز:</string>
+    <string name="onboarding_disclosure_point_1">يتابع وقت الشاشة اليومي وسجل تشغيل التطبيقات محلياً على هذا التلفاز.</string>
+    <string name="onboarding_disclosure_point_2">تبقى جميع البيانات على جهازك فقط ولا تُرسل أبداً إلى خوادم خارجية.</string>
+    <string name="onboarding_disclosure_point_3">تظهر حالة الرقابة بوضوح دائماً على الشاشة الرئيسية ولا تكون مخفية أبداً.</string>
+    <string name="onboarding_disclosure_consent">أفهم ذلك وأتابع بصفتي أحد الوالدين أو الوصي</string>
+    <string name="onboarding_setup_title">خصّص غرفة معيشتك</string>
+    <string name="onboarding_setup_desc">اختر سمة الإضاءة المفضلة والحد اليومي لوقت الشاشة. يمكنك تعديلها لاحقاً في إعدادات الوالدين.</string>
+    <string name="onboarding_theme_section">سمة غرفة المعيشة</string>
+    <string name="onboarding_limit_section">الحد اليومي لوقت الشاشة</string>
+    <string name="onboarding_pin_title">احمِ الإعدادات برمز PIN</string>
+    <string name="onboarding_pin_desc">أدخل رمز PIN مخصصاً من 4 أرقام الآن، أو اتركه فارغاً لاستخدام الرمز الافتراضي (0000) وتغييره لاحقاً.</string>
+    <string name="onboarding_pin_default_note">الرمز الافتراضي: 0000</string>
+    <string name="onboarding_pin_custom_ready">رمز PIN المخصص من 4 أرقام جاهز</string>
 </resources>

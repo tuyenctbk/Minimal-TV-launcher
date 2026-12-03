@@ -173,4 +173,40 @@
     <string name="bedtime_time_format_pm">%1$d:%2$02d</string>
     <string name="bedtime_time_format_am">%1$d:%2$02d</string>
     <string name="next_break_bedtime_bullet">• Următoarea pauză: Ora de culcare la %1$s</string>
+
+    <!-- Brand, UI Actions & Onboarding -->
+    <string name="splash_brand_minimal">MINIMAL</string>
+    <string name="splash_brand_tv">TV</string>
+    <string name="btn_reset_filters">Afișează toate aplicațiile</string>
+    <string name="btn_dismiss">Închide</string>
+    <string name="btn_replay_onboarding">Reia ghidul de configurare</string>
+    <string name="btn_confirm">Confirmă</string>
+    <string name="pin_masked_char">•</string>
+    <string name="onboarding_step_indicator">Pasul %1$d din %2$d</string>
+    <string name="onboarding_btn_skip">Omite</string>
+    <string name="onboarding_btn_back">Înapoi</string>
+    <string name="onboarding_btn_next">Continuă</string>
+    <string name="onboarding_btn_finish">Începe utilizarea</string>
+    <string name="onboarding_welcome_title">Bun venit la Minimal TV Launcher</string>
+    <string name="onboarding_welcome_desc">Un ecran principal calm și fără reclame creat pentru Android TV și familii. Păstrează aplicațiile preferate la îndemână, fără dezordine.</string>
+    <string name="onboarding_feature_clean_title">Grilă curată pentru living</string>
+    <string name="onboarding_feature_clean_desc">Navigare rapidă din telecomandă cu categorii inteligente și căutare instantanee.</string>
+    <string name="onboarding_feature_guard_title">Control parental integrat</string>
+    <string name="onboarding_feature_guard_desc">Blochează aplicații, setează limite zilnice de ecran și programul de culcare.</string>
+    <string name="onboarding_feature_privacy_title">100% offline și privat</string>
+    <string name="onboarding_feature_privacy_desc">Fără reclame, fără conturi și fără colectare externă de date.</string>
+    <string name="onboarding_disclosure_title">Notificare privind supravegherea parentală</string>
+    <string name="onboarding_disclosure_desc">Această aplicație include instrumente locale de supraveghere parentală destinate exclusiv părinților și tutorilor pentru gestionarea timpului la TV al copiilor:</string>
+    <string name="onboarding_disclosure_point_1">Urmărește local pe acest TV timpul zilnic de ecran și istoricul aplicațiilor.</string>
+    <string name="onboarding_disclosure_point_2">Toate datele rămân strict pe dispozitiv și nu sunt trimise niciodată pe servere externe.</string>
+    <string name="onboarding_disclosure_point_3">Starea supravegherii este mereu vizibilă clar pe ecranul principal — niciodată ascunsă.</string>
+    <string name="onboarding_disclosure_consent">Înțeleg și continui ca părinte/tutore</string>
+    <string name="onboarding_setup_title">Personalizează-ți livingul</string>
+    <string name="onboarding_setup_desc">Alege tema preferată și limita zilnică de ecran. Le poți modifica oricând din Setările parentale.</string>
+    <string name="onboarding_theme_section">Tema livingului</string>
+    <string name="onboarding_limit_section">Limită zilnică de timp pe ecran</string>
+    <string name="onboarding_pin_title">Protejează setările cu un PIN</string>
+    <string name="onboarding_pin_desc">Introdu acum un PIN parental de 4 cifre sau lasă gol pentru a folosi PIN-ul implicit (0000).</string>
+    <string name="onboarding_pin_default_note">PIN implicit: 0000</string>
+    <string name="onboarding_pin_custom_ready">PIN personalizat de 4 cifre pregătit</string>
 </resources>

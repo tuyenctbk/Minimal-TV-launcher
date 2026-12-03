@@ -173,4 +173,40 @@
     <string name="bedtime_time_format_pm">%1$d:%2$02d</string>
     <string name="bedtime_time_format_am">%1$d:%2$02d</string>
     <string name="next_break_bedtime_bullet">• Наступна перерва: Час спати о %1$s</string>
+
+    <!-- Brand, UI Actions & Onboarding -->
+    <string name="splash_brand_minimal">MINIMAL</string>
+    <string name="splash_brand_tv">TV</string>
+    <string name="btn_reset_filters">Показати всі додатки</string>
+    <string name="btn_dismiss">Приховати</string>
+    <string name="btn_replay_onboarding">Повторити посібник налаштування</string>
+    <string name="btn_confirm">Підтвердити</string>
+    <string name="pin_masked_char">•</string>
+    <string name="onboarding_step_indicator">Крок %1$d із %2$d</string>
+    <string name="onboarding_btn_skip">Пропустити</string>
+    <string name="onboarding_btn_back">Назад</string>
+    <string name="onboarding_btn_next">Далі</string>
+    <string name="onboarding_btn_finish">Почати користуватися</string>
+    <string name="onboarding_welcome_title">Вітаємо у Minimal TV Launcher</string>
+    <string name="onboarding_welcome_desc">Спокійний головний екран без реклами для Android TV та родин. Улюблені додатки завжди поруч без зайвого безладу.</string>
+    <string name="onboarding_feature_clean_title">Чиста сітка для вітальні</string>
+    <string name="onboarding_feature_clean_desc">Швидка навігація пультом, розумні категорії та миттєвий пошук.</string>
+    <string name="onboarding_feature_guard_title">Вбудований батьківський контроль</string>
+    <string name="onboarding_feature_guard_desc">Блокуйте додатки, встановлюйте денні ліміти часу та розклад сну.</string>
+    <string name="onboarding_feature_privacy_title">100% офлайн і приватно</string>
+    <string name="onboarding_feature_privacy_desc">Жодної реклами, облікових записів чи передачі даних назовні.</string>
+    <string name="onboarding_disclosure_title">Повідомлення про батьківський нагляд</string>
+    <string name="onboarding_disclosure_desc">Цей додаток містить локальні інструменти батьківського контролю, створені виключно для батьків та опікунів для керування переглядом ТБ дітьми:</string>
+    <string name="onboarding_disclosure_point_1">Локально відстежує щоденний екранний час та історію запусків додатків на цьому ТБ.</string>
+    <string name="onboarding_disclosure_point_2">Усі дані залишаються виключно на вашому пристрої та ніколи не надсилаються на зовнішні сервери.</string>
+    <string name="onboarding_disclosure_point_3">Статус нагляду завжди чітко відображається на головному екрані — ніколи не приховується.</string>
+    <string name="onboarding_disclosure_consent">Я розумію та продовжую як батько/мати або опікун</string>
+    <string name="onboarding_setup_title">Налаштуйте свою вітальню</string>
+    <string name="onboarding_setup_desc">Оберіть тему та щоденний ліміт екранного часу. Ви зможете змінити їх у будь-який час у Батьківських налаштуваннях.</string>
+    <string name="onboarding_theme_section">Тема вітальні</string>
+    <string name="onboarding_limit_section">Щоденний ліміт екранного часу</string>
+    <string name="onboarding_pin_title">Захистіть налаштування PIN-кодом</string>
+    <string name="onboarding_pin_desc">Введіть власний 4-значний PIN зараз або залиште порожнім для стандартного PIN (0000).</string>
+    <string name="onboarding_pin_default_note">Стандартний PIN: 0000</string>
+    <string name="onboarding_pin_custom_ready">Власний 4-значний PIN готовий</string>
 </resources>

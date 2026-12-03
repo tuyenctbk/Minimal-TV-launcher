@@ -173,4 +173,40 @@
     <string name="bedtime_time_format_pm">%1$d:%2$02d PM</string>
     <string name="bedtime_time_format_am">%1$d:%2$02d AM</string>
     <string name="next_break_bedtime_bullet">• Próxima pausa: Hora de dormir às %1$s</string>
+
+    <!-- Brand, UI Actions & Onboarding -->
+    <string name="splash_brand_minimal">MINIMAL</string>
+    <string name="splash_brand_tv">TV</string>
+    <string name="btn_reset_filters">Mostrar todos os apps</string>
+    <string name="btn_dismiss">Dispensar</string>
+    <string name="btn_replay_onboarding">Rever guia de configuração</string>
+    <string name="btn_confirm">Confirmar</string>
+    <string name="pin_masked_char">•</string>
+    <string name="onboarding_step_indicator">Passo %1$d de %2$d</string>
+    <string name="onboarding_btn_skip">Pular</string>
+    <string name="onboarding_btn_back">Voltar</string>
+    <string name="onboarding_btn_next">Continuar</string>
+    <string name="onboarding_btn_finish">Começar a usar o launcher</string>
+    <string name="onboarding_welcome_title">Bem-vindo ao Minimal TV Launcher</string>
+    <string name="onboarding_welcome_desc">Uma tela inicial limpa e sem anúncios feita para Android TV e famílias. Mantenha seus apps favoritos em destaque sem distrações.</string>
+    <string name="onboarding_feature_clean_title">Grade limpa para a sala</string>
+    <string name="onboarding_feature_clean_desc">Navegação rápida por controle remoto com categorias inteligentes e busca instantânea.</string>
+    <string name="onboarding_feature_guard_title">Controle parental integrado</string>
+    <string name="onboarding_feature_guard_desc">Bloqueie apps, defina limites diários de tela e agende o horário de dormir.</string>
+    <string name="onboarding_feature_privacy_title">100% offline e privado</string>
+    <string name="onboarding_feature_privacy_desc">Sem anúncios, sem contas e zero coleta de dados externos.</string>
+    <string name="onboarding_disclosure_title">Aviso de supervisão parental</string>
+    <string name="onboarding_disclosure_desc">Este app inclui ferramentas locais de supervisão parental criadas exclusivamente para pais e responsáveis gerenciarem o tempo de TV das crianças:</string>
+    <string name="onboarding_disclosure_point_1">Registra o tempo diário de tela e o histórico de apps localmente nesta TV.</string>
+    <string name="onboarding_disclosure_point_2">Todos os dados ficam estritamente no seu dispositivo e nunca são enviados a servidores externos.</string>
+    <string name="onboarding_disclosure_point_3">O status de supervisão está sempre visível na tela inicial — nunca oculto.</string>
+    <string name="onboarding_disclosure_consent">Compreendo e continuo como pai, mãe ou responsável</string>
+    <string name="onboarding_setup_title">Personalize sua sala</string>
+    <string name="onboarding_setup_desc">Escolha o tema de iluminação e o limite diário de tela. Você pode alterar isso quando quiser nas Configurações parentais.</string>
+    <string name="onboarding_theme_section">Tema da sala</string>
+    <string name="onboarding_limit_section">Limite diário de tempo de tela</string>
+    <string name="onboarding_pin_title">Proteja as configurações com um PIN</string>
+    <string name="onboarding_pin_desc">Digite um PIN parental personalizado de 4 dígitos agora ou deixe em branco para usar o PIN padrão (0000).</string>
+    <string name="onboarding_pin_default_note">PIN padrão: 0000</string>
+    <string name="onboarding_pin_custom_ready">PIN personalizado de 4 dígitos pronto</string>
 </resources>

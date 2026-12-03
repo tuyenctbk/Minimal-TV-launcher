@@ -478,6 +478,16 @@ fun TvPinRecoveryDialog(
     var customEmailInput by remember { mutableStateOf(registeredEmail) }
     var statusMessage by remember { mutableStateOf("") }
     var errorMessage by remember { mutableStateOf("") }
+    var otpShakeTrigger by remember { mutableIntStateOf(0) }
+    val otpShakeOffset = remember { Animatable(0f) }
+
+    LaunchedEffect(otpShakeTrigger) {
+        if (otpShakeTrigger > 0) {
+            for (delta in listOf(-12f, 12f, -8f, 8f, -4f, 4f, 0f)) {
+                otpShakeOffset.animateTo(delta, animationSpec = tween(durationMillis = 36))
+            }
+        }
+    }
 
     val defaultEmailLabel = stringResource(R.string.recovery_registered_address_label)
     val codeDispatchedMsg = stringResource(R.string.recovery_code_generated_valid)
@@ -506,7 +516,8 @@ fun TvPinRecoveryDialog(
                 .fillMaxWidth(0.92f)
                 .widthIn(max = 480.dp)
                 .wrapContentHeight()
-                .padding(16.dp),
+                .padding(16.dp)
+                .graphicsLayer { translationX = otpShakeOffset.value },
             shape = RoundedCornerShape(24.dp),
             color = MaterialTheme.colorScheme.surface,
             tonalElevation = 10.dp
@@ -730,6 +741,8 @@ fun TvPinRecoveryDialog(
                                                                     errorMessage = ""
                                                                 } else {
                                                                     errorMessage = mismatchErrMsg
+                                                                    enteredOtp = ""
+                                                                    otpShakeTrigger += 1
                                                                 }
                                                             }
                                                         }
@@ -1060,6 +1073,14 @@ fun TvAppOptionsDialog(
     onUninstallApp: () -> Unit,
     onAppInfo: () -> Unit
 ) {
+    val openFocusRequester = remember { FocusRequester() }
+    LaunchedEffect(Unit) {
+        try {
+            openFocusRequester.requestFocus()
+        } catch (_: Exception) {
+        }
+    }
+
     Dialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false)
@@ -1113,6 +1134,11 @@ fun TvAppOptionsDialog(
 
                 // Action 1: Open App
                 var isOpenFocused by remember { mutableStateOf(false) }
+                val openScale by animateFloatAsState(
+                    targetValue = if (isOpenFocused) 1.03f else 1f,
+                    animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
+                    label = "appOptOpenScale"
+                )
                 Button(
                     onClick = onOpenApp,
                     colors = ButtonDefaults.buttonColors(
@@ -1121,6 +1147,8 @@ fun TvAppOptionsDialog(
                     shape = RoundedCornerShape(10.dp),
                     modifier = Modifier
                         .fillMaxWidth()
+                        .focusRequester(openFocusRequester)
+                        .scale(openScale)
                         .onFocusChanged { isOpenFocused = it.isFocused }
                         .border(
                             1.dp,

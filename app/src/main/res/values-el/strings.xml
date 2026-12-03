@@ -173,4 +173,40 @@
     <string name="bedtime_time_format_pm">%1$d:%2$02d ΜΜ</string>
     <string name="bedtime_time_format_am">%1$d:%2$02d ΠΜ</string>
     <string name="next_break_bedtime_bullet">• Επόμενο διάλειμμα: Ώρα ύπνου στις %1$s</string>
+
+    <!-- Brand, UI Actions & Onboarding -->
+    <string name="splash_brand_minimal">MINIMAL</string>
+    <string name="splash_brand_tv">TV</string>
+    <string name="btn_reset_filters">Εμφάνιση όλων των εφαρμογών</string>
+    <string name="btn_dismiss">Απόρριψη</string>
+    <string name="btn_replay_onboarding">Επανάληψη οδηγού ρύθμισης</string>
+    <string name="btn_confirm">Επιβεβαίωση</string>
+    <string name="pin_masked_char">•</string>
+    <string name="onboarding_step_indicator">Βήμα %1$d από %2$d</string>
+    <string name="onboarding_btn_skip">Παράλειψη</string>
+    <string name="onboarding_btn_back">Πίσω</string>
+    <string name="onboarding_btn_next">Συνέχεια</string>
+    <string name="onboarding_btn_finish">Έναρξη Launcher</string>
+    <string name="onboarding_welcome_title">Καλώς ήρθατε στο Minimal TV Launcher</string>
+    <string name="onboarding_welcome_desc">Μια ήρεμη αρχική οθόνη χωρίς διαφημίσεις για Android TV και οικογένειες. Κρατήστε τις αγαπημένες σας εφαρμογές σε πρώτο πλάνο.</string>
+    <string name="onboarding_feature_clean_title">Καθαρό πλέγμα σαλονιού</string>
+    <string name="onboarding_feature_clean_desc">Γρήγορη πλοήγηση με τηλεχειριστήριο, έξυπνες κατηγορίες και άμεση αναζήτηση.</string>
+    <string name="onboarding_feature_guard_title">Ενσωματωμένος γονικός έλεγχος</string>
+    <string name="onboarding_feature_guard_desc">Κλειδώστε εφαρμογές, ορίστε ημερήσια όρια οθόνης και ώρα ύπνου.</string>
+    <string name="onboarding_feature_privacy_title">100% εκτός σύνδεσης &amp; ιδιωτικό</string>
+    <string name="onboarding_feature_privacy_desc">Χωρίς διαφημίσεις, χωρίς λογαριασμούς και χωρίς εξωτερική συλλογή δεδομένων.</string>
+    <string name="onboarding_disclosure_title">Ειδοποίηση γονικής επίβλεψης</string>
+    <string name="onboarding_disclosure_desc">Αυτή η εφαρμογή περιλαμβάνει τοπικά εργαλεία γονικής επίβλεψης σχεδιασμένα αποκλειστικά για γονείς και κηδεμόνες:</string>
+    <string name="onboarding_disclosure_point_1">Καταγράφει τον ημερήσιο χρόνο οθόνης και το ιστορικό εκκίνησης εφαρμογών τοπικά στην τηλεόραση.</string>
+    <string name="onboarding_disclosure_point_2">Όλα τα δεδομένα παραμένουν αυστηρά στη συσκευή σας και δεν αποστέλλονται ποτέ σε εξωτερικούς διακομιστές.</string>
+    <string name="onboarding_disclosure_point_3">Η κατάσταση επίβλεψης εμφανίζεται πάντα καθαρά στην αρχική οθόνη — ποτέ κρυφή.</string>
+    <string name="onboarding_disclosure_consent">Κατανοώ και συνεχίζω ως γονέας/κηδεμόνας</string>
+    <string name="onboarding_setup_title">Εξατομικεύστε το σαλόνι σας</string>
+    <string name="onboarding_setup_desc">Επιλέξτε το προτιμώμενο θέμα και το ημερήσιο όριο χρόνου οθόνης. Μπορείτε να τα αλλάξετε ανά πάσα στιγμή.</string>
+    <string name="onboarding_theme_section">Θέμα σαλονιού</string>
+    <string name="onboarding_limit_section">Ημερήσιο όριο χρόνου οθόνης</string>
+    <string name="onboarding_pin_title">Προστατέψτε τις ρυθμίσεις με PIN</string>
+    <string name="onboarding_pin_desc">Εισαγάγετε ένα 4ψήφιο PIN τώρα ή αφήστε το κενό για το προεπιλεγμένο PIN (0000).</string>
+    <string name="onboarding_pin_default_note">Προεπιλεγμένο PIN: 0000</string>
+    <string name="onboarding_pin_custom_ready">Το 4ψήφιο PIN είναι έτοιμο</string>
 </resources>

@@ -173,4 +173,40 @@
     <string name="bedtime_time_format_pm">%1$d:%2$02d</string>
     <string name="bedtime_time_format_am">%1$d:%2$02d</string>
     <string name="next_break_bedtime_bullet">• Следующий перерыв: Отход ко сну в %1$s</string>
+
+    <!-- Brand, UI Actions & Onboarding -->
+    <string name="splash_brand_minimal">MINIMAL</string>
+    <string name="splash_brand_tv">TV</string>
+    <string name="btn_reset_filters">Показать все приложения</string>
+    <string name="btn_dismiss">Скрыть</string>
+    <string name="btn_replay_onboarding">Повторить мастер настройки</string>
+    <string name="btn_confirm">Подтвердить</string>
+    <string name="pin_masked_char">•</string>
+    <string name="onboarding_step_indicator">Шаг %1$d из %2$d</string>
+    <string name="onboarding_btn_skip">Пропустить</string>
+    <string name="onboarding_btn_back">Назад</string>
+    <string name="onboarding_btn_next">Далее</string>
+    <string name="onboarding_btn_finish">Начать использование</string>
+    <string name="onboarding_welcome_title">Добро пожаловать в Minimal TV Launcher</string>
+    <string name="onboarding_welcome_desc">Спокойный главный экран без рекламы для Android TV и всей семьи. Любимые приложения всегда на виду без лишнего шума.</string>
+    <string name="onboarding_feature_clean_title">Чистая сетка для гостиной</string>
+    <string name="onboarding_feature_clean_desc">Быстрая навигация с пульта, умные категории и мгновенный поиск.</string>
+    <string name="onboarding_feature_guard_title">Встроенный родительский контроль</string>
+    <string name="onboarding_feature_guard_desc">Блокировка приложений, дневные лимиты экранного времени и режим сна.</string>
+    <string name="onboarding_feature_privacy_title">100% офлайн и приватно</string>
+    <string name="onboarding_feature_privacy_desc">Без рекламы, без аккаунтов и без передачи данных на внешние серверы.</string>
+    <string name="onboarding_disclosure_title">Уведомление о родительском контроле</string>
+    <string name="onboarding_disclosure_desc">Это приложение включает локальные инструменты родительского контроля исключительно для родителей и опекунов для управления просмотром ТВ детьми:</string>
+    <string name="onboarding_disclosure_point_1">Локально отслеживает дневное экранное время и историю запуска приложений на этом ТВ.</string>
+    <string name="onboarding_disclosure_point_2">Все данные хранятся только на вашем устройстве и никогда не отправляются наружу.</string>
+    <string name="onboarding_disclosure_point_3">Статус контроля всегда четко отображается на главном экране и никогда не скрывается.</string>
+    <string name="onboarding_disclosure_consent">Я понимаю и продолжаю как родитель/опекун</string>
+    <string name="onboarding_setup_title">Настройте под свою гостиную</string>
+    <string name="onboarding_setup_desc">Выберите тему оформления и дневной лимит экранного времени. Их всегда можно изменить в настройках.</string>
+    <string name="onboarding_theme_section">Тема оформления</string>
+    <string name="onboarding_limit_section">Дневной лимит экранного времени</string>
+    <string name="onboarding_pin_title">Защитите настройки PIN-кодом</string>
+    <string name="onboarding_pin_desc">Введите свой 4-значный PIN-код сейчас или оставьте пустым для стандартного PIN (0000).</string>
+    <string name="onboarding_pin_default_note">PIN по умолчанию: 0000</string>
+    <string name="onboarding_pin_custom_ready">Свой 4-значный PIN готов</string>
 </resources>

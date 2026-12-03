@@ -58,11 +58,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.example.data.LauncherDatabase
 import com.example.data.LauncherRepository
-import com.example.ui.FullscreenLockOverlay
 import com.example.ui.LauncherHomeScreen
 import com.example.ui.LauncherUiState
 import com.example.ui.LauncherViewModel
-import com.example.ui.LockReason
 import com.example.ui.theme.MyApplicationTheme
 import kotlinx.coroutines.delay
 
@@ -119,7 +117,7 @@ class MainActivity : ComponentActivity() {
 
             LaunchedEffect(uiState is LauncherUiState.Success) {
                 if (uiState is LauncherUiState.Success && showBrandSplash) {
-                    delay(520)
+                    delay(340)
                     showBrandSplash = false
                 }
             }
@@ -130,19 +128,10 @@ class MainActivity : ComponentActivity() {
                     contentWindowInsets = WindowInsets.safeDrawing
                 ) { innerPadding ->
                     Box(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
-                        val testLockReason = intent?.getStringExtra("TEST_LOCK_REASON")
-                        if (testLockReason != null) {
-                            val reason = try { LockReason.valueOf(testLockReason) } catch (e: Exception) { LockReason.SCREENTIME }
-                            FullscreenLockOverlay(
-                                reason = reason,
-                                onBypassClicked = {}
-                            )
-                        } else {
-                            LauncherHomeScreen(viewModel = viewModel)
-                        }
+                        LauncherHomeScreen(viewModel = viewModel)
 
                         AnimatedVisibility(
-                            visible = showBrandSplash && testLockReason == null,
+                            visible = showBrandSplash,
                             exit = fadeOut(animationSpec = tween(durationMillis = 360, easing = FastOutSlowInEasing))
                         ) {
                             BrandedSplashOverlay()
@@ -250,7 +239,7 @@ private fun BrandedSplashOverlay() {
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
-                    text = "MINIMAL",
+                    text = stringResource(R.string.splash_brand_minimal),
                     style = MaterialTheme.typography.headlineSmall.copy(
                         fontWeight = FontWeight.ExtraBold,
                         color = Color.White,
@@ -264,7 +253,7 @@ private fun BrandedSplashOverlay() {
                         .padding(horizontal = 8.dp, vertical = 2.dp)
                 ) {
                     Text(
-                        text = "TV",
+                        text = stringResource(R.string.splash_brand_tv),
                         style = MaterialTheme.typography.titleMedium.copy(
                             fontWeight = FontWeight.ExtraBold,
                             color = Color.White

@@ -173,4 +173,40 @@
     <string name="bedtime_time_format_pm">午後 %1$d:%2$02d</string>
     <string name="bedtime_time_format_am">午前 %1$d:%2$02d</string>
     <string name="next_break_bedtime_bullet">• 次の休憩: 就寝時間 %1$s</string>
+
+    <!-- Brand, UI Actions & Onboarding -->
+    <string name="splash_brand_minimal">MINIMAL</string>
+    <string name="splash_brand_tv">TV</string>
+    <string name="btn_reset_filters">すべてのアプリを表示</string>
+    <string name="btn_dismiss">閉じる</string>
+    <string name="btn_replay_onboarding">セットアップガイドを再表示</string>
+    <string name="btn_confirm">確認</string>
+    <string name="pin_masked_char">•</string>
+    <string name="onboarding_step_indicator">ステップ %1$d / %2$d</string>
+    <string name="onboarding_btn_skip">スキップ</string>
+    <string name="onboarding_btn_back">戻る</string>
+    <string name="onboarding_btn_next">次へ</string>
+    <string name="onboarding_btn_finish">ランチャーを開始</string>
+    <string name="onboarding_welcome_title">Minimal TV Launcherへようこそ</string>
+    <string name="onboarding_welcome_desc">Android TVとご家族のための、広告のない落ち着いたホーム画面です。お気に入りのアプリをすっきり表示します。</string>
+    <string name="onboarding_feature_clean_title">見やすいリビンググリッド</string>
+    <string name="onboarding_feature_clean_desc">リモコンでの軽快な操作、スマート分類、即座のアプリ検索に対応。</string>
+    <string name="onboarding_feature_guard_title">内蔵ペアレンタルコントロール</string>
+    <string name="onboarding_feature_guard_desc">アプリのロック、1日の視聴時間制限、就寝スケジュールを設定できます。</string>
+    <string name="onboarding_feature_privacy_title">100%オフライン＆プライバシー重視</string>
+    <string name="onboarding_feature_privacy_desc">広告なし、アカウント不要、外部へのデータ送信は一切ありません。</string>
+    <string name="onboarding_disclosure_title">保護者による見守りに関するお知らせ</string>
+    <string name="onboarding_disclosure_desc">本アプリには、保護者の方がお子様のテレビ視聴を管理するための端末内ペアレンタル機能が含まれています：</string>
+    <string name="onboarding_disclosure_point_1">1日の利用時間とアプリ起動履歴をこのテレビ端末内のみに記録します。</string>
+    <string name="onboarding_disclosure_point_2">すべてのデータは端末内に厳重に保存され、外部サーバーへ送信されることはありません。</string>
+    <string name="onboarding_disclosure_point_3">見守り状態は常にホーム画面に明示され、隠されることはありません。</string>
+    <string name="onboarding_disclosure_consent">内容を理解し、保護者として続行します</string>
+    <string name="onboarding_setup_title">リビングに合わせて設定</string>
+    <string name="onboarding_setup_desc">お好みのテーマと1日の視聴時間制限を選択してください。保護者設定からいつでも変更できます。</string>
+    <string name="onboarding_theme_section">リビングテーマ</string>
+    <string name="onboarding_limit_section">1日の視聴時間制限</string>
+    <string name="onboarding_pin_title">PINコードで設定を保護</string>
+    <string name="onboarding_pin_desc">4桁の保護者用PINを入力してください。空欄のままにすると初期PIN（0000）が設定されます。</string>
+    <string name="onboarding_pin_default_note">初期PIN: 0000</string>
+    <string name="onboarding_pin_custom_ready">カスタム4桁PINの設定準備完了</string>
 </resources>

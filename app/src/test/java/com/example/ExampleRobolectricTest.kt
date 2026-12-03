@@ -1,9 +1,13 @@
 package com.example
 
 import android.content.Context
+import android.content.pm.PackageManager
 import androidx.core.content.ContextCompat
 import androidx.test.core.app.ApplicationProvider
+import com.example.data.LauncherRepository
+import com.example.data.ParentalSettings
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -38,6 +42,26 @@ class ExampleRobolectricTest {
     val context = ApplicationProvider.getApplicationContext<Context>()
     val icon = ContextCompat.getDrawable(context, R.mipmap.ic_launcher)
     assertNotNull("ic_launcher drawable should be non-null", icon)
+  }
+
+  @Test
+  fun `verify isMonitoringTool metadata flag is declared`() {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    val appInfo = context.packageManager.getApplicationInfo(
+      context.packageName,
+      PackageManager.GET_META_DATA
+    )
+    assertEquals("child_monitoring", appInfo.metaData?.getString("isMonitoringTool"))
+  }
+
+  @Test
+  fun `verify onboarding strings and prompt cooldown defaults`() {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    assertTrue(context.getString(R.string.onboarding_welcome_title).isNotBlank())
+    assertTrue(context.getString(R.string.onboarding_disclosure_title).isNotBlank())
+    val defaults = ParentalSettings()
+    assertFalse(defaults.hasCompletedOnboarding)
+    assertTrue(defaults.nextPromptLaunchThreshold >= LauncherRepository.INITIAL_PROMPT_LAUNCH_THRESHOLD)
   }
 }
 

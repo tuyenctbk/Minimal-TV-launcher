@@ -173,4 +173,40 @@
     <string name="bedtime_time_format_pm">%1$d:%2$02d</string>
     <string name="bedtime_time_format_am">%1$d:%2$02d</string>
     <string name="next_break_bedtime_bullet">• Seuraava tauko: Nukkumaanmenoaika klo %1$s</string>
+
+    <!-- Brand, UI Actions & Onboarding -->
+    <string name="splash_brand_minimal">MINIMAL</string>
+    <string name="splash_brand_tv">TV</string>
+    <string name="btn_reset_filters">Näytä kaikki sovellukset</string>
+    <string name="btn_dismiss">Sulje</string>
+    <string name="btn_replay_onboarding">Toista asennusopas uudelleen</string>
+    <string name="btn_confirm">Vahvista</string>
+    <string name="pin_masked_char">•</string>
+    <string name="onboarding_step_indicator">Vaihe %1$d / %2$d</string>
+    <string name="onboarding_btn_skip">Ohita</string>
+    <string name="onboarding_btn_back">Takaisin</string>
+    <string name="onboarding_btn_next">Jatka</string>
+    <string name="onboarding_btn_finish">Aloita käyttö</string>
+    <string name="onboarding_welcome_title">Tervetuloa Minimal TV Launcheriin</string>
+    <string name="onboarding_welcome_desc">Rauhallinen, mainokseton aloitusnäyttö Android TV:lle ja perheille. Pidä suosikkisovellukset esillä ilman häiriöitä.</string>
+    <string name="onboarding_feature_clean_title">Selkeä olohuoneruudukko</string>
+    <string name="onboarding_feature_clean_desc">Nopea kaukosäädinnavigointi, älykkäät kategoriat ja pikahaku.</string>
+    <string name="onboarding_feature_guard_title">Sisäänrakennettu lapsilukko</string>
+    <string name="onboarding_feature_guard_desc">Lukitse sovelluksia, aseta päivittäiset aikarajat ja nukkumaanmenoaika.</string>
+    <string name="onboarding_feature_privacy_title">100 % offline &amp; yksityinen</string>
+    <string name="onboarding_feature_privacy_desc">Ei mainoksia, ei tilejä eikä ulkoista tiedonkeruuta.</string>
+    <string name="onboarding_disclosure_title">Ilmoitus vanhempien valvonnasta</string>
+    <string name="onboarding_disclosure_desc">Tämä sovellus sisältää laitekohtaisia vanhempien valvontatyökaluja, jotka on tarkoitettu vain vanhemmille ja huoltajille lasten TV-käytön hallintaan:</string>
+    <string name="onboarding_disclosure_point_1">Seuraa päivittäistä ruutuaikaa ja sovellusten avaamishistoriaa paikallisesti tässä televisiossa.</string>
+    <string name="onboarding_disclosure_point_2">Kaikki tiedot pysyvät laitteellasi eikä niitä koskaan lähetetä ulkoisille palvelimille.</string>
+    <string name="onboarding_disclosure_point_3">Valvonnan tila näkyy aina selkeästi aloitusnäytöllä — ei koskaan piilotettuna.</string>
+    <string name="onboarding_disclosure_consent">Ymmärrän ja jatkan vanhempana/huoltajana</string>
+    <string name="onboarding_setup_title">Mukauta olohuoneesi</string>
+    <string name="onboarding_setup_desc">Valitse teema ja päivittäinen ruutuaikaraja. Voit muuttaa näitä milloin tahansa vanhempien asetuksissa.</string>
+    <string name="onboarding_theme_section">Olohuoneen teema</string>
+    <string name="onboarding_limit_section">Päivittäinen ruutuaikaraja</string>
+    <string name="onboarding_pin_title">Suojaa asetukset PIN-koodilla</string>
+    <string name="onboarding_pin_desc">Syötä oma 4-numeroinen PIN-koodi nyt tai jätä tyhjäksi käyttääksesi oletuskoodia (0000).</string>
+    <string name="onboarding_pin_default_note">Oletus-PIN: 0000</string>
+    <string name="onboarding_pin_custom_ready">Oma 4-numeroinen PIN valmis</string>
 </resources>

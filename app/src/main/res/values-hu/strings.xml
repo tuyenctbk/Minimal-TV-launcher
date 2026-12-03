@@ -173,4 +173,40 @@
     <string name="bedtime_time_format_pm">%1$d:%2$02d</string>
     <string name="bedtime_time_format_am">%1$d:%2$02d</string>
     <string name="next_break_bedtime_bullet">• Következő szünet: Lefekvési idő ekkor: %1$s</string>
+
+    <!-- Brand, UI Actions & Onboarding -->
+    <string name="splash_brand_minimal">MINIMAL</string>
+    <string name="splash_brand_tv">TV</string>
+    <string name="btn_reset_filters">Összes alkalmazás mutatása</string>
+    <string name="btn_dismiss">Bezárás</string>
+    <string name="btn_replay_onboarding">Beállítási útmutató újranézése</string>
+    <string name="btn_confirm">Megerősítés</string>
+    <string name="pin_masked_char">•</string>
+    <string name="onboarding_step_indicator">%1$d. lépés / %2$d</string>
+    <string name="onboarding_btn_skip">Kihagyás</string>
+    <string name="onboarding_btn_back">Vissza</string>
+    <string name="onboarding_btn_next">Tovább</string>
+    <string name="onboarding_btn_finish">Indító használata</string>
+    <string name="onboarding_welcome_title">Üdvözöl a Minimal TV Launcher</string>
+    <string name="onboarding_welcome_desc">Nyugodt, reklámmentes kezdőképernyő Android TV-hez és családoknak. Kedvenc alkalmazásaid letisztultan, felesleges sorok nélkül.</string>
+    <string name="onboarding_feature_clean_title">Letisztult nappali rács</string>
+    <string name="onboarding_feature_clean_desc">Gyors távirányítós navigáció okos kategóriákkal és azonnali kereséssel.</string>
+    <string name="onboarding_feature_guard_title">Beépített szülői felügyelet</string>
+    <string name="onboarding_feature_guard_desc">Alkalmazások zárolása, napi képernyőidő-korlát és lefekvési ütemterv.</string>
+    <string name="onboarding_feature_privacy_title">100% offline és privát</string>
+    <string name="onboarding_feature_privacy_desc">Nincsenek hirdetések, fiókok vagy külső adatgyűjtés.</string>
+    <string name="onboarding_disclosure_title">Szülői felügyeleti tájékoztató</string>
+    <string name="onboarding_disclosure_desc">Ez az alkalmazás helyi szülői felügyeleti eszközöket tartalmaz, kizárólag szülők és gondviselők számára a gyermekek tévézésének kezelésére:</string>
+    <string name="onboarding_disclosure_point_1">Helyben követi a napi képernyőidőt és az alkalmazásindítási előzményeket ezen a TV-n.</string>
+    <string name="onboarding_disclosure_point_2">Minden adat szigorúan az eszközön marad, és soha nem kerül külső szerverre.</string>
+    <string name="onboarding_disclosure_point_3">A felügyelet állapota mindig jól látható a kezdőképernyőn — soha nincs elrejtve.</string>
+    <string name="onboarding_disclosure_consent">Megértettem, szülőként/gondviselőként folytatom</string>
+    <string name="onboarding_setup_title">Nappali személyre szabása</string>
+    <string name="onboarding_setup_desc">Válaszd ki a kívánt témát és napi képernyőidő-korlátot. Később bármikor módosíthatod a Szülői beállításokban.</string>
+    <string name="onboarding_theme_section">Nappali téma</string>
+    <string name="onboarding_limit_section">Napi képernyőidő-keret</string>
+    <string name="onboarding_pin_title">Beállítások védelme PIN-kóddal</string>
+    <string name="onboarding_pin_desc">Adj meg most egy egyéni 4 jegyű PIN-kódot, vagy hagyd üresen az alapértelmezett PIN (0000) használatához.</string>
+    <string name="onboarding_pin_default_note">Alapértelmezett PIN: 0000</string>
+    <string name="onboarding_pin_custom_ready">Egyéni 4 jegyű PIN kész</string>
 </resources>

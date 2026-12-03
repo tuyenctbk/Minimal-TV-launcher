@@ -10,6 +10,8 @@ import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import kotlinx.coroutines.flow.Flow
 
 @Entity(tableName = "parental_settings")
@@ -32,7 +34,9 @@ data class ParentalSettings(
     val hasSharedApp: Boolean = false,
     val hasDismissedRatingPrompt: Boolean = false,
     val hasDismissedSharePrompt: Boolean = false,
-    val nextPromptLaunchThreshold: Int = 5
+    val nextPromptLaunchThreshold: Int = 30,
+    val hasCompletedOnboarding: Boolean = false,
+    val lastPromptTimestampMs: Long = 0L
 )
 
 @Entity(tableName = "app_restrictions")
@@ -114,13 +118,27 @@ interface LauncherDao {
     suspend fun clearLaunchLogs()
 }
 
-@Database(entities = [ParentalSettings::class, AppRestriction::class, LaunchLog::class], version = 4, exportSchema = false)
+@Database(entities = [ParentalSettings::class, AppRestriction::class, LaunchLog::class], version = 5, exportSchema = false)
 abstract class LauncherDatabase : RoomDatabase() {
     abstract fun launcherDao(): LauncherDao
 
     companion object {
         @Volatile
         private var INSTANCE: LauncherDatabase? = null
+
+        val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "ALTER TABLE parental_settings ADD COLUMN hasCompletedOnboarding INTEGER NOT NULL DEFAULT 1"
+                )
+                db.execSQL(
+                    "ALTER TABLE parental_settings ADD COLUMN lastPromptTimestampMs INTEGER NOT NULL DEFAULT 0"
+                )
+                db.execSQL(
+                    "UPDATE parental_settings SET nextPromptLaunchThreshold = MAX(nextPromptLaunchThreshold, appLaunchCount + 25)"
+                )
+            }
+        }
 
         fun getInstance(context: Context): LauncherDatabase {
             return INSTANCE ?: synchronized(this) {
@@ -129,6 +147,7 @@ abstract class LauncherDatabase : RoomDatabase() {
                     LauncherDatabase::class.java,
                     "tv_launcher_parental_db"
                 )
+                    .addMigrations(MIGRATION_4_5)
                     .fallbackToDestructiveMigration(dropAllTables = true)
                     .build()
                     .also { INSTANCE = it }

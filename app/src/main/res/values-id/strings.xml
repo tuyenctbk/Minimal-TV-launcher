@@ -173,4 +173,40 @@
     <string name="bedtime_time_format_pm">%1$d:%2$02d PM</string>
     <string name="bedtime_time_format_am">%1$d:%2$02d AM</string>
     <string name="next_break_bedtime_bullet">• Istirahat Berikutnya: Waktu Tidur pukul %1$s</string>
+
+    <!-- Brand, UI Actions & Onboarding -->
+    <string name="splash_brand_minimal">MINIMAL</string>
+    <string name="splash_brand_tv">TV</string>
+    <string name="btn_reset_filters">Tampilkan Semua Aplikasi</string>
+    <string name="btn_dismiss">Tutup</string>
+    <string name="btn_replay_onboarding">Ulangi Panduan Pengaturan</string>
+    <string name="btn_confirm">Konfirmasi</string>
+    <string name="pin_masked_char">•</string>
+    <string name="onboarding_step_indicator">Langkah %1$d dari %2$d</string>
+    <string name="onboarding_btn_skip">Lewati</string>
+    <string name="onboarding_btn_back">Kembali</string>
+    <string name="onboarding_btn_next">Lanjutkan</string>
+    <string name="onboarding_btn_finish">Mulai Gunakan Launcher</string>
+    <string name="onboarding_welcome_title">Selamat Datang di Minimal TV Launcher</string>
+    <string name="onboarding_welcome_desc">Layar utama yang tenang dan bebas iklan untuk Android TV dan keluarga. Akses aplikasi favorit dengan rapi tanpa baris sponsor.</string>
+    <string name="onboarding_feature_clean_title">Tampilan Ruang Keluarga Rapi</string>
+    <string name="onboarding_feature_clean_desc">Navigasi remote cepat dengan kategori pintar dan pencarian instan.</string>
+    <string name="onboarding_feature_guard_title">Kontrol Orang Tua Bawaan</string>
+    <string name="onboarding_feature_guard_desc">Kunci aplikasi, atur batas waktu layar harian, dan jadwalkan waktu tidur.</string>
+    <string name="onboarding_feature_privacy_title">100% Offline &amp; Privat</string>
+    <string name="onboarding_feature_privacy_desc">Tanpa iklan, tanpa akun, dan tanpa pengumpulan data eksternal.</string>
+    <string name="onboarding_disclosure_title">Pemberitahuan Pengawasan Orang Tua</string>
+    <string name="onboarding_disclosure_desc">Aplikasi ini menyertakan alat pemantauan orang tua di perangkat yang dirancang khusus bagi orang tua dan wali untuk mengelola tontonan TV anak:</string>
+    <string name="onboarding_disclosure_point_1">Mencatat waktu layar harian dan riwayat buka aplikasi secara lokal di TV ini.</string>
+    <string name="onboarding_disclosure_point_2">Semua data tetap tersimpan di perangkat Anda dan tidak pernah dikirim ke server luar.</string>
+    <string name="onboarding_disclosure_point_3">Status pengawasan selalu ditampilkan jelas di layar utama — tidak pernah disembunyikan.</string>
+    <string name="onboarding_disclosure_consent">Saya mengerti dan melanjutkan sebagai orang tua/wali</string>
+    <string name="onboarding_setup_title">Sesuaikan Ruang Keluarga Anda</string>
+    <string name="onboarding_setup_desc">Pilih tema pencahayaan dan batas waktu layar harian. Anda dapat mengubahnya kapan saja di Pengaturan Orang Tua.</string>
+    <string name="onboarding_theme_section">Tema Ruang Keluarga</string>
+    <string name="onboarding_limit_section">Batas Waktu Layar Harian</string>
+    <string name="onboarding_pin_title">Lindungi Pengaturan dengan PIN</string>
+    <string name="onboarding_pin_desc">Masukkan PIN orang tua 4 digit sekarang, atau biarkan kosong untuk PIN bawaan (0000).</string>
+    <string name="onboarding_pin_default_note">PIN bawaan: 0000</string>
+    <string name="onboarding_pin_custom_ready">PIN 4 digit khusus siap</string>
 </resources>

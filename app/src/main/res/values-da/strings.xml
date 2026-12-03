@@ -173,4 +173,40 @@
     <string name="bedtime_time_format_pm">%1$d:%2$02d</string>
     <string name="bedtime_time_format_am">%1$d:%2$02d</string>
     <string name="next_break_bedtime_bullet">• Næste pause: Sengetid kl. %1$s</string>
+
+    <!-- Brand, UI Actions & Onboarding -->
+    <string name="splash_brand_minimal">MINIMAL</string>
+    <string name="splash_brand_tv">TV</string>
+    <string name="btn_reset_filters">Vis alle apps</string>
+    <string name="btn_dismiss">Afvis</string>
+    <string name="btn_replay_onboarding">Afspil opsætningsguide igen</string>
+    <string name="btn_confirm">Bekræft</string>
+    <string name="pin_masked_char">•</string>
+    <string name="onboarding_step_indicator">Trin %1$d af %2$d</string>
+    <string name="onboarding_btn_skip">Spring over</string>
+    <string name="onboarding_btn_back">Tilbage</string>
+    <string name="onboarding_btn_next">Fortsæt</string>
+    <string name="onboarding_btn_finish">Begynd at bruge launcher</string>
+    <string name="onboarding_welcome_title">Velkommen til Minimal TV Launcher</string>
+    <string name="onboarding_welcome_desc">En rolig, reklamefri startskærm skabt til Android TV og familier. Hold favoritapps i fokus uden rod eller sponsorerede rækker.</string>
+    <string name="onboarding_feature_clean_title">Rent stue-gitter</string>
+    <string name="onboarding_feature_clean_desc">Hurtig D-pad-navigation med smarte kategorier og øjeblikkelig søgning.</string>
+    <string name="onboarding_feature_guard_title">Indbygget forældrekontrol</string>
+    <string name="onboarding_feature_guard_desc">Lås apps, indstil daglige skærmgrænser og planlæg sengetid.</string>
+    <string name="onboarding_feature_privacy_title">100% offline og privat</string>
+    <string name="onboarding_feature_privacy_desc">Ingen reklamer, ingen konti og ingen ekstern dataindsamling.</string>
+    <string name="onboarding_disclosure_title">Meddelelse om forældretilsyn</string>
+    <string name="onboarding_disclosure_desc">Denne app indeholder lokale værktøjer til forældretilsyn designet udelukkende til forældre og værger til at styre børns tv-tid:</string>
+    <string name="onboarding_disclosure_point_1">Registrerer daglig skærmtid og app-historik lokalt på dette TV.</string>
+    <string name="onboarding_disclosure_point_2">Alle data forbliver strengt på din enhed og sendes aldrig til eksterne servere.</string>
+    <string name="onboarding_disclosure_point_3">Tilsynsstatus vises altid tydeligt på startskærmen — aldrig skjult.</string>
+    <string name="onboarding_disclosure_consent">Jeg forstår og fortsætter som forælder/værge</string>
+    <string name="onboarding_setup_title">Tilpas din stue</string>
+    <string name="onboarding_setup_desc">Vælg dit foretrukne tema og daglige skærmtidsgrænse. Du kan altid ændre dette i Forældreindstillinger.</string>
+    <string name="onboarding_theme_section">Stuetema</string>
+    <string name="onboarding_limit_section">Daglig skærmtidstilladelse</string>
+    <string name="onboarding_pin_title">Beskyt indstillinger med en PIN-kode</string>
+    <string name="onboarding_pin_desc">Indtast en 4-cifret PIN-kode nu, eller lad den være tom for standardkoden (0000).</string>
+    <string name="onboarding_pin_default_note">Standard-PIN: 0000</string>
+    <string name="onboarding_pin_custom_ready">Brugerdefineret 4-cifret PIN klar</string>
 </resources>

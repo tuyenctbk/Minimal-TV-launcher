@@ -173,4 +173,40 @@
     <string name="bedtime_time_format_pm">%1$d:%2$02d</string>
     <string name="bedtime_time_format_am">%1$d:%2$02d</string>
     <string name="next_break_bedtime_bullet">• Nästa paus: Läggdags kl. %1$s</string>
+
+    <!-- Brand, UI Actions & Onboarding -->
+    <string name="splash_brand_minimal">MINIMAL</string>
+    <string name="splash_brand_tv">TV</string>
+    <string name="btn_reset_filters">Visa alla appar</string>
+    <string name="btn_dismiss">Stäng</string>
+    <string name="btn_replay_onboarding">Visa installationsguiden igen</string>
+    <string name="btn_confirm">Bekräfta</string>
+    <string name="pin_masked_char">•</string>
+    <string name="onboarding_step_indicator">Steg %1$d av %2$d</string>
+    <string name="onboarding_btn_skip">Hoppa över</string>
+    <string name="onboarding_btn_back">Tillbaka</string>
+    <string name="onboarding_btn_next">Fortsätt</string>
+    <string name="onboarding_btn_finish">Börja använda startaren</string>
+    <string name="onboarding_welcome_title">Välkommen till Minimal TV Launcher</string>
+    <string name="onboarding_welcome_desc">En lugn, reklamfri hemskärm byggd för Android TV och familjer. Håll favoritapparna i fokus utan röriga rekommendationer.</string>
+    <string name="onboarding_feature_clean_title">Rent vardagsrumsrutnät</string>
+    <string name="onboarding_feature_clean_desc">Snabb fjärrkontrollnavigering med smarta kategorier och snabbsökning.</string>
+    <string name="onboarding_feature_guard_title">Inbyggd föräldrakontroll</string>
+    <string name="onboarding_feature_guard_desc">Lås appar, ställ in daglig skärmtid och schemalägg läggdags.</string>
+    <string name="onboarding_feature_privacy_title">100 % offline och privat</string>
+    <string name="onboarding_feature_privacy_desc">Ingen reklam, inga konton och ingen extern datainsamling.</string>
+    <string name="onboarding_disclosure_title">Meddelande om föräldratillsyn</string>
+    <string name="onboarding_disclosure_desc">Den här appen innehåller lokala tillsynsverktyg avsedda enbart för föräldrar och vårdnadshavare för att hantera barns TV-tittande:</string>
+    <string name="onboarding_disclosure_point_1">Spårar daglig skärmtid och appstartshistorik lokalt på denna TV.</string>
+    <string name="onboarding_disclosure_point_2">All data stannar strikt på din enhet och skickas aldrig till externa servrar.</string>
+    <string name="onboarding_disclosure_point_3">Tillsynsstatus visas alltid tydligt på hemskärmen — aldrig dold.</string>
+    <string name="onboarding_disclosure_consent">Jag förstår och fortsätter som förälder/vårdnadshavare</string>
+    <string name="onboarding_setup_title">Anpassa ditt vardagsrum</string>
+    <string name="onboarding_setup_desc">Välj föredraget tema och daglig skärmtidsgräns. Du kan ändra detta när som helst i Föräldrainställningar.</string>
+    <string name="onboarding_theme_section">Vardagsrumstema</string>
+    <string name="onboarding_limit_section">Daglig skärmtidsgräns</string>
+    <string name="onboarding_pin_title">Skydda inställningar med PIN-kod</string>
+    <string name="onboarding_pin_desc">Ange en egen 4-siffrig PIN-kod nu eller lämna tomt för standard-PIN (0000).</string>
+    <string name="onboarding_pin_default_note">Standard-PIN: 0000</string>
+    <string name="onboarding_pin_custom_ready">Egen 4-siffrig PIN redo</string>
 </resources>

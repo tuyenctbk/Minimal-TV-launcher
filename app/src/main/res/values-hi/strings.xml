@@ -173,4 +173,40 @@
     <string name="bedtime_time_format_pm">%1$d:%2$02d अपराह्न</string>
     <string name="bedtime_time_format_am">%1$d:%2$02d पूर्वाह्न</string>
     <string name="next_break_bedtime_bullet">• अगला ब्रेक: सोने का समय %1$s</string>
+
+    <!-- Brand, UI Actions & Onboarding -->
+    <string name="splash_brand_minimal">MINIMAL</string>
+    <string name="splash_brand_tv">TV</string>
+    <string name="btn_reset_filters">सभी ऐप्स दिखाएं</string>
+    <string name="btn_dismiss">हटाएं</string>
+    <string name="btn_replay_onboarding">सेटअप गाइड फिर से देखें</string>
+    <string name="btn_confirm">पुष्टि करें</string>
+    <string name="pin_masked_char">•</string>
+    <string name="onboarding_step_indicator">चरण %1$d / %2$d</string>
+    <string name="onboarding_btn_skip">छोड़ें</string>
+    <string name="onboarding_btn_back">वापस</string>
+    <string name="onboarding_btn_next">जारी रखें</string>
+    <string name="onboarding_btn_finish">लॉन्चर शुरू करें</string>
+    <string name="onboarding_welcome_title">Minimal TV Launcher में आपका स्वागत है</string>
+    <string name="onboarding_welcome_desc">Android TV और परिवारों के लिए बनाया गया शांत, विज्ञापन-मुक्त होम स्क्रीन। बिना किसी झंझट के पसंदीदा ऐप्स सामने रखें।</string>
+    <string name="onboarding_feature_clean_title">साफ़ लिविंग रूम ग्रिड</string>
+    <string name="onboarding_feature_clean_desc">स्मार्ट श्रेणियों और तुरंत खोज के साथ तेज़ रिमोट नेविगेशन।</string>
+    <string name="onboarding_feature_guard_title">इन-बिल्ट पैरेंटल कंट्रोल</string>
+    <string name="onboarding_feature_guard_desc">ऐप्स लॉक करें, दैनिक स्क्रीन समय सीमा और सोने का समय सेट करें।</string>
+    <string name="onboarding_feature_privacy_title">100% ऑफ़लाइन और निजी</string>
+    <string name="onboarding_feature_privacy_desc">कोई विज्ञापन नहीं, कोई अकाउंट नहीं और कोई बाहरी डेटा संग्रह नहीं।</string>
+    <string name="onboarding_disclosure_title">अभिभावक निगरानी सूचना</string>
+    <string name="onboarding_disclosure_desc">इस ऐप में ऑन-डिवाइस पैरेंटल मॉनिटरिंग टूल शामिल हैं जो केवल माता-पिता और अभिभावकों द्वारा बच्चों के टीवी समय के प्रबंधन के लिए बनाए गए हैं:</string>
+    <string name="onboarding_disclosure_point_1">इस टीवी पर स्थानीय रूप से दैनिक स्क्रीन समय और ऐप लॉन्च इतिहास ट्रैक करता है।</string>
+    <string name="onboarding_disclosure_point_2">सारा डेटा केवल आपके डिवाइस पर रहता है और कभी बाहरी सर्वर पर नहीं भेजा जाता।</string>
+    <string name="onboarding_disclosure_point_3">निगरानी की स्थिति हमेशा होम स्क्रीन पर स्पष्ट दिखती है — कभी छिपाई नहीं जाती।</string>
+    <string name="onboarding_disclosure_consent">मैं समझता/समझती हूँ और अभिभावक के रूप में जारी रखता/रखती हूँ</string>
+    <string name="onboarding_setup_title">अपना लिविंग रूम कस्टमाइज़ करें</string>
+    <string name="onboarding_setup_desc">अपनी पसंदीदा थीम और दैनिक स्क्रीन समय सीमा चुनें। आप इन्हें कभी भी पैरेंट सेटिंग्स में बदल सकते हैं।</string>
+    <string name="onboarding_theme_section">लिविंग रूम थीम</string>
+    <string name="onboarding_limit_section">दैनिक स्क्रीन समय सीमा</string>
+    <string name="onboarding_pin_title">PIN से सेटिंग्स सुरक्षित करें</string>
+    <string name="onboarding_pin_desc">अभी 4-अंकों का कस्टम PIN दर्ज करें, या डिफ़ॉल्ट PIN (0000) रखने के लिए खाली छोड़ें।</string>
+    <string name="onboarding_pin_default_note">डिफ़ॉल्ट PIN: 0000</string>
+    <string name="onboarding_pin_custom_ready">कस्टम 4-अंकों का PIN तैयार है</string>
 </resources>

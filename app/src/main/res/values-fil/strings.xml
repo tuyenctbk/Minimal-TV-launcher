@@ -173,4 +173,40 @@
     <string name="bedtime_time_format_pm">%1$d:%2$02d PM</string>
     <string name="bedtime_time_format_am">%1$d:%2$02d AM</string>
     <string name="next_break_bedtime_bullet">• Susunod na Pahinga: Oras ng Pagtulog sa %1$s</string>
+
+    <!-- Brand, UI Actions & Onboarding -->
+    <string name="splash_brand_minimal">MINIMAL</string>
+    <string name="splash_brand_tv">TV</string>
+    <string name="btn_reset_filters">Ipakita Lahat ng App</string>
+    <string name="btn_dismiss">Isara</string>
+    <string name="btn_replay_onboarding">Ulitin ang Gabay sa Setup</string>
+    <string name="btn_confirm">Kumpirmahin</string>
+    <string name="pin_masked_char">•</string>
+    <string name="onboarding_step_indicator">Hakbang %1$d ng %2$d</string>
+    <string name="onboarding_btn_skip">Laktawan</string>
+    <string name="onboarding_btn_back">Bumalik</string>
+    <string name="onboarding_btn_next">Magpatuloy</string>
+    <string name="onboarding_btn_finish">Simulan ang Launcher</string>
+    <string name="onboarding_welcome_title">Maligayang pagdating sa Minimal TV Launcher</string>
+    <string name="onboarding_welcome_desc">Isang malinis at walang ad na home screen para sa Android TV at mga pamilya. Panatilihing madaling ma-access ang paboritong apps.</string>
+    <string name="onboarding_feature_clean_title">Malinis na Grid sa Sala</string>
+    <string name="onboarding_feature_clean_desc">Mabilis na D-pad navigation na may matatalinong kategorya at instant search.</string>
+    <string name="onboarding_feature_guard_title">Built-in na Parental Controls</string>
+    <string name="onboarding_feature_guard_desc">I-lock ang apps, magtakda ng pang-araw-araw na screen limit at oras ng pagtulog.</string>
+    <string name="onboarding_feature_privacy_title">100% Offline at Pribado</string>
+    <string name="onboarding_feature_privacy_desc">Walang ad, walang account, at walang kinokolektang data sa labas.</string>
+    <string name="onboarding_disclosure_title">Abiso sa Parental Supervision</string>
+    <string name="onboarding_disclosure_desc">May mga on-device parental monitoring tool ang app na ito para lamang sa mga magulang at tagapag-alaga upang pamahalaan ang panonood ng TV ng mga bata:</string>
+    <string name="onboarding_disclosure_point_1">Sinusubaybayan nang lokal sa TV na ito ang pang-araw-araw na screen time at kasaysayan ng app.</string>
+    <string name="onboarding_disclosure_point_2">Nananatili lamang sa iyong device ang lahat ng data at hindi kailanman ipinapadala sa labas.</string>
+    <string name="onboarding_disclosure_point_3">Palaging malinaw na nakikita ang supervision status sa home screen — hindi kailanman nakatago.</string>
+    <string name="onboarding_disclosure_consent">Naiintindihan ko at nagpapatuloy bilang magulang/tagapag-alaga</string>
+    <string name="onboarding_setup_title">I-personalize ang Iyong Sala</string>
+    <string name="onboarding_setup_desc">Piliin ang gusto mong tema at pang-araw-araw na limitasyon sa oras. Maaari mo itong baguhin anumang oras sa Parent Settings.</string>
+    <string name="onboarding_theme_section">Tema ng Sala</string>
+    <string name="onboarding_limit_section">Pang-araw-araw na Oras ng Screen</string>
+    <string name="onboarding_pin_title">Protektahan ang Settings gamit ang PIN</string>
+    <string name="onboarding_pin_desc">Maglagay ng 4-digit na PIN ngayon o iwanang blangko upang gamitin ang default na PIN (0000).</string>
+    <string name="onboarding_pin_default_note">Default na PIN: 0000</string>
+    <string name="onboarding_pin_custom_ready">Handa na ang custom na 4-digit PIN</string>
 </resources>

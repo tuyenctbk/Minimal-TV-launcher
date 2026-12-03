@@ -120,8 +120,10 @@ fun LauncherHomeScreen(
             }
             is LauncherUiState.Success -> {
                 val settings = state.settings
-                val isLocked = state.isLocked && !isBypassed
+                val showOnboarding = !settings.hasCompletedOnboarding || viewModel.showOnboardingOverride
+                val isLocked = state.isLocked && !isBypassed && !showOnboarding
                 val activeScreenMode = when {
+                    showOnboarding -> "ONBOARDING"
                     isLocked -> "LOCKED"
                     viewModel.showParentalSettings -> "SETTINGS"
                     else -> "HOME"
@@ -134,8 +136,25 @@ fun LauncherHomeScreen(
                     },
                     label = "launcherScreenTransition"
                 ) { mode ->
+                // 0. First-launch / replay TV Onboarding & Parental Supervision Notice
+                if (mode == "ONBOARDING") {
+                    OnboardingScreen(
+                        initialThemeMode = settings.themeMode,
+                        initialDailyLimitMinutes = settings.dailyLimitMinutes,
+                        onPreviewThemeChange = { previewMode ->
+                            viewModel.setThemeMode(previewMode)
+                        },
+                        onComplete = { chosenTheme, chosenLimit, chosenPin ->
+                            viewModel.completeOnboarding(
+                                themeMode = chosenTheme,
+                                dailyLimitMinutes = chosenLimit,
+                                customPin = chosenPin
+                            )
+                        }
+                    )
+                }
                 // 1. If currently locked under bedtime or screentime rules, render full-screen block overlay
-                if (mode == "LOCKED") {
+                else if (mode == "LOCKED") {
                     FullscreenLockOverlay(
                         reason = state.lockReason,
                         onBypassClicked = {
@@ -525,7 +544,12 @@ fun LauncherHomeScreen(
                         }
 
                         val isBedtimeNow = viewModel.isBedtimeActive(settings)
-                        val showBedtimeWarning = !isBedtimeNow && !isLocked && !isBypassed && minutesUntilBedtime in 1..15
+                        val todayWarningKey = settings.lastActiveDate
+                        val showBedtimeWarning = !isBedtimeNow &&
+                            !isLocked &&
+                            !isBypassed &&
+                            minutesUntilBedtime in 1..15 &&
+                            viewModel.bedtimeWarningDismissedForDay != todayWarningKey
 
                         AnimatedVisibility(
                             visible = showBedtimeWarning,
@@ -570,15 +594,30 @@ fun LauncherHomeScreen(
                                             )
                                         )
                                     }
+                                    TextButton(
+                                        onClick = { viewModel.dismissBedtimeWarning(todayWarningKey) }
+                                    ) {
+                                        Text(
+                                            text = stringResource(R.string.btn_dismiss),
+                                            style = MaterialTheme.typography.labelSmall.copy(
+                                                fontWeight = FontWeight.Bold,
+                                                color = Color(0xFFF59E0B)
+                                            )
+                                        )
+                                    }
                                 }
                             }
                         }
 
-                        // Non-intrusive Rating & Sharing Suggestions
-                        val showRatingSuggestion = !settings.hasRatedApp && !settings.hasDismissedRatingPrompt && settings.appLaunchCount >= settings.nextPromptLaunchThreshold
-                        val showShareSuggestion = settings.hasRatedApp && !settings.hasSharedApp && !settings.hasDismissedSharePrompt && settings.appLaunchCount >= settings.nextPromptLaunchThreshold
+                        // Low-frequency, non-intrusive Rating & Sharing Suggestions (30+ launches & 14-day cooldown)
+                        val showRatingSuggestion = viewModel.shouldShowRatingPrompt(settings)
+                        val showShareSuggestion = viewModel.shouldShowSharePrompt(settings)
 
-                        if (showRatingSuggestion) {
+                        AnimatedVisibility(
+                            visible = showRatingSuggestion,
+                            enter = fadeIn(tween(240)) + expandVertically(),
+                            exit = fadeOut(tween(180)) + shrinkVertically()
+                        ) {
                             Card(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -643,7 +682,13 @@ fun LauncherHomeScreen(
                                     }
                                 }
                             }
-                        } else if (showShareSuggestion) {
+                        }
+
+                        AnimatedVisibility(
+                            visible = !showRatingSuggestion && showShareSuggestion,
+                            enter = fadeIn(tween(240)) + expandVertically(),
+                            exit = fadeOut(tween(180)) + shrinkVertically()
+                        ) {
                             Card(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -818,18 +863,30 @@ fun LauncherHomeScreen(
                             categories.forEach { cat ->
                                 val isSelected = selectedCategory.equals(cat, ignoreCase = true)
                                 var isChipFocused by remember { mutableStateOf(false) }
-                                val chipScale by animateFloatAsState(targetValue = if (isChipFocused) 1.08f else 1.0f)
+                                val chipScale by animateFloatAsState(
+                                    targetValue = if (isChipFocused) 1.08f else 1.0f,
+                                    animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
+                                    label = "catChipScale_$cat"
+                                )
 
-                                val chipBg = when {
-                                    isSelected -> MaterialTheme.colorScheme.primary
-                                    isChipFocused -> MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)
-                                    else -> MaterialTheme.colorScheme.surface.copy(alpha = 0.7f)
-                                }
-                                val chipTextColor = when {
-                                    isSelected -> Color.White
-                                    isChipFocused -> MaterialTheme.colorScheme.primary
-                                    else -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f)
-                                }
+                                val chipBg by animateColorAsState(
+                                    targetValue = when {
+                                        isSelected -> MaterialTheme.colorScheme.primary
+                                        isChipFocused -> MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)
+                                        else -> MaterialTheme.colorScheme.surface.copy(alpha = 0.7f)
+                                    },
+                                    animationSpec = tween(160),
+                                    label = "catChipBg_$cat"
+                                )
+                                val chipTextColor by animateColorAsState(
+                                    targetValue = when {
+                                        isSelected -> Color.White
+                                        isChipFocused -> MaterialTheme.colorScheme.primary
+                                        else -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f)
+                                    },
+                                    animationSpec = tween(160),
+                                    label = "catChipText_$cat"
+                                )
 
                                 Row(
                                     modifier = Modifier
@@ -947,6 +1004,41 @@ fun LauncherHomeScreen(
                                         ),
                                         textAlign = TextAlign.Center
                                     )
+                                    if (searchQuery.isNotEmpty() || selectedCategory != "All") {
+                                        var isResetFilterFocused by remember { mutableStateOf(false) }
+                                        Button(
+                                            onClick = {
+                                                searchQuery = ""
+                                                isSearchActive = false
+                                                viewModel.selectCategory("All")
+                                            },
+                                            colors = ButtonDefaults.buttonColors(
+                                                containerColor = MaterialTheme.colorScheme.primary
+                                            ),
+                                            shape = RoundedCornerShape(12.dp),
+                                            modifier = Modifier
+                                                .padding(top = 6.dp)
+                                                .onFocusChanged { isResetFilterFocused = it.isFocused }
+                                                .border(
+                                                    width = if (isResetFilterFocused) 2.dp else 0.dp,
+                                                    color = Color.White,
+                                                    shape = RoundedCornerShape(12.dp)
+                                                )
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.Default.Refresh,
+                                                contentDescription = null,
+                                                tint = Color.White,
+                                                modifier = Modifier.size(16.dp)
+                                            )
+                                            Spacer(modifier = Modifier.width(6.dp))
+                                            Text(
+                                                text = stringResource(R.string.btn_reset_filters),
+                                                color = Color.White,
+                                                fontWeight = FontWeight.Bold
+                                            )
+                                        }
+                                    }
                                 }
                             }
                         } else {

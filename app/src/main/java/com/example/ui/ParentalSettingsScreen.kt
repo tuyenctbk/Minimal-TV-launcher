@@ -4,6 +4,15 @@ import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.ExperimentalAnimationApi
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -24,6 +33,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -195,7 +205,13 @@ fun ParentalSettingsScreen(
                             .weight(1f)
                             .padding(16.dp)
                     ) {
-                        AnimatedContent(targetState = activeTab) { tab ->
+                        AnimatedContent(
+                            targetState = activeTab,
+                            transitionSpec = {
+                                (fadeIn(tween(220)) + slideInVertically(tween(220)) { it / 24 }) togetherWith fadeOut(tween(140))
+                            },
+                            label = "settingsTabContent"
+                        ) { tab ->
                             when (tab) {
                                 ParentalTab.APP_RESTRICTIONS -> AppRestrictionsTab(apps = apps, viewModel = viewModel)
                                 ParentalTab.SCREENTIME_LIMIT -> ScreentimeLimitsTab(settings = settings, viewModel = viewModel)
@@ -252,23 +268,42 @@ fun ParentalSettingsScreen(
                         ParentalTab.entries.forEach { tab ->
                             var isTabFocused by remember { mutableStateOf(false) }
                             val isSelected = activeTab == tab
-                            val tabBg = when {
-                                isSelected -> MaterialTheme.colorScheme.primary
-                                isTabFocused -> MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)
-                                else -> Color.Transparent
-                            }
-                            val textColor = when {
-                                isSelected -> Color.White
-                                isTabFocused -> MaterialTheme.colorScheme.primary
-                                else -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
-                            }
+                            val tabBg by animateColorAsState(
+                                targetValue = when {
+                                    isSelected -> MaterialTheme.colorScheme.primary
+                                    isTabFocused -> MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)
+                                    else -> Color.Transparent
+                                },
+                                animationSpec = tween(160),
+                                label = "sidebarTabBg_${tab.name}"
+                            )
+                            val textColor by animateColorAsState(
+                                targetValue = when {
+                                    isSelected -> Color.White
+                                    isTabFocused -> MaterialTheme.colorScheme.primary
+                                    else -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+                                },
+                                animationSpec = tween(160),
+                                label = "sidebarTabText_${tab.name}"
+                            )
+                            val tabScale by animateFloatAsState(
+                                targetValue = if (isTabFocused) 1.03f else 1f,
+                                animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
+                                label = "sidebarTabScale_${tab.name}"
+                            )
 
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .height(48.dp)
+                                    .scale(tabScale)
                                     .clip(RoundedCornerShape(8.dp))
                                     .background(tabBg)
+                                    .border(
+                                        width = if (isTabFocused && !isSelected) 1.5.dp else 0.dp,
+                                        color = if (isTabFocused && !isSelected) MaterialTheme.colorScheme.primary else Color.Transparent,
+                                        shape = RoundedCornerShape(8.dp)
+                                    )
                                     .onFocusChanged { isTabFocused = it.isFocused }
                                     .focusable()
                                     .clickable { activeTab = tab }
@@ -335,7 +370,13 @@ fun ParentalSettingsScreen(
                             .weight(1f)
                             .padding(24.dp)
                     ) {
-                        AnimatedContent(targetState = activeTab) { tab ->
+                        AnimatedContent(
+                            targetState = activeTab,
+                            transitionSpec = {
+                                (fadeIn(tween(220)) + slideInVertically(tween(220)) { it / 24 }) togetherWith fadeOut(tween(140))
+                            },
+                            label = "settingsTabContent"
+                        ) { tab ->
                             when (tab) {
                                 ParentalTab.APP_RESTRICTIONS -> {
                                     AppRestrictionsTab(apps = apps, viewModel = viewModel)
@@ -1023,11 +1064,36 @@ fun SupervisionLogsTab(
 ) {
     val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsState()
+    var showResetConfirmDialog by remember { mutableStateOf(false) }
     val usageTodayMin = if (uiState is LauncherUiState.Success) {
         val settings = (uiState as LauncherUiState.Success).settings
         (settings.usageTodayMs / (60 * 1000L)).toInt()
     } else {
         0
+    }
+
+    if (showResetConfirmDialog) {
+        AlertDialog(
+            onDismissRequest = { showResetConfirmDialog = false },
+            title = { Text(stringResource(R.string.dialog_reset_screentime_title)) },
+            text = { Text(stringResource(R.string.dialog_reset_screentime_desc)) },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showResetConfirmDialog = false
+                        viewModel.resetTodayUsage()
+                        Toast.makeText(context, context.getString(R.string.toast_screentime_reset), Toast.LENGTH_SHORT).show()
+                    }
+                ) {
+                    Text(stringResource(R.string.btn_confirm))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showResetConfirmDialog = false }) {
+                    Text(stringResource(R.string.btn_cancel))
+                }
+            }
+        )
     }
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
@@ -1058,8 +1124,7 @@ fun SupervisionLogsTab(
                         var isResetUsageFocused by remember { mutableStateOf(false) }
                         Button(
                             onClick = {
-                                viewModel.resetTodayUsage()
-                                Toast.makeText(context, context.getString(R.string.toast_screentime_reset), Toast.LENGTH_SHORT).show()
+                                showResetConfirmDialog = true
                             },
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = if (isResetUsageFocused) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
@@ -1120,8 +1185,7 @@ fun SupervisionLogsTab(
                         var isResetUsageFocused by remember { mutableStateOf(false) }
                         Button(
                             onClick = {
-                                viewModel.resetTodayUsage()
-                                Toast.makeText(context, context.getString(R.string.toast_screentime_reset), Toast.LENGTH_SHORT).show()
+                                showResetConfirmDialog = true
                             },
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = if (isResetUsageFocused) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
@@ -1220,6 +1284,11 @@ fun SupervisionLogsTab(
                                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                     topApps.forEach { (appName, count) ->
                                         val pct = count.toFloat() / maxLaunches
+                                        val animatedPct by animateFloatAsState(
+                                            targetValue = pct,
+                                            animationSpec = tween(durationMillis = 520),
+                                            label = "launchBar_$appName"
+                                        )
                                         Column {
                                             Row(
                                                 modifier = Modifier.fillMaxWidth(),
@@ -1240,7 +1309,7 @@ fun SupervisionLogsTab(
                                                 Box(
                                                     modifier = Modifier
                                                         .fillMaxHeight()
-                                                        .fillMaxWidth(pct)
+                                                        .fillMaxWidth(animatedPct)
                                                         .clip(CircleShape)
                                                         .background(MaterialTheme.colorScheme.primary)
                                                 )
@@ -1309,6 +1378,11 @@ fun SupervisionLogsTab(
                                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                     topApps.forEach { (appName, count) ->
                                         val pct = count.toFloat() / maxLaunches
+                                        val animatedPct by animateFloatAsState(
+                                            targetValue = pct,
+                                            animationSpec = tween(durationMillis = 520),
+                                            label = "launchBar_$appName"
+                                        )
                                         Column {
                                             Row(
                                                 modifier = Modifier.fillMaxWidth(),
@@ -1329,7 +1403,7 @@ fun SupervisionLogsTab(
                                                 Box(
                                                     modifier = Modifier
                                                         .fillMaxHeight()
-                                                        .fillMaxWidth(pct)
+                                                        .fillMaxWidth(animatedPct)
                                                         .clip(CircleShape)
                                                         .background(MaterialTheme.colorScheme.primary)
                                                 )
@@ -1669,11 +1743,12 @@ fun PinConfigurationTab(
     var errMsg by remember { mutableStateOf("") }
 
     val defaultProfileName = stringResource(R.string.default_profile_name)
-    var profileNameInput by remember { mutableStateOf(settings.profileName.ifEmpty { defaultProfileName }) }
+    var profileNameInput by remember(settings.profileName) { mutableStateOf(settings.profileName.ifEmpty { defaultProfileName }) }
     var profileSuccessMsg by remember { mutableStateOf("") }
 
-    var recoveryEmailInput by remember { mutableStateOf(settings.recoveryEmail) }
+    var recoveryEmailInput by remember(settings.recoveryEmail) { mutableStateOf(settings.recoveryEmail) }
     var emailSuccessMsg by remember { mutableStateOf("") }
+    var emailErrMsg by remember { mutableStateOf("") }
     var simulatedOtpCode by remember { mutableStateOf("") }
 
     val pinSavedMsg = stringResource(R.string.pin_saved_success)
@@ -1681,6 +1756,7 @@ fun PinConfigurationTab(
     val otpValidMsg = stringResource(R.string.recovery_code_generated_valid)
     val profileSavedMsg = stringResource(R.string.toast_profile_saved)
     val emailSavedMsg = stringResource(R.string.toast_email_saved)
+    val invalidEmailErr = stringResource(R.string.recovery_invalid_email_err)
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -1788,8 +1864,9 @@ fun PinConfigurationTab(
                         text = stringResource(R.string.pin_current_protection),
                         style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
                     )
+                    val maskedChar = stringResource(R.string.pin_masked_char)
                     Text(
-                        text = settings.pin.map { "*" }.joinToString(""),
+                        text = settings.pin.map { maskedChar }.joinToString(" "),
                         style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                     )
                 }
@@ -1970,7 +2047,9 @@ fun PinConfigurationTab(
                             onValueChange = {
                                 recoveryEmailInput = it
                                 emailSuccessMsg = ""
+                                emailErrMsg = ""
                             },
+                            placeholder = { Text(stringResource(R.string.recovery_email_placeholder)) },
                             singleLine = true,
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedTextColor = MaterialTheme.colorScheme.onSurface,
@@ -1985,9 +2064,14 @@ fun PinConfigurationTab(
                         var isSaveEmailFocused by remember { mutableStateOf(false) }
                         Button(
                             onClick = {
-                                if (recoveryEmailInput.contains("@")) {
-                                    viewModel.setRecoveryEmail(recoveryEmailInput.trim())
+                                val trimmed = recoveryEmailInput.trim()
+                                if (trimmed.contains("@") && trimmed.contains(".")) {
+                                    viewModel.setRecoveryEmail(trimmed)
+                                    emailErrMsg = ""
                                     emailSuccessMsg = emailSavedMsg
+                                } else {
+                                    emailSuccessMsg = ""
+                                    emailErrMsg = invalidEmailErr
                                 }
                             },
                             colors = ButtonDefaults.buttonColors(
@@ -2064,6 +2148,9 @@ fun PinConfigurationTab(
                     if (emailSuccessMsg.isNotEmpty()) {
                         Text(text = emailSuccessMsg, color = AccentGreen, style = MaterialTheme.typography.bodySmall)
                     }
+                    if (emailErrMsg.isNotEmpty()) {
+                        Text(text = emailErrMsg, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                    }
                 }
             }
         }
@@ -2130,6 +2217,29 @@ fun PinConfigurationTab(
                         fontWeight = FontWeight.Bold
                     )
                 }
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            var isReplayFocused by remember { mutableStateOf(false) }
+            Button(
+                onClick = { viewModel.replayOnboarding() },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = if (isReplayFocused) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
+                ),
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .onFocusChanged { isReplayFocused = it.isFocused }
+                    .border(1.dp, if (isReplayFocused) Color.White else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f), RoundedCornerShape(12.dp))
+            ) {
+                Icon(Icons.Default.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp), tint = if (isReplayFocused) Color.White else MaterialTheme.colorScheme.primary)
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = stringResource(R.string.btn_replay_onboarding),
+                    color = if (isReplayFocused) Color.White else MaterialTheme.colorScheme.onSurface,
+                    fontWeight = FontWeight.Bold
+                )
             }
         }
     }

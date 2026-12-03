@@ -173,4 +173,40 @@
     <string name="bedtime_time_format_pm">下午 %1$d:%2$02d</string>
     <string name="bedtime_time_format_am">上午 %1$d:%2$02d</string>
     <string name="next_break_bedtime_bullet">• 下次休息：就寢時間 %1$s</string>
+
+    <!-- Brand, UI Actions & Onboarding -->
+    <string name="splash_brand_minimal">MINIMAL</string>
+    <string name="splash_brand_tv">TV</string>
+    <string name="btn_reset_filters">顯示所有應用程式</string>
+    <string name="btn_dismiss">關閉</string>
+    <string name="btn_replay_onboarding">重新檢視設定指南</string>
+    <string name="btn_confirm">確認</string>
+    <string name="pin_masked_char">•</string>
+    <string name="onboarding_step_indicator">第 %1$d 步，共 %2$d 步</string>
+    <string name="onboarding_btn_skip">略過設定</string>
+    <string name="onboarding_btn_back">上一步</string>
+    <string name="onboarding_btn_next">繼續</string>
+    <string name="onboarding_btn_finish">開始使用啟動器</string>
+    <string name="onboarding_welcome_title">歡迎使用 Minimal TV Launcher</string>
+    <string name="onboarding_welcome_desc">專為 Android TV 與家庭打造的純淨無廣告主畫面，讓常用應用程式一目了然，告別雜亂推薦。</string>
+    <string name="onboarding_feature_clean_title">簡潔客廳應用網格</string>
+    <string name="onboarding_feature_clean_desc">流暢遙控器方向鍵操作，支援智慧分類與即時搜尋。</string>
+    <string name="onboarding_feature_guard_title">內建家長監護</string>
+    <string name="onboarding_feature_guard_desc">鎖定干擾應用、設定每日螢幕時間上限與就寢排程。</string>
+    <string name="onboarding_feature_privacy_title">100% 離線與隱私保護</string>
+    <string name="onboarding_feature_privacy_desc">無廣告、免帳號，零外部資料收集。</string>
+    <string name="onboarding_disclosure_title">家長監護說明</string>
+    <string name="onboarding_disclosure_desc">本應用程式包含專為家長與監護人設計的本機監護工具，用於管理孩童的電視觀看時間：</string>
+    <string name="onboarding_disclosure_point_1">僅在此電視本機記錄每日螢幕使用時間與應用啟動紀錄。</string>
+    <string name="onboarding_disclosure_point_2">所有資料均嚴格保留於您的裝置中，絕不傳送至外部伺服器。</string>
+    <string name="onboarding_disclosure_point_3">監護狀態永遠清楚顯示於主畫面上，絕不隱藏。</string>
+    <string name="onboarding_disclosure_consent">我了解並以家長／監護人身分繼續</string>
+    <string name="onboarding_setup_title">個人化您的客廳體驗</string>
+    <string name="onboarding_setup_desc">選擇偏好的燈光主題與每日螢幕時間限制，隨時可在家長設定中調整。</string>
+    <string name="onboarding_theme_section">客廳主題</string>
+    <string name="onboarding_limit_section">每日螢幕時間上限</string>
+    <string name="onboarding_pin_title">使用 PIN 碼保護設定</string>
+    <string name="onboarding_pin_desc">立即輸入自訂 4 位數家長 PIN 碼，或留空以使用預設 PIN（0000），稍後可於安全性設定中變更。</string>
+    <string name="onboarding_pin_default_note">預設 PIN：0000</string>
+    <string name="onboarding_pin_custom_ready">自訂 4 位數 PIN 碼已就緒</string>
 </resources>
