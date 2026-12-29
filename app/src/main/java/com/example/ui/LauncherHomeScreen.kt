@@ -92,7 +92,6 @@ fun LauncherHomeScreen(
     var showPauseDialog by remember { mutableStateOf(false) }
     var showChoreBonusDialog by remember { mutableStateOf(false) }
     var showProfileSwitcherDialog by remember { mutableStateOf(false) }
-    var isAmbientClockActive by remember { mutableStateOf(false) }
     var lastUserInteractionMs by remember { mutableLongStateOf(System.currentTimeMillis()) }
 
     LaunchedEffect(use24HourClock) {
@@ -256,23 +255,34 @@ fun LauncherHomeScreen(
                                 }
                             }
 
+                            LaunchedEffect(Unit) {
+                                lastUserInteractionMs = System.currentTimeMillis()
+                            }
+
                             // Auto-enter Ambient Idle Clock after configured inactivity window on HOME
                             LaunchedEffect(
                                 settings.ambientClockEnabled,
                                 settings.ambientIdleMinutes,
-                                isAmbientClockActive,
+                                viewModel.isAmbientClockActive,
                                 showPauseDialog,
                                 showChoreBonusDialog,
                                 showProfileSwitcherDialog,
-                                viewModel.showPinPromptForSettings
+                                selectedAppForOptions,
+                                viewModel.showPinPromptForSettings,
+                                viewModel.showPinRecoveryDialog
                             ) {
-                                val anyModalOpen = showPauseDialog || showChoreBonusDialog || showProfileSwitcherDialog || viewModel.showPinPromptForSettings || selectedAppForOptions != null
-                                if (settings.ambientClockEnabled && settings.ambientIdleMinutes > 0 && !isAmbientClockActive && !anyModalOpen) {
+                                val anyModalOpen = showPauseDialog ||
+                                    showChoreBonusDialog ||
+                                    showProfileSwitcherDialog ||
+                                    selectedAppForOptions != null ||
+                                    viewModel.showPinPromptForSettings ||
+                                    viewModel.showPinRecoveryDialog
+                                if (settings.ambientClockEnabled && settings.ambientIdleMinutes > 0 && !viewModel.isAmbientClockActive && !anyModalOpen) {
                                     val idleThresholdMs = settings.ambientIdleMinutes * 60_000L
-                                    while (!isAmbientClockActive) {
+                                    while (!viewModel.isAmbientClockActive) {
                                         val elapsed = System.currentTimeMillis() - lastUserInteractionMs
                                         if (elapsed >= idleThresholdMs) {
-                                            isAmbientClockActive = true
+                                            viewModel.isAmbientClockActive = true
                                             break
                                         }
                                         delay((idleThresholdMs - elapsed).coerceIn(5_000L, 15_000L))
@@ -316,7 +326,7 @@ fun LauncherHomeScreen(
                                         themeMode = themeMode,
                                         currentTime = currentTime,
                                         onOpenProfileSwitcher = { showProfileSwitcherDialog = true },
-                                        onOpenAmbientClock = { isAmbientClockActive = true },
+                                        onOpenAmbientClock = { viewModel.isAmbientClockActive = true },
                                         onOpenChoreBonus = { showChoreBonusDialog = true },
                                         onOpenPauseDialog = { showPauseDialog = true },
                                         onToggleTheme = { viewModel.toggleThemeMode() },
@@ -539,7 +549,7 @@ fun LauncherHomeScreen(
                                 }
 
                                 // Calm Living-Room Ambient Idle Clock Overlay
-                                if (isAmbientClockActive && settings.ambientClockEnabled) {
+                                if (viewModel.isAmbientClockActive && settings.ambientClockEnabled) {
                                     val activeProf = state.kidProfiles.firstOrNull { it.id == settings.activeProfileId }
                                         ?: state.kidProfiles.firstOrNull { it.isActive }
                                     val bedtimeWindow = viewModel.getUpcomingBedtimeWindow(settings)
@@ -581,7 +591,7 @@ fun LauncherHomeScreen(
                                         isNightDimActive = nightDimActive,
                                         onWake = {
                                             lastUserInteractionMs = System.currentTimeMillis()
-                                            isAmbientClockActive = false
+                                            viewModel.isAmbientClockActive = false
                                         }
                                     )
                                 }

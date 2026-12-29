@@ -32,6 +32,7 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -62,6 +63,32 @@ fun ParentalAmbientClockCard(
     onToggleNightDim: (Boolean) -> Unit = {},
     onUpdateScheduledMessages: (morning: String, afternoon: String, evening: String) -> Unit = { _, _, _ -> }
 ) {
+    var familyMsg by remember { mutableStateOf(settings.ambientFamilyMessage) }
+    var morningMsg by remember { mutableStateOf(settings.ambientMorningMessage) }
+    var afternoonMsg by remember { mutableStateOf(settings.ambientAfternoonMessage) }
+    var eveningMsg by remember { mutableStateOf(settings.ambientEveningMessage) }
+
+    LaunchedEffect(settings.ambientFamilyMessage) {
+        if (settings.ambientFamilyMessage != familyMsg.trim()) {
+            familyMsg = settings.ambientFamilyMessage
+        }
+    }
+    LaunchedEffect(settings.ambientMorningMessage) {
+        if (settings.ambientMorningMessage != morningMsg.trim()) {
+            morningMsg = settings.ambientMorningMessage
+        }
+    }
+    LaunchedEffect(settings.ambientAfternoonMessage) {
+        if (settings.ambientAfternoonMessage != afternoonMsg.trim()) {
+            afternoonMsg = settings.ambientAfternoonMessage
+        }
+    }
+    LaunchedEffect(settings.ambientEveningMessage) {
+        if (settings.ambientEveningMessage != eveningMsg.trim()) {
+            eveningMsg = settings.ambientEveningMessage
+        }
+    }
+
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -176,8 +203,12 @@ fun ParentalAmbientClockCard(
                     }
 
                     OutlinedTextField(
-                        value = settings.ambientFamilyMessage,
-                        onValueChange = onUpdateMessage,
+                        value = familyMsg,
+                        onValueChange = { input ->
+                            val clipped = input.take(160)
+                            familyMsg = clipped
+                            onUpdateMessage(clipped)
+                        },
                         label = { Text(stringResource(R.string.ambient_message_label)) },
                         placeholder = { Text(stringResource(R.string.ambient_message_hint)) },
                         singleLine = true,
@@ -205,7 +236,7 @@ fun ParentalAmbientClockCard(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         presets.forEachIndexed { idx, preset ->
-                            val isSelected = settings.ambientFamilyMessage == preset
+                            val isSelected = familyMsg.trim() == preset
                             Box(
                                 modifier = Modifier
                                     .height(48.dp)
@@ -214,7 +245,10 @@ fun ParentalAmbientClockCard(
                                     .background(
                                         if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
                                     )
-                                    .clickable { onUpdateMessage(preset) }
+                                    .clickable {
+                                        familyMsg = preset
+                                        onUpdateMessage(preset)
+                                    }
                                     .padding(horizontal = 12.dp),
                                 contentAlignment = Alignment.Center
                             ) {
@@ -298,9 +332,11 @@ fun ParentalAmbientClockCard(
                         )
                     )
                     OutlinedTextField(
-                        value = settings.ambientMorningMessage,
-                        onValueChange = {
-                            onUpdateScheduledMessages(it, settings.ambientAfternoonMessage, settings.ambientEveningMessage)
+                        value = morningMsg,
+                        onValueChange = { input ->
+                            val clipped = input.take(160)
+                            morningMsg = clipped
+                            onUpdateScheduledMessages(clipped, afternoonMsg, eveningMsg)
                         },
                         label = { Text(stringResource(R.string.ambient_morning_note_label)) },
                         singleLine = true,
@@ -316,9 +352,11 @@ fun ParentalAmbientClockCard(
                             .testTag("ambient_msg_morning")
                     )
                     OutlinedTextField(
-                        value = settings.ambientAfternoonMessage,
-                        onValueChange = {
-                            onUpdateScheduledMessages(settings.ambientMorningMessage, it, settings.ambientEveningMessage)
+                        value = afternoonMsg,
+                        onValueChange = { input ->
+                            val clipped = input.take(160)
+                            afternoonMsg = clipped
+                            onUpdateScheduledMessages(morningMsg, clipped, eveningMsg)
                         },
                         label = { Text(stringResource(R.string.ambient_afternoon_note_label)) },
                         singleLine = true,
@@ -334,9 +372,11 @@ fun ParentalAmbientClockCard(
                             .testTag("ambient_msg_afternoon")
                     )
                     OutlinedTextField(
-                        value = settings.ambientEveningMessage,
-                        onValueChange = {
-                            onUpdateScheduledMessages(settings.ambientMorningMessage, settings.ambientAfternoonMessage, it)
+                        value = eveningMsg,
+                        onValueChange = { input ->
+                            val clipped = input.take(160)
+                            eveningMsg = clipped
+                            onUpdateScheduledMessages(morningMsg, afternoonMsg, clipped)
                         },
                         label = { Text(stringResource(R.string.ambient_evening_note_label)) },
                         singleLine = true,

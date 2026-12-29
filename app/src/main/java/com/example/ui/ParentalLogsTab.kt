@@ -151,7 +151,15 @@ fun SupervisionLogsTab(
                         onClick = {
                             viewModel.touchParentSessionActivity()
                             val stamp = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
-                            exportCsvLauncher.launch("tv_usage_report_$stamp.csv")
+                            try {
+                                exportCsvLauncher.launch("tv_usage_report_$stamp.csv")
+                            } catch (_: Exception) {
+                                Toast.makeText(
+                                    context,
+                                    context.getString(R.string.toast_report_export_failed),
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
                         },
                         colors = ButtonDefaults.buttonColors(
                             containerColor = if (isExportFocused) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant

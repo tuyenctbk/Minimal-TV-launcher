@@ -484,32 +484,40 @@ class LauncherRepository(
 
     suspend fun setBedtimeEnabled(enabled: Boolean) {
         val settings = getSettings()
-        dao.saveSettings(settings.copy(bedtimeEnabled = enabled))
+        val updated = settings.copy(bedtimeEnabled = enabled)
+        dao.saveSettings(updated)
+        syncActiveProfileFromSettings(updated)
     }
 
     suspend fun setWeekendBedtimeEnabled(enabled: Boolean) {
         val settings = getSettings()
-        dao.saveSettings(settings.copy(weekendBedtimeEnabled = enabled))
+        val updated = settings.copy(weekendBedtimeEnabled = enabled)
+        dao.saveSettings(updated)
+        syncActiveProfileFromSettings(updated)
     }
 
     suspend fun setWeekendBedtimeSchedule(startHour: Int, endHour: Int) {
         val settings = getSettings()
-        dao.saveSettings(
-            settings.copy(
-                weekendBedtimeStartHour = startHour,
-                weekendBedtimeEndHour = endHour
-            )
+        val updated = settings.copy(
+            weekendBedtimeStartHour = startHour,
+            weekendBedtimeEndHour = endHour
         )
+        dao.saveSettings(updated)
+        syncActiveProfileFromSettings(updated)
     }
 
     suspend fun setWeekendDailyLimitEnabled(enabled: Boolean) {
         val settings = getSettings()
-        dao.saveSettings(settings.copy(weekendDailyLimitEnabled = enabled))
+        val updated = settings.copy(weekendDailyLimitEnabled = enabled)
+        dao.saveSettings(updated)
+        syncActiveProfileFromSettings(updated)
     }
 
     suspend fun setWeekendDailyLimitMinutes(minutes: Int) {
         val settings = getSettings()
-        dao.saveSettings(settings.copy(weekendDailyLimitMinutes = minutes.coerceAtLeast(0)))
+        val updated = settings.copy(weekendDailyLimitMinutes = minutes.coerceAtLeast(0))
+        dao.saveSettings(updated)
+        syncActiveProfileFromSettings(updated)
     }
 
     suspend fun setGridDensity(density: String) {
@@ -659,23 +667,43 @@ class LauncherRepository(
             if (decoded.restrictions.isNotEmpty()) {
                 dao.insertAppRestrictions(decoded.restrictions)
             }
-            if (decoded.choreRewards != null) {
-                dao.clearChoreRewards()
-                if (decoded.choreRewards.isNotEmpty()) {
-                    dao.insertChoreRewards(decoded.choreRewards)
-                }
-            }
+            val oldIdToNewId = mutableMapOf<Int, Int>()
             if (decoded.kidProfiles != null) {
                 dao.clearKidProfiles()
                 if (decoded.kidProfiles.isNotEmpty()) {
-                    dao.insertKidProfiles(decoded.kidProfiles)
+                    var activeNewId = 0
+                    decoded.kidProfiles.forEach { profile ->
+                        val newId = dao.insertKidProfile(profile.copy(id = 0)).toInt()
+                        if (profile.id > 0) {
+                            oldIdToNewId[profile.id] = newId
+                        }
+                        if (profile.isActive && activeNewId == 0) {
+                            activeNewId = newId
+                        }
+                    }
                     val restored = dao.getAllKidProfiles()
-                    val active = restored.firstOrNull { it.isActive } ?: restored.first()
+                    val active = restored.firstOrNull { it.id == activeNewId } ?: restored.first()
                     dao.clearActiveKidProfiles()
                     dao.setActiveKidProfile(active.id)
                     dao.saveSettings(decoded.settings.copy(activeProfileId = active.id))
                 } else {
                     ensureDefaultKidProfile()
+                }
+            }
+            if (decoded.choreRewards != null) {
+                dao.clearChoreRewards()
+                if (decoded.choreRewards.isNotEmpty()) {
+                    val existingProfileIds = dao.getAllKidProfiles().map { it.id }.toSet()
+                    val remappedChores = decoded.choreRewards.map { chore ->
+                        val mappedProfileId = when {
+                            chore.profileId <= 0 -> 0
+                            decoded.kidProfiles != null -> oldIdToNewId[chore.profileId] ?: 0
+                            chore.profileId in existingProfileIds -> chore.profileId
+                            else -> 0
+                        }
+                        chore.copy(profileId = mappedProfileId)
+                    }
+                    dao.insertChoreRewards(remappedChores)
                 }
             }
             Result.success(decoded.restrictions.size)
@@ -704,6 +732,7 @@ class LauncherRepository(
 
     suspend fun deleteAppRestriction(packageName: String) {
         dao.deleteAppRestriction(packageName)
+        syncActiveProfileBlockedFromRestrictions()
     }
 
     suspend fun logAppLaunch(packageName: String, appName: String) {
@@ -724,7 +753,9 @@ class LauncherRepository(
         val now = System.currentTimeMillis()
         val todayStr = getCurrentDateString()
         val settings = getSettings()
-        dao.saveSettings(settings.copy(usageTodayMs = 0L, lastActiveTimestamp = now, lastActiveDate = todayStr))
+        val updated = settings.copy(usageTodayMs = 0L, lastActiveTimestamp = now, lastActiveDate = todayStr)
+        dao.saveSettings(updated)
+        syncActiveProfileFromSettings(updated)
         dao.upsertDailyUsage(DailyUsageRecord(dateKey = todayStr, usageMs = 0L))
         dao.resetAllAppDailyUsage(todayStr)
     }
@@ -1013,6 +1044,7 @@ object BackupJsonCodec {
         kidProfiles.forEach { profile ->
             profilesArr.put(
                 JSONObject().apply {
+                    put("id", profile.id)
                     put("name", profile.name)
                     put("avatarColorKey", profile.avatarColorKey)
                     put("dailyLimitMinutes", profile.dailyLimitMinutes)
@@ -1171,6 +1203,7 @@ object BackupJsonCodec {
                     val safeColor = if (rawColor in allowedAvatarColors) rawColor else "INDIGO"
                     list.add(
                         KidProfile(
+                            id = obj.optInt("id", 0).coerceAtLeast(0),
                             name = name,
                             avatarColorKey = safeColor,
                             dailyLimitMinutes = obj.optInt("dailyLimitMinutes", 60).coerceIn(0, 720),

@@ -41,6 +41,7 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -56,6 +57,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.ParentalSettings
+import java.util.Locale
 
 /**
  * Tab to manage bedtime / black-out hours for weekdays and weekends.
@@ -68,6 +70,19 @@ fun BedtimeScheduleTab(
     // Bedtime options: standard start hours (5 PM to 1 AM) and end hours (4 AM to 11 AM)
     val startHours = listOf(17, 18, 19, 20, 21, 22, 23, 0, 1)
     val endHours = listOf(4, 5, 6, 7, 8, 9, 10, 11)
+    var bedtimeMsg by remember { mutableStateOf(settings.bedtimeCustomMessage) }
+    var morningMsg by remember { mutableStateOf(settings.morningAlarmCustomMessage) }
+
+    LaunchedEffect(settings.bedtimeCustomMessage) {
+        if (settings.bedtimeCustomMessage != bedtimeMsg) {
+            bedtimeMsg = settings.bedtimeCustomMessage
+        }
+    }
+    LaunchedEffect(settings.morningAlarmCustomMessage) {
+        if (settings.morningAlarmCustomMessage != morningMsg) {
+            morningMsg = settings.morningAlarmCustomMessage
+        }
+    }
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val isNarrow = maxWidth < 560.dp
@@ -171,6 +186,7 @@ fun BedtimeScheduleTab(
 
                     BedtimeHourPickerPair(
                         isNarrow = isNarrow,
+                        use24HourClock = settings.use24HourClock,
                         startHour = settings.bedtimeStartHour,
                         endHour = settings.bedtimeEndHour,
                         startHours = startHours,
@@ -262,6 +278,7 @@ fun BedtimeScheduleTab(
                             )
                             BedtimeHourPickerPair(
                                 isNarrow = isNarrow,
+                                use24HourClock = settings.use24HourClock,
                                 startHour = settings.weekendBedtimeStartHour,
                                 endHour = settings.weekendBedtimeEndHour,
                                 startHours = startHours,
@@ -282,8 +299,9 @@ fun BedtimeScheduleTab(
 
                     // Custom Bedtime Message Input + Quick TV Remote Presets
                     OutlinedTextField(
-                        value = settings.bedtimeCustomMessage,
+                        value = bedtimeMsg,
                         onValueChange = {
+                            bedtimeMsg = it
                             viewModel.touchParentSessionActivity()
                             viewModel.setBedtimeCustomMessage(it)
                         },
@@ -322,7 +340,7 @@ fun BedtimeScheduleTab(
                     ) {
                         presetMessages.forEachIndexed { idx, preset ->
                             var isPresetFocused by remember { mutableStateOf(false) }
-                            val isSelected = settings.bedtimeCustomMessage == preset
+                            val isSelected = bedtimeMsg == preset
                             Box(
                                 modifier = Modifier
                                     .height(48.dp)
@@ -342,6 +360,7 @@ fun BedtimeScheduleTab(
                                     .onFocusChanged { isPresetFocused = it.isFocused }
                                     .focusable()
                                     .clickable {
+                                        bedtimeMsg = preset
                                         viewModel.touchParentSessionActivity()
                                         viewModel.setBedtimeCustomMessage(preset)
                                     }
@@ -615,8 +634,9 @@ fun BedtimeScheduleTab(
                     }
 
                     OutlinedTextField(
-                        value = settings.morningAlarmCustomMessage,
+                        value = morningMsg,
                         onValueChange = {
+                            morningMsg = it
                             viewModel.touchParentSessionActivity()
                             viewModel.setMorningAlarmCustomMessage(it)
                         },
@@ -643,6 +663,7 @@ fun BedtimeScheduleTab(
 @Composable
 private fun BedtimeHourPickerPair(
     isNarrow: Boolean,
+    use24HourClock: Boolean,
     startHour: Int,
     endHour: Int,
     startHours: List<Int>,
@@ -651,10 +672,18 @@ private fun BedtimeHourPickerPair(
     onEndHourSelected: (Int) -> Unit
 ) {
     val displayStartHr = if (startHour > 12) startHour - 12 else (if (startHour == 0) 12 else startHour)
-    val displayStartText = stringResource(if (startHour in 12..23) R.string.time_pm_clock else R.string.time_am_clock, displayStartHr)
+    val displayStartText = if (use24HourClock) {
+        String.format(Locale.getDefault(), "%02d:00", startHour)
+    } else {
+        stringResource(if (startHour in 12..23) R.string.time_pm_clock else R.string.time_am_clock, displayStartHr)
+    }
 
     val displayEndHr = if (endHour > 12) endHour - 12 else (if (endHour == 0) 12 else endHour)
-    val displayEndText = stringResource(if (endHour in 12..23) R.string.time_pm_clock else R.string.time_am_clock, displayEndHr)
+    val displayEndText = if (use24HourClock) {
+        String.format(Locale.getDefault(), "%02d:00", endHour)
+    } else {
+        stringResource(if (endHour in 12..23) R.string.time_pm_clock else R.string.time_am_clock, displayEndHr)
+    }
 
     @Composable
     fun StartBox(modifier: Modifier) {
@@ -679,7 +708,11 @@ private fun BedtimeHourPickerPair(
                     val textCol = if (isSelected) Color.White else MaterialTheme.colorScheme.onSurface
 
                     val itemHr = if (hr > 12) hr - 12 else (if (hr == 0) 12 else hr)
-                    val itemText = stringResource(if (hr in 12..23) R.string.time_pm_clock else R.string.time_am_clock, itemHr)
+                    val itemText = if (use24HourClock) {
+                        String.format(Locale.getDefault(), "%02d:00", hr)
+                    } else {
+                        stringResource(if (hr in 12..23) R.string.time_pm_clock else R.string.time_am_clock, itemHr)
+                    }
 
                     Box(
                         modifier = Modifier
@@ -727,7 +760,11 @@ private fun BedtimeHourPickerPair(
                     val textCol = if (isSelected) Color.White else MaterialTheme.colorScheme.onSurface
 
                     val itemHr = if (hr > 12) hr - 12 else (if (hr == 0) 12 else hr)
-                    val itemText = stringResource(if (hr in 12..23) R.string.time_pm_clock else R.string.time_am_clock, itemHr)
+                    val itemText = if (use24HourClock) {
+                        String.format(Locale.getDefault(), "%02d:00", hr)
+                    } else {
+                        stringResource(if (hr in 12..23) R.string.time_pm_clock else R.string.time_am_clock, itemHr)
+                    }
 
                     Box(
                         modifier = Modifier

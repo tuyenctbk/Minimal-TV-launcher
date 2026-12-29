@@ -740,7 +740,15 @@ fun PinConfigurationTab(
                         Button(
                             onClick = {
                                 viewModel.touchParentSessionActivity()
-                                exportLauncher.launch("minimal_tv_launcher_backup.json")
+                                try {
+                                    exportLauncher.launch("minimal_tv_launcher_backup.json")
+                                } catch (_: Exception) {
+                                    Toast.makeText(
+                                        backupContext,
+                                        backupContext.getString(R.string.toast_backup_export_failed),
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                }
                             },
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = if (isExportFocused) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
@@ -777,7 +785,15 @@ fun PinConfigurationTab(
                         Button(
                             onClick = {
                                 viewModel.touchParentSessionActivity()
-                                importLauncher.launch(arrayOf("application/json", "text/plain"))
+                                try {
+                                    importLauncher.launch(arrayOf("application/json", "text/plain"))
+                                } catch (_: Exception) {
+                                    Toast.makeText(
+                                        backupContext,
+                                        backupContext.getString(R.string.toast_backup_import_failed),
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                }
                             },
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = if (isImportFocused) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant

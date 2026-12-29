@@ -1176,4 +1176,118 @@ class ExampleRobolectricTest {
     val decodedV4 = com.example.data.BackupJsonCodec.decode(legacyV4, ParentalSettings(), emptyList())
     assertEquals("Alex", decodedV4.kidProfiles!![0].name)
   }
+
+  @Test
+  fun `verify post-midnight bedtime schedule only locks carryover morning`() {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    val db = LauncherDatabase.getInstance(context)
+    val repo = LauncherRepository(context, db.launcherDao())
+    val vm = LauncherViewModel(repo)
+
+    // Weekend bedtime starts at 1:00 AM and ends at 8:00 AM (Fri & Sat nights)
+    val settings = ParentalSettings(
+      bedtimeEnabled = true,
+      bedtimeStartHour = 21,
+      bedtimeEndHour = 6,
+      weekendBedtimeEnabled = true,
+      weekendBedtimeStartHour = 1,
+      weekendBedtimeEndHour = 8
+    )
+
+    // Friday 7:00 AM (after Thursday weekday night ending 6 AM) -> must NOT lock for Friday night's 1 AM-8 AM slot
+    val friday0700 = Calendar.getInstance().apply {
+      set(Calendar.DAY_OF_WEEK, Calendar.FRIDAY)
+      set(Calendar.HOUR_OF_DAY, 7)
+      set(Calendar.MINUTE, 0)
+    }
+    assertFalse(vm.isBedtimeActive(settings, friday0700))
+
+    // Saturday 1:30 AM (Friday night's post-midnight bedtime) -> must lock
+    val saturday0130 = Calendar.getInstance().apply {
+      set(Calendar.DAY_OF_WEEK, Calendar.SATURDAY)
+      set(Calendar.HOUR_OF_DAY, 1)
+      set(Calendar.MINUTE, 30)
+    }
+    assertTrue(vm.isBedtimeActive(settings, saturday0130))
+
+    // Sunday 1:30 AM (Saturday night's post-midnight bedtime) -> must lock
+    val sunday0130 = Calendar.getInstance().apply {
+      set(Calendar.DAY_OF_WEEK, Calendar.SUNDAY)
+      set(Calendar.HOUR_OF_DAY, 1)
+      set(Calendar.MINUTE, 30)
+    }
+    assertTrue(vm.isBedtimeActive(settings, sunday0130))
+
+    // Monday 7:00 AM (after Sunday weekday night ending 6 AM) -> must NOT lock
+    val monday0700 = Calendar.getInstance().apply {
+      set(Calendar.DAY_OF_WEEK, Calendar.MONDAY)
+      set(Calendar.HOUR_OF_DAY, 7)
+      set(Calendar.MINUTE, 0)
+    }
+    assertFalse(vm.isBedtimeActive(settings, monday0700))
+  }
+
+  @Test
+  fun `verify importBackupJson remaps chore profileId to newly generated kid profile id`(): Unit = kotlinx.coroutines.runBlocking {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    val db = androidx.room.Room.inMemoryDatabaseBuilder(context, LauncherDatabase::class.java)
+      .allowMainThreadQueries()
+      .build()
+    try {
+      val dao = db.launcherDao()
+      val repo = LauncherRepository(context, dao)
+      val backupProfiles = listOf(
+        com.example.data.KidProfile(id = 42, name = "Alex", isActive = true),
+        com.example.data.KidProfile(id = 99, name = "Maya", isActive = false)
+      )
+      val backupChores = listOf(
+        com.example.data.ChoreReward(id = 1, title = "Shared chore", bonusMinutes = 10, profileId = 0),
+        com.example.data.ChoreReward(id = 2, title = "Maya reading", bonusMinutes = 15, profileId = 99),
+        com.example.data.ChoreReward(id = 3, title = "Orphaned chore", bonusMinutes = 10, profileId = 999)
+      )
+      val json = com.example.data.BackupJsonCodec.encode(
+        settings = ParentalSettings(profileName = "Alex"),
+        restrictions = emptyList(),
+        choreRewards = backupChores,
+        kidProfiles = backupProfiles
+      )
+
+      val result = repo.importBackupJson(json)
+      assertTrue(result.isSuccess)
+
+      val restoredProfiles = dao.getAllKidProfiles()
+      val restoredMaya = restoredProfiles.first { it.name == "Maya" }
+      assertNotEquals("Restored Maya profile should get a new auto-generated ID", 99, restoredMaya.id)
+
+      val restoredChores = dao.getAllChoreRewards().associateBy { it.title }
+      assertEquals(0, restoredChores["Shared chore"]!!.profileId)
+      assertEquals(restoredMaya.id, restoredChores["Maya reading"]!!.profileId)
+      assertEquals(0, restoredChores["Orphaned chore"]!!.profileId)
+    } finally {
+      db.close()
+    }
+  }
+
+  @Test
+  fun `verify active kid profile stays synced on bedtime toggle and resetTodayUsage`(): Unit = kotlinx.coroutines.runBlocking {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    val db = androidx.room.Room.inMemoryDatabaseBuilder(context, LauncherDatabase::class.java)
+      .allowMainThreadQueries()
+      .build()
+    try {
+      val dao = db.launcherDao()
+      val repo = LauncherRepository(context, dao)
+      repo.ensureDefaultKidProfile()
+      val activeId = repo.getSettings().activeProfileId
+      repo.updateSettings(repo.getSettings().copy(usageTodayMs = 30 * 60_000L, bedtimeEnabled = true))
+
+      repo.setBedtimeEnabled(false)
+      assertFalse(dao.getKidProfileById(activeId)!!.bedtimeEnabled)
+
+      repo.resetTodayUsage()
+      assertEquals(0L, dao.getKidProfileById(activeId)!!.usageTodayMs)
+    } finally {
+      db.close()
+    }
+  }
 }

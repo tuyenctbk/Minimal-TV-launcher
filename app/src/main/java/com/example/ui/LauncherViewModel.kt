@@ -102,6 +102,7 @@ class LauncherViewModel(
     // Screen navigation overlay states (not Room managed to avoid DB roundtrips)
     var showParentalSettings by mutableStateOf(false)
     var showOnboardingOverride by mutableStateOf(false)
+    var isAmbientClockActive by mutableStateOf(false)
     var showPinPromptForSettings by mutableStateOf(false)
     var showPinRecoveryDialog by mutableStateOf(false)
     var pinPromptSuccessCallback: (() -> Unit)? by mutableStateOf(null)
@@ -291,13 +292,14 @@ class LauncherViewModel(
                 repository.clearExpiredPauseIfNeeded()
 
                 val isStillBypassed = _isParentBypassed.value
-                // Only count active screentime when onboarding is complete, in kid session, NOT locked, and NOT inside settings
+                // Only count active screentime when onboarding is complete, in kid session, NOT locked, NOT inside settings, and NOT on ambient clock
                 val shouldCount = state is LauncherUiState.Success &&
                     state.settings.hasCompletedOnboarding &&
                     !showOnboardingOverride &&
                     !isStillBypassed &&
                     !state.isLocked &&
-                    !showParentalSettings
+                    !showParentalSettings &&
+                    !isAmbientClockActive
                 repository.updateScreentimeTracking(isActive = shouldCount)
                 _clockTick.value = System.currentTimeMillis()
             }
@@ -375,6 +377,7 @@ class LauncherViewModel(
             _isParentBypassed.value = false
             _parentSessionLastActivityMs.value = 0L
             showParentalSettings = false
+            isAmbientClockActive = false
             repository.setTvPaused(true, durationMinutes)
             _clockTick.value = System.currentTimeMillis()
         }
@@ -654,6 +657,7 @@ class LauncherViewModel(
         _isParentBypassed.value = false
         _parentSessionLastActivityMs.value = 0L
         showParentalSettings = false
+        isAmbientClockActive = false
         _clockTick.value = System.currentTimeMillis()
     }
 
@@ -737,22 +741,26 @@ class LauncherViewModel(
         val todayDay = calendar.get(Calendar.DAY_OF_WEEK)
         val yesterdayDay = if (todayDay == Calendar.SUNDAY) Calendar.SATURDAY else todayDay - 1
 
-        // 1. Check today's bedtime schedule (evening start or same-day range)
+        // 1. Check today's bedtime schedule (evening start or daytime range; post-midnight starts < 4 AM belong to yesterday night)
         val todayWindow = bedtimeWindowForNight(settings, todayDay)
         val todayStart = todayWindow.startHour * 60 + todayWindow.startMinute
         val todayEnd = todayWindow.endHour * 60 + todayWindow.endMinute
         val activeFromToday = when {
-            todayStart < todayEnd -> currentMinutes in todayStart until todayEnd
+            todayStart < todayEnd -> todayWindow.startHour >= 4 && currentMinutes in todayStart until todayEnd
             todayStart > todayEnd -> currentMinutes >= todayStart
             else -> false
         }
         if (activeFromToday) return true
 
-        // 2. Check yesterday night's overnight carryover (early morning before endHour)
+        // 2. Check yesterday night's overnight or post-midnight carryover (early morning before endHour)
         val yesterdayWindow = bedtimeWindowForNight(settings, yesterdayDay)
         val yesterdayStart = yesterdayWindow.startHour * 60 + yesterdayWindow.startMinute
         val yesterdayEnd = yesterdayWindow.endHour * 60 + yesterdayWindow.endMinute
-        return yesterdayStart > yesterdayEnd && currentMinutes < yesterdayEnd
+        return when {
+            yesterdayStart > yesterdayEnd -> currentMinutes < yesterdayEnd
+            yesterdayStart < yesterdayEnd && yesterdayWindow.startHour < 4 -> currentMinutes in yesterdayStart until yesterdayEnd
+            else -> false
+        }
     }
 
     fun isMorningAlarmLockActive(
@@ -1008,6 +1016,9 @@ class LauncherViewModel(
     }
 
     fun setAmbientClockEnabled(enabled: Boolean) {
+        if (!enabled) {
+            isAmbientClockActive = false
+        }
         viewModelScope.launch {
             repository.setAmbientClockEnabled(enabled)
         }

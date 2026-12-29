@@ -11,8 +11,11 @@ captures/
 .cxx/
 *.apk
 *.aab
+*.apks
 *.ap_
 *.dex
+*.idsig
+*.hprof
 output-metadata.json
 
 # ---- Signing & secrets (never commit) ----
@@ -21,7 +24,16 @@ output-metadata.json
 *.p12
 *.pfx
 *.pem
+*.key
+*.cer
+*.crt
+*.der
+*.gpg
+*.asc
+*.pepk
 keystore.properties
+secrets.properties
+signing.properties
 .env
 .env.*
 !.env.example
@@ -35,10 +47,23 @@ service-account*.json
 !.idea/runConfigurations/
 .vscode/
 *.swp
+*.swo
+*.orig
+*.bak
+*~
 
 # ---- OS ----
 .DS_Store
+._*
+.Spotlight-V100
+.Trashes
 Thumbs.db
+Desktop.ini
+
+# ---- Test / tool artifacts ----
+*_compare.png
+*_actual.png
+assets/.aistudio/
 
 # ---- Python helper scripts ----
 __pycache__/

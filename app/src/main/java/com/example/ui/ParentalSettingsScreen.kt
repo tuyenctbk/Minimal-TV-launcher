@@ -60,6 +60,9 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -91,6 +94,18 @@ fun ParentalSettingsScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.background)
+                .onPreviewKeyEvent {
+                    viewModel.touchParentSessionActivity()
+                    false
+                }
+                .pointerInput(Unit) {
+                    awaitPointerEventScope {
+                        while (true) {
+                            awaitPointerEvent(PointerEventPass.Initial)
+                            viewModel.touchParentSessionActivity()
+                        }
+                    }
+                }
         ) {
             val isCompact = maxWidth < 720.dp
 
@@ -187,7 +202,10 @@ fun ParentalSettingsScreen(
                                     )
                                     .onFocusChanged { isTabFocused = it.isFocused }
                                     .focusable()
-                                    .clickable { activeTab = tab }
+                                    .clickable {
+                                        viewModel.touchParentSessionActivity()
+                                        activeTab = tab
+                                    }
                                     .padding(horizontal = 14.dp, vertical = 8.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -323,7 +341,10 @@ fun ParentalSettingsScreen(
                                     )
                                     .onFocusChanged { isTabFocused = it.isFocused }
                                     .focusable()
-                                    .clickable { activeTab = tab }
+                                    .clickable {
+                                        viewModel.touchParentSessionActivity()
+                                        activeTab = tab
+                                    }
                                     .padding(horizontal = 12.dp, vertical = 8.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(12.dp)
