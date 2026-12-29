@@ -75,10 +75,11 @@ class LauncherScreenshotsTest {
         composeTestRule.setContent {
             MyApplicationTheme {
                 TvPinRecoveryDialog(
-                    registeredEmail = "parent@example.com",
+                    securityQuestion = androidx.compose.ui.res.stringResource(R.string.security_q_preset_1),
+                    hasSecurityQuestionConfigured = true,
                     onDismiss = {},
-                    onRequestOtp = { onGenerated -> onGenerated("748291", "parent@example.com") },
-                    onVerifyAndReset = { _, _, _, _ -> }
+                    onVerifyAnswer = { _, onResult -> onResult(true) },
+                    onResetPin = { _, _, _, _ -> }
                 )
             }
         }

@@ -46,10 +46,12 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.GridView
+import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material3.Button
@@ -58,7 +60,10 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -76,6 +81,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -91,7 +97,15 @@ fun OnboardingScreen(
     initialThemeMode: String,
     initialDailyLimitMinutes: Int,
     onPreviewThemeChange: (String) -> Unit,
-    onComplete: (themeMode: String, dailyLimitMinutes: Int, customPin: String?) -> Unit
+    onOpenDefaultHomeSettings: () -> Unit = {},
+    onBackFromFirstStep: (() -> Unit)? = null,
+    onComplete: (
+        themeMode: String,
+        dailyLimitMinutes: Int,
+        customPin: String?,
+        securityQuestion: String?,
+        securityAnswer: String?
+    ) -> Unit
 ) {
     var currentStep by remember { mutableIntStateOf(0) }
     var selectedTheme by remember { mutableStateOf(initialThemeMode) }
@@ -99,10 +113,23 @@ fun OnboardingScreen(
     var customPin by remember { mutableStateOf("") }
     var disclosureAccepted by remember { mutableStateOf(true) }
 
+    val presetQuestions = listOf(
+        stringResource(R.string.security_q_preset_1),
+        stringResource(R.string.security_q_preset_2),
+        stringResource(R.string.security_q_preset_3),
+        stringResource(R.string.security_q_preset_4)
+    )
+    var selectedQuestionIndex by remember { mutableIntStateOf(0) }
+    var securityAnswer by remember { mutableStateOf("") }
+
     val primaryActionFocusRequester = remember { FocusRequester() }
 
-    BackHandler(enabled = currentStep > 0) {
-        currentStep = (currentStep - 1).coerceAtLeast(0)
+    BackHandler(enabled = currentStep > 0 || onBackFromFirstStep != null) {
+        if (currentStep > 0) {
+            currentStep = (currentStep - 1).coerceAtLeast(0)
+        } else {
+            onBackFromFirstStep?.invoke()
+        }
     }
 
     LaunchedEffect(currentStep) {
@@ -227,25 +254,26 @@ fun OnboardingScreen(
                     animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
                     label = "skipScale"
                 )
+                val canSkip = !(currentStep == 1 && !disclosureAccepted)
                 Box(
                     modifier = Modifier
                         .scale(skipScale)
                         .clip(RoundedCornerShape(18.dp))
                         .background(
-                            if (isSkipFocused) MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)
-                            else MaterialTheme.colorScheme.surface.copy(alpha = 0.6f)
+                            if (isSkipFocused && canSkip) MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)
+                            else MaterialTheme.colorScheme.surface.copy(alpha = if (canSkip) 0.6f else 0.3f)
                         )
                         .border(
-                            width = if (isSkipFocused) 2.dp else 1.dp,
-                            color = if (isSkipFocused) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f),
+                            width = if (isSkipFocused && canSkip) 2.dp else 1.dp,
+                            color = if (isSkipFocused && canSkip) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f),
                             shape = RoundedCornerShape(18.dp)
                         )
                         .onFocusChanged { isSkipFocused = it.isFocused }
-                        .focusable()
-                        .clickable {
-                            onComplete(selectedTheme, selectedLimit, null)
+                        .focusable(enabled = canSkip)
+                        .clickable(enabled = canSkip) {
+                            onComplete(selectedTheme, selectedLimit, null, null, null)
                         }
-                        .padding(horizontal = 14.dp, vertical = 7.dp)
+                        .padding(horizontal = 14.dp, vertical = 10.dp)
                 ) {
                     Text(
                         text = stringResource(R.string.onboarding_btn_skip),
@@ -294,11 +322,18 @@ fun OnboardingScreen(
                                 selectedTheme = mode
                                 onPreviewThemeChange(mode)
                             },
-                            onSelectLimit = { mins -> selectedLimit = mins }
+                            onSelectLimit = { mins -> selectedLimit = mins },
+                            onOpenDefaultHomeSettings = onOpenDefaultHomeSettings
                         )
                         else -> PinSetupStepContent(
                             pinText = customPin,
-                            onPinChanged = { customPin = it }
+                            onPinChanged = { customPin = it },
+                            selectedQuestion = presetQuestions[selectedQuestionIndex % presetQuestions.size],
+                            onCycleQuestion = {
+                                selectedQuestionIndex = (selectedQuestionIndex + 1) % presetQuestions.size
+                            },
+                            securityAnswer = securityAnswer,
+                            onSecurityAnswerChanged = { securityAnswer = it }
                         )
                     }
                 }
@@ -366,10 +401,18 @@ fun OnboardingScreen(
                 Button(
                     onClick = {
                         if (isLastStep) {
+                            val cleanAnswer = securityAnswer.trim().takeIf { it.length >= 2 }
+                            val chosenQuestion = if (cleanAnswer != null) {
+                                presetQuestions[selectedQuestionIndex % presetQuestions.size]
+                            } else {
+                                null
+                            }
                             onComplete(
                                 selectedTheme,
                                 selectedLimit,
-                                customPin.takeIf { it.length == 4 }
+                                customPin.takeIf { it.length == 4 },
+                                chosenQuestion,
+                                cleanAnswer
                             )
                         } else {
                             currentStep += 1
@@ -674,7 +717,8 @@ private fun QuickSetupStepContent(
     selectedTheme: String,
     selectedLimit: Int,
     onSelectTheme: (String) -> Unit,
-    onSelectLimit: (Int) -> Unit
+    onSelectLimit: (Int) -> Unit,
+    onOpenDefaultHomeSettings: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -862,7 +906,11 @@ private fun OnboardingLimitOption(
 @Composable
 private fun PinSetupStepContent(
     pinText: String,
-    onPinChanged: (String) -> Unit
+    onPinChanged: (String) -> Unit,
+    selectedQuestion: String,
+    onCycleQuestion: () -> Unit,
+    securityAnswer: String,
+    onSecurityAnswerChanged: (String) -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -968,7 +1016,7 @@ private fun PinSetupStepContent(
                         Box(
                             modifier = Modifier
                                 .weight(1f)
-                                .height(40.dp)
+                                .height(48.dp)
                                 .scale(keyScale)
                                 .clip(RoundedCornerShape(10.dp))
                                 .background(
@@ -1010,6 +1058,94 @@ private fun PinSetupStepContent(
                         }
                     }
                 }
+            }
+        }
+
+        // Optional Parent Security Question Setup Card (safe offline PIN recovery without on-screen codes)
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 6.dp)
+                .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f), RoundedCornerShape(14.dp)),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.8f)),
+            shape = RoundedCornerShape(14.dp)
+        ) {
+            Column(
+                modifier = Modifier.padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.onboarding_security_q_title),
+                    style = MaterialTheme.typography.titleSmall.copy(
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                )
+                Text(
+                    text = stringResource(R.string.onboarding_security_q_desc),
+                    style = MaterialTheme.typography.bodySmall.copy(
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f)
+                    )
+                )
+
+                var isQuestionFocused by remember { mutableStateOf(false) }
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .minimumInteractiveComponentSize()
+                        .testTag("onboarding_security_q_cycle")
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(
+                            if (isQuestionFocused) MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)
+                            else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
+                        )
+                        .border(
+                            width = if (isQuestionFocused) 2.dp else 1.dp,
+                            color = if (isQuestionFocused) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f),
+                            shape = RoundedCornerShape(10.dp)
+                        )
+                        .onFocusChanged { isQuestionFocused = it.isFocused }
+                        .focusable()
+                        .clickable { onCycleQuestion() }
+                        .padding(horizontal = 12.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        text = selectedQuestion,
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurface
+                        ),
+                        modifier = Modifier.weight(1f)
+                    )
+                    Icon(
+                        imageVector = Icons.Default.Sync,
+                        contentDescription = stringResource(R.string.onboarding_security_q_tap_hint),
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+
+                OutlinedTextField(
+                    value = securityAnswer,
+                    onValueChange = onSecurityAnswerChanged,
+                    placeholder = {
+                        Text(
+                            text = stringResource(R.string.security_q_new_answer_placeholder),
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                    },
+                    singleLine = true,
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = MaterialTheme.colorScheme.primary,
+                        unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)
+                    ),
+                    shape = RoundedCornerShape(10.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("onboarding_security_q_answer")
+                )
             }
         }
     }

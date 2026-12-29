@@ -18,6 +18,23 @@ val ElegantIndigoLight = Color(0xFF818CF8) // indigo-400
 val ElegantEmerald = Color(0xFF10B981) // emerald-500
 val ElegantRose = Color(0xFFF43F5E) // rose-500
 
+// Additional living-room accent theme swatches
+val AccentOceanPrimary = Color(0xFF0EA5E9)      // sky-500
+val AccentOceanLight = Color(0xFF38BDF8)        // sky-400
+val AccentOceanDeep = Color(0xFF0284C7)         // sky-600
+
+val AccentEmeraldPrimary = Color(0xFF10B981)    // emerald-500
+val AccentEmeraldLight = Color(0xFF34D399)      // emerald-400
+val AccentEmeraldDeep = Color(0xFF059669)       // emerald-600
+
+val AccentAmberPrimary = Color(0xFFF59E0B)      // amber-500
+val AccentAmberLight = Color(0xFFFBBF24)        // amber-400
+val AccentAmberDeep = Color(0xFFD97706)         // amber-600
+
+val AccentRosePrimary = Color(0xFFF43F5E)       // rose-500
+val AccentRoseLight = Color(0xFFFB7185)         // rose-400
+val AccentRoseDeep = Color(0xFFE11D48)          // rose-600
+
 // Light Theme Living Room Palette (Crisp, high contrast for daytime ambient lighting)
 val LivingRoomLightBg = Color(0xFFF1F5F9)       // slate-100
 val LivingRoomLightSurface = Color(0xFFFFFFFF)  // pure white

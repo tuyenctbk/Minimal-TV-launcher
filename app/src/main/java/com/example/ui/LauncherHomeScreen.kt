@@ -1,65 +1,56 @@
 package com.example.ui
 
-import android.content.ComponentName
-import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.focusable
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
 import com.example.R
-import com.example.data.ParentalSettings
 import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Date
 import java.util.Locale
-import java.util.Calendar
 
 @Composable
 fun getCategoryLabel(category: String): String {
@@ -83,23 +74,44 @@ fun LauncherHomeScreen(
     val themeMode by viewModel.themeMode.collectAsState()
     val selectedCategory = viewModel.selectedCategory
 
-    // Clock and Date State (cached SimpleDateFormat + live minute tracking for bedtime banner)
-    val timeFormatter = remember { SimpleDateFormat("hh:mm a", Locale.getDefault()) }
+    val use24HourClock = (uiState as? LauncherUiState.Success)?.settings?.use24HourClock ?: false
+    val timeFormatter = remember(use24HourClock) {
+        SimpleDateFormat(if (use24HourClock) "HH:mm" else "hh:mm a", Locale.getDefault())
+    }
+    val dateKeyFormatter = remember { SimpleDateFormat("yyyy-MM-dd", Locale.US) }
     var currentTime by remember { mutableStateOf(timeFormatter.format(Date())) }
+    var currentDateKey by remember { mutableStateOf(dateKeyFormatter.format(Date())) }
     var currentMinutesOfDay by remember {
         val cal = Calendar.getInstance()
         mutableIntStateOf(cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE))
     }
     var searchQuery by remember { mutableStateOf("") }
+    var isSearchActive by remember { mutableStateOf(false) }
+    val searchFocusRequester = remember { FocusRequester() }
     var selectedAppForOptions by remember { mutableStateOf<LauncherAppItem?>(null) }
-    LaunchedEffect(Unit) {
+    var showPauseDialog by remember { mutableStateOf(false) }
+    var showChoreBonusDialog by remember { mutableStateOf(false) }
+    var showProfileSwitcherDialog by remember { mutableStateOf(false) }
+    var isAmbientClockActive by remember { mutableStateOf(false) }
+    var lastUserInteractionMs by remember { mutableLongStateOf(System.currentTimeMillis()) }
+
+    LaunchedEffect(use24HourClock) {
         while (true) {
             val now = Date()
             currentTime = timeFormatter.format(now)
+            currentDateKey = dateKeyFormatter.format(now)
             val cal = Calendar.getInstance().apply { time = now }
             currentMinutesOfDay = cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE)
-            delay(10000) // Update clock every 10 seconds
+            delay(10000)
         }
+    }
+
+    val wallpaperPreset by viewModel.wallpaperPreset.collectAsState()
+    val wallpaperResId = when (wallpaperPreset.uppercase(Locale.ROOT)) {
+        "TWILIGHT" -> R.drawable.img_wallpaper_twilight
+        "OCEAN_GLOW" -> R.drawable.img_wallpaper_ocean
+        "FOREST_NIGHT" -> R.drawable.img_wallpaper_forest
+        else -> null
     }
 
     Box(
@@ -112,6 +124,40 @@ fun LauncherHomeScreen(
                 )
             )
     ) {
+        if (wallpaperResId != null) {
+            val isLight = themeMode == "LIGHT"
+            val previewPainter = if (LocalInspectionMode.current) painterResource(id = wallpaperResId) else null
+            AsyncImage(
+                model = wallpaperResId,
+                contentDescription = null,
+                placeholder = previewPainter,
+                error = previewPainter,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(
+                        Brush.verticalGradient(
+                            colors = if (isLight) {
+                                listOf(
+                                    MaterialTheme.colorScheme.background.copy(alpha = 0.78f),
+                                    MaterialTheme.colorScheme.background.copy(alpha = 0.68f),
+                                    MaterialTheme.colorScheme.background.copy(alpha = 0.84f)
+                                )
+                            } else {
+                                listOf(
+                                    Color(0xFF07090F).copy(alpha = 0.62f),
+                                    Color(0xFF07090F).copy(alpha = 0.44f),
+                                    Color(0xFF07090F).copy(alpha = 0.74f)
+                                )
+                            }
+                        )
+                    )
+            )
+        }
+
         when (val state = uiState) {
             is LauncherUiState.Loading -> {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -131,1034 +177,428 @@ fun LauncherHomeScreen(
 
                 AnimatedContent(
                     targetState = activeScreenMode,
-                    transitionSpec = {
-                        fadeIn(tween(240)) togetherWith fadeOut(tween(180))
-                    },
+                    transitionSpec = { fadeIn(tween(240)) togetherWith fadeOut(tween(180)) },
                     label = "launcherScreenTransition"
                 ) { mode ->
-                // 0. First-launch / replay TV Onboarding & Parental Supervision Notice
-                if (mode == "ONBOARDING") {
-                    OnboardingScreen(
-                        initialThemeMode = settings.themeMode,
-                        initialDailyLimitMinutes = settings.dailyLimitMinutes,
-                        onPreviewThemeChange = { previewMode ->
-                            viewModel.setThemeMode(previewMode)
-                        },
-                        onComplete = { chosenTheme, chosenLimit, chosenPin ->
-                            viewModel.completeOnboarding(
-                                themeMode = chosenTheme,
-                                dailyLimitMinutes = chosenLimit,
-                                customPin = chosenPin
+                    when (mode) {
+                        "ONBOARDING" -> {
+                            OnboardingScreen(
+                                initialThemeMode = settings.themeMode,
+                                initialDailyLimitMinutes = settings.dailyLimitMinutes,
+                                onPreviewThemeChange = { previewMode -> viewModel.setThemeMode(previewMode) },
+                                onOpenDefaultHomeSettings = { viewModel.openDefaultLauncherSettings(context) },
+                                onBackFromFirstStep = if (viewModel.showOnboardingOverride) {
+                                    { viewModel.cancelReplayOnboarding() }
+                                } else {
+                                    null
+                                },
+                                onComplete = { chosenTheme, chosenLimit, chosenPin, chosenQuestion, chosenAnswer ->
+                                    viewModel.completeOnboarding(
+                                        themeMode = chosenTheme,
+                                        dailyLimitMinutes = chosenLimit,
+                                        customPin = chosenPin,
+                                        securityQuestion = chosenQuestion,
+                                        securityAnswer = chosenAnswer
+                                    )
+                                }
                             )
                         }
-                    )
-                }
-                // 1. If currently locked under bedtime or screentime rules, render full-screen block overlay
-                else if (mode == "LOCKED") {
-                    FullscreenLockOverlay(
-                        reason = state.lockReason,
-                        onBypassClicked = {
-                            viewModel.pinPromptSuccessCallback = {
-                                viewModel.bypassLockWithParentSession()
+                        "LOCKED" -> {
+                            val morningAlarmUnlockText = if (settings.use24HourClock) {
+                                String.format(Locale.getDefault(), "%02d:%02d", settings.morningAlarmHour, settings.morningAlarmMinute)
+                            } else {
+                                val hr12 = if (settings.morningAlarmHour > 12) settings.morningAlarmHour - 12 else (if (settings.morningAlarmHour == 0) 12 else settings.morningAlarmHour)
+                                stringResource(
+                                    if (settings.morningAlarmHour >= 12) R.string.bedtime_time_format_pm else R.string.bedtime_time_format_am,
+                                    hr12,
+                                    settings.morningAlarmMinute
+                                )
                             }
-                            viewModel.showPinPromptForSettings = true
-                        }
-                    )
-                }
-                // 2. If parental settings panel is requested, open settings dashboard
-                else if (mode == "SETTINGS") {
-                    ParentalSettingsScreen(
-                        viewModel = viewModel,
-                        onCloseSettings = {
-                            viewModel.lockParentSession()
-                        }
-                    )
-                }
-                // 3. Main television dashboard
-                else {
-                    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-                        val isCompact = maxWidth < 600.dp
-                        val isWideEnoughForClock = maxWidth >= 360.dp
-                        val horizontalPad = if (isCompact) 16.dp else 24.dp
-                        val verticalPad = if (isCompact) 12.dp else 14.dp
-
-                        Column(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .padding(horizontal = horizontalPad, vertical = verticalPad),
-                            verticalArrangement = Arrangement.spacedBy(if (isCompact) 6.dp else 8.dp)
-                        ) {
-                            // TOP STATUS BAR (Clock, Profile avatar, Screentime Tracker, settings cog)
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(if (isCompact) 48.dp else 52.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.SpaceBetween
-                            ) {
-                            // Profile Avatar & Info
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                                modifier = Modifier.weight(1f, fill = false)
-                            ) {
-                                val defaultProfile = stringResource(R.string.default_profile_name)
-                                val profileName = settings.profileName.ifEmpty { defaultProfile }
-                                val initialLetter = profileName.firstOrNull()?.uppercaseChar()?.toString() ?: defaultProfile.take(1).uppercase()
-                                // Rounded Avatar with initial letter
-                                Box(
-                                    modifier = Modifier
-                                        .size(if (isCompact) 36.dp else 40.dp)
-                                        .clip(CircleShape)
-                                        .background(Color(0xFF6366F1).copy(alpha = 0.2f))
-                                        .border(1.dp, Color(0xFF6366F1).copy(alpha = 0.3f), CircleShape),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Text(
-                                        text = initialLetter,
-                                        style = (if (isCompact) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge).copy(
-                                            fontWeight = FontWeight.Bold,
-                                            color = Color(0xFF818CF8)
-                                        )
-                                    )
-                                }
-                                Column(modifier = Modifier.weight(1f, fill = false)) {
-                                    Text(
-                                        text = stringResource(R.string.greeting_user, profileName),
-                                        style = (if (isCompact) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleMedium).copy(
-                                            fontWeight = FontWeight.SemiBold,
-                                            color = MaterialTheme.colorScheme.onSurface
-                                        ),
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                    Text(
-                                        text = if (isBypassed) stringResource(R.string.profile_parent) else stringResource(R.string.profile_kid),
-                                        style = MaterialTheme.typography.labelSmall.copy(
-                                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
-                                            fontWeight = FontWeight.Bold,
-                                            letterSpacing = 0.5.sp
-                                        ),
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                }
+                            val lockCustomMsg = when (state.lockReason) {
+                                LockReason.MORNING_ALARM -> settings.morningAlarmCustomMessage
+                                LockReason.BEDTIME -> settings.bedtimeCustomMessage
+                                else -> ""
                             }
-
-                            // Right Side: Online Status, Clock, Theme Toggle & Settings
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(if (isCompact) 8.dp else 14.dp)
-                            ) {
-                                // Online Status Pill
-                                if (!isCompact) {
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                                        modifier = Modifier
-                                            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.6f), RoundedCornerShape(16.dp))
-                                            .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f), RoundedCornerShape(16.dp))
-                                            .padding(horizontal = 12.dp, vertical = 6.dp)
-                                    ) {
-                                        Box(
-                                            modifier = Modifier
-                                                .size(6.dp)
-                                                .clip(CircleShape)
-                                                .background(Color(0xFF10B981)) // emerald-500
-                                        )
-                                        Text(
-                                            text = stringResource(R.string.status_online),
-                                            style = MaterialTheme.typography.labelSmall.copy(
-                                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
-                                                fontWeight = FontWeight.Medium
-                                            )
-                                        )
+                            FullscreenLockOverlay(
+                                reason = state.lockReason,
+                                pauseRemainingMs = state.pauseRemainingMs,
+                                customMessage = lockCustomMsg,
+                                morningAlarmUnlockLabel = if (state.lockReason == LockReason.MORNING_ALARM) morningAlarmUnlockText else "",
+                                onBypassClicked = {
+                                    viewModel.pinPromptSuccessCallback = {
+                                        if (state.lockReason == LockReason.PAUSED) {
+                                            viewModel.resumeTv()
+                                        } else {
+                                            viewModel.bypassLockWithParentSession()
+                                        }
+                                    }
+                                    viewModel.showPinPromptForSettings = true
+                                }
+                            )
+                        }
+                        "SETTINGS" -> {
+                            ParentalSettingsScreen(
+                                viewModel = viewModel,
+                                onCloseSettings = { viewModel.lockParentSession() }
+                            )
+                        }
+                        else -> {
+                            BackHandler(enabled = isSearchActive || searchQuery.isNotEmpty()) {
+                                searchQuery = ""
+                                isSearchActive = false
+                            }
+                            LaunchedEffect(isSearchActive) {
+                                if (isSearchActive) {
+                                    try {
+                                        searchFocusRequester.requestFocus()
+                                    } catch (_: Exception) {
                                     }
                                 }
+                            }
 
-                                // Clock Text (hidden only on extremely narrow screen under 360dp to preserve touch buttons)
-                                if (isWideEnoughForClock || !isCompact) {
-                                    Text(
-                                        text = currentTime,
-                                        style = (if (isCompact) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleLarge).copy(
-                                            fontWeight = FontWeight.Light,
-                                            color = MaterialTheme.colorScheme.onBackground,
-                                            letterSpacing = (-0.5).sp
-                                        )
-                                    )
+                            // Auto-enter Ambient Idle Clock after configured inactivity window on HOME
+                            LaunchedEffect(
+                                settings.ambientClockEnabled,
+                                settings.ambientIdleMinutes,
+                                isAmbientClockActive,
+                                showPauseDialog,
+                                showChoreBonusDialog,
+                                showProfileSwitcherDialog,
+                                viewModel.showPinPromptForSettings
+                            ) {
+                                val anyModalOpen = showPauseDialog || showChoreBonusDialog || showProfileSwitcherDialog || viewModel.showPinPromptForSettings || selectedAppForOptions != null
+                                if (settings.ambientClockEnabled && settings.ambientIdleMinutes > 0 && !isAmbientClockActive && !anyModalOpen) {
+                                    val idleThresholdMs = settings.ambientIdleMinutes * 60_000L
+                                    while (!isAmbientClockActive) {
+                                        val elapsed = System.currentTimeMillis() - lastUserInteractionMs
+                                        if (elapsed >= idleThresholdMs) {
+                                            isAmbientClockActive = true
+                                            break
+                                        }
+                                        delay((idleThresholdMs - elapsed).coerceIn(5_000L, 15_000L))
+                                    }
                                 }
+                            }
 
-                                // Theme Toggle Button (Light / Dark Mode switch for living room ambient conditions)
-                                var isThemeBtnFocused by remember { mutableStateOf(false) }
-                                val themeBtnScale by animateFloatAsState(
-                                    targetValue = if (isThemeBtnFocused) 1.15f else 1.0f,
-                                    animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
-                                    label = "themeBtnScale"
-                                )
-                                val isLightMode = themeMode == "LIGHT"
-                                 Box(
+                            BoxWithConstraints(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .onPreviewKeyEvent {
+                                        lastUserInteractionMs = System.currentTimeMillis()
+                                        false
+                                    }
+                                    .pointerInput(Unit) {
+                                        awaitPointerEventScope {
+                                            while (true) {
+                                                awaitPointerEvent(PointerEventPass.Initial)
+                                                lastUserInteractionMs = System.currentTimeMillis()
+                                            }
+                                        }
+                                    }
+                            ) {
+                                val isCompact = maxWidth < 600.dp
+                                val isWideEnoughForClock = maxWidth >= 360.dp
+                                val horizontalPad = if (isCompact) 16.dp else 24.dp
+                                val verticalPad = if (isCompact) 12.dp else 14.dp
+
+                                Column(
                                     modifier = Modifier
-                                        .size(if (isCompact) 36.dp else 38.dp)
-                                        .scale(themeBtnScale)
-                                        .clip(CircleShape)
-                                        .background(if (isThemeBtnFocused) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface)
-                                        .border(
-                                            width = if (isThemeBtnFocused) 2.dp else 1.dp,
-                                            color = if (isThemeBtnFocused) Color.White else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f),
-                                            shape = CircleShape
-                                        )
-                                        .onFocusChanged { isThemeBtnFocused = it.isFocused }
-                                        .focusable()
-                                        .clickable {
-                                            viewModel.toggleThemeMode()
-                                        },
-                                    contentAlignment = Alignment.Center
+                                        .fillMaxSize()
+                                        .padding(horizontal = horizontalPad, vertical = verticalPad),
+                                    verticalArrangement = Arrangement.spacedBy(if (isCompact) 6.dp else 8.dp)
                                 ) {
-                                    Icon(
-                                        imageVector = if (isLightMode) Icons.Default.DarkMode else Icons.Default.LightMode,
-                                        contentDescription = if (isLightMode) stringResource(R.string.switch_to_dark_mode) else stringResource(R.string.switch_to_light_mode),
-                                        tint = if (isThemeBtnFocused) Color.White else MaterialTheme.colorScheme.onSurface,
-                                        modifier = Modifier.size(20.dp)
-                                    )
-                                }
-
-                                // Settings Button
-                                var isSettingsFocused by remember { mutableStateOf(false) }
-                                val settingsScale by animateFloatAsState(
-                                    targetValue = if (isSettingsFocused) 1.15f else 1.0f,
-                                    animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
-                                    label = "settingsBtnScale"
-                                )
-                                Box(
-                                    modifier = Modifier
-                                        .size(if (isCompact) 36.dp else 38.dp)
-                                        .scale(settingsScale)
-                                        .clip(CircleShape)
-                                        .background(if (isSettingsFocused) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface)
-                                        .border(
-                                            width = if (isSettingsFocused) 2.dp else 1.dp,
-                                            color = if (isSettingsFocused) Color.White else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f),
-                                            shape = CircleShape
-                                        )
-                                        .onFocusChanged { isSettingsFocused = it.isFocused }
-                                        .focusable()
-                                        .clickable {
+                                    HomeTopStatusBar(
+                                        settings = settings,
+                                        kidProfiles = state.kidProfiles,
+                                        isCompact = isCompact,
+                                        isWideEnoughForClock = isWideEnoughForClock,
+                                        isBypassed = isBypassed,
+                                        themeMode = themeMode,
+                                        currentTime = currentTime,
+                                        onOpenProfileSwitcher = { showProfileSwitcherDialog = true },
+                                        onOpenAmbientClock = { isAmbientClockActive = true },
+                                        onOpenChoreBonus = { showChoreBonusDialog = true },
+                                        onOpenPauseDialog = { showPauseDialog = true },
+                                        onToggleTheme = { viewModel.toggleThemeMode() },
+                                        onOpenSettings = {
                                             viewModel.pinPromptSuccessCallback = {
                                                 viewModel.bypassLockWithParentSession()
                                                 viewModel.showParentalSettings = true
                                             }
                                             viewModel.showPinPromptForSettings = true
-                                        },
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Settings,
-                                        contentDescription = stringResource(R.string.parent_settings),
-                                        tint = if (isSettingsFocused) Color.White else MaterialTheme.colorScheme.onSurface,
-                                        modifier = Modifier.size(20.dp)
+                                        }
                                     )
-                                }
-                            }
-                        }
 
-                        // Parental Supervision Active Dashboard (Elegant M3 Card representation)
-                        var isDashFocused by remember { mutableStateOf(false) }
-                        val dashScale by animateFloatAsState(
-                            targetValue = if (isDashFocused) 1.015f else 1.0f,
-                            animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
-                            label = "dashScale"
-                        )
-                        val totalLimitMinutes = settings.dailyLimitMinutes
-                        val totalLimitMs = totalLimitMinutes * 60 * 1000L
-                        val remainingMs = state.remainingScreentimeMs
-                        val progress = if (totalLimitMinutes > 0) (remainingMs.toFloat() / totalLimitMs).coerceIn(0f, 1f) else 1f
-                        val remainingText = when {
-                            isBypassed -> stringResource(R.string.unlimited_session)
-                            totalLimitMinutes == 0 -> stringResource(R.string.unlimited_play)
-                            else -> {
-                                val remainingMins = (remainingMs / (60 * 1000L)).toInt()
-                                val remainingSecs = ((remainingMs % (60 * 1000L)) / 1000L).toInt()
-                                if (remainingMins > 0) stringResource(R.string.remaining_mins_short, remainingMins) else stringResource(R.string.remaining_secs_short, remainingSecs)
-                            }
-                        }
+                                    val upcomingBedtime = viewModel.getUpcomingBedtimeWindow(settings)
+                                    SupervisionStatusCard(
+                                        settings = settings,
+                                        upcomingBedtime = upcomingBedtime,
+                                        totalLimitMinutes = state.effectiveDailyLimitMinutes,
+                                        remainingMs = state.remainingScreentimeMs,
+                                        isCompact = isCompact,
+                                        isBypassed = isBypassed,
+                                        onAskMoreTimeClicked = { showChoreBonusDialog = true }
+                                    )
 
-                        Card(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .scale(dashScale)
-                                .onFocusChanged { isDashFocused = it.isFocused }
-                                .focusable()
-                                .clickable {
-                                    if (totalLimitMinutes > 0 && !isBypassed) {
-                                        viewModel.pinPromptSuccessCallback = {
-                                            viewModel.grantBonusScreentime(15) // Grant 15 mins bonus
-                                            Toast.makeText(context, context.getString(R.string.toast_added_screentime), Toast.LENGTH_SHORT).show()
-                                        }
-                                        viewModel.showPinPromptForSettings = true
+                                    DailyRoutineStrip(
+                                        routine = state.dailyRoutine,
+                                        onOpenChoreBonus = { showChoreBonusDialog = true }
+                                    )
+
+                                    val bedtimeStartTotalMins = upcomingBedtime.startHour * 60 + upcomingBedtime.startMinute
+                                    val minutesUntilBedtime = if (bedtimeStartTotalMins >= currentMinutesOfDay) {
+                                        bedtimeStartTotalMins - currentMinutesOfDay
+                                    } else {
+                                        (24 * 60 - currentMinutesOfDay) + bedtimeStartTotalMins
                                     }
-                                }
-                                .border(
-                                    width = if (isDashFocused) 2.dp else 1.dp,
-                                    color = if (isDashFocused) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f),
-                                    shape = RoundedCornerShape(16.dp)
-                                ),
-                            colors = CardDefaults.cardColors(
-                                containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.65f)
-                            ),
-                            shape = RoundedCornerShape(16.dp)
-                        ) {
-                            Column(
-                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
-                                verticalArrangement = Arrangement.spacedBy(6.dp)
-                            ) {
-                                val bedtimeDisplayHour = if (settings.bedtimeStartHour > 12) settings.bedtimeStartHour - 12 else (if (settings.bedtimeStartHour == 0) 12 else settings.bedtimeStartHour)
-                                val bedtimeFormatted = stringResource(
-                                    if (settings.bedtimeStartHour >= 12) R.string.bedtime_time_format_pm else R.string.bedtime_time_format_am,
-                                    bedtimeDisplayHour,
-                                    settings.bedtimeStartMinute
-                                )
-
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                        modifier = Modifier.weight(1f, fill = false)
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Default.Lock,
-                                            contentDescription = null,
-                                            tint = MaterialTheme.colorScheme.primary,
-                                            modifier = Modifier.size(16.dp)
-                                        )
-                                        Text(
-                                            text = if (isBypassed) stringResource(R.string.supervisor_override_active) else stringResource(R.string.supervision_active),
-                                            style = MaterialTheme.typography.bodyMedium.copy(
-                                                fontWeight = FontWeight.SemiBold,
-                                                color = MaterialTheme.colorScheme.onSurface
-                                            ),
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis
-                                        )
-                                        if (!isCompact) {
-                                            Text(
-                                                text = stringResource(R.string.next_break_bedtime_bullet, bedtimeFormatted),
-                                                style = MaterialTheme.typography.labelSmall.copy(
-                                                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
-                                                ),
-                                                maxLines = 1,
-                                                overflow = TextOverflow.Ellipsis
-                                            )
-                                        }
+                                    val isBedtimeNow = viewModel.isBedtimeActive(settings)
+                                    val todayWarningKey = settings.lastActiveDate.ifBlank { currentDateKey }
+                                    val warningWindowMins = if (settings.bedtimeWindDownEnabled) {
+                                        settings.bedtimeWindDownMinutes.coerceIn(5, 60)
+                                    } else {
+                                        15
                                     }
+                                    val showBedtimeWarning = settings.bedtimeEnabled &&
+                                        !isBedtimeNow &&
+                                        !isLocked &&
+                                        !isBypassed &&
+                                        minutesUntilBedtime in 1..warningWindowMins &&
+                                        viewModel.bedtimeWarningDismissedForDay != todayWarningKey
 
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                                    ) {
-                                        Box(
-                                            modifier = Modifier
-                                                .clip(RoundedCornerShape(4.dp))
-                                                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f))
-                                                .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f), RoundedCornerShape(4.dp))
-                                                .padding(horizontal = 8.dp, vertical = 2.dp)
-                                        ) {
-                                            Text(
-                                                text = remainingText,
-                                                style = MaterialTheme.typography.labelSmall.copy(
-                                                    fontWeight = FontWeight.Bold,
-                                                    color = MaterialTheme.colorScheme.primary
-                                                )
-                                            )
+                                    BedtimeWindDownBanner(
+                                        visible = showBedtimeWarning,
+                                        minutesUntilBedtime = minutesUntilBedtime,
+                                        isDimmingEnabled = settings.bedtimeWindDownEnabled,
+                                        onDismiss = { viewModel.dismissBedtimeWarning(todayWarningKey) }
+                                    )
+
+                                    RatingAndSharePromptBanners(
+                                        showRatingSuggestion = viewModel.shouldShowRatingPrompt(settings),
+                                        showShareSuggestion = viewModel.shouldShowSharePrompt(settings),
+                                        onDismissRating = { permanent -> viewModel.dismissRatingPrompt(permanent) },
+                                        onRateNow = { viewModel.rateApp(context) },
+                                        onDismissShare = { permanent -> viewModel.dismissSharePrompt(permanent) },
+                                        onShareNow = { viewModel.shareApp(context) }
+                                    )
+
+                                    HomeFilterAndSearchBar(
+                                        selectedCategory = selectedCategory,
+                                        searchQuery = searchQuery,
+                                        isSearchActive = isSearchActive,
+                                        searchFocusRequester = searchFocusRequester,
+                                        appSortOrder = settings.appSortOrder,
+                                        homeLayoutMode = settings.homeLayoutMode,
+                                        onToggleSearch = {
+                                            if (isSearchActive && searchQuery.isEmpty()) {
+                                                isSearchActive = false
+                                            } else {
+                                                isSearchActive = !isSearchActive
+                                            }
+                                        },
+                                        onSearchQueryChange = { searchQuery = it },
+                                        onClearOrCloseSearch = {
+                                            if (searchQuery.isNotEmpty()) {
+                                                searchQuery = ""
+                                            } else {
+                                                isSearchActive = false
+                                            }
+                                        },
+                                        onSelectCategory = { cat -> viewModel.selectCategory(cat) },
+                                        onToggleLayoutMode = { viewModel.toggleHomeLayoutMode(settings.homeLayoutMode) },
+                                        onToggleSortOrder = {
+                                            val nextOrder = if (settings.appSortOrder.equals("MOST_USED", ignoreCase = true)) "AZ" else "MOST_USED"
+                                            viewModel.setAppSortOrder(nextOrder)
                                         }
+                                    )
 
-                                        if (totalLimitMinutes > 0 && !isBypassed) {
-                                            Box(
-                                                modifier = Modifier
-                                                    .clip(RoundedCornerShape(6.dp))
-                                                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f))
-                                                    .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f), RoundedCornerShape(6.dp))
-                                                    .padding(horizontal = 8.dp, vertical = 2.dp)
-                                            ) {
-                                                Text(
-                                                    text = stringResource(R.string.btn_ask_more_time),
-                                                    style = MaterialTheme.typography.labelSmall.copy(
-                                                        fontWeight = FontWeight.Bold,
-                                                        color = MaterialTheme.colorScheme.primary,
-                                                        letterSpacing = 0.5.sp
-                                                    )
-                                                )
+                                    HomeworkModeBanner(
+                                        visible = settings.isHomeworkMode,
+                                        onTurnOffClicked = {
+                                            if (isBypassed) {
+                                                viewModel.setHomeworkMode(false)
+                                            } else {
+                                                viewModel.pinPromptSuccessCallback = { viewModel.setHomeworkMode(false) }
+                                                viewModel.showPinPromptForSettings = true
                                             }
                                         }
+                                    )
+
+                                    val isMostUsedOrder = settings.appSortOrder.equals("MOST_USED", ignoreCase = true)
+                                    val appComparator = remember(isMostUsedOrder) {
+                                        if (isMostUsedOrder) {
+                                            compareByDescending<LauncherAppItem> { it.launchCount }
+                                                .thenBy { it.appName.lowercase(Locale.ROOT) }
+                                        } else {
+                                            compareBy<LauncherAppItem> { it.appName.lowercase(Locale.ROOT) }
+                                        }
+                                    }
+                                    val visibleApps = (if (isBypassed) {
+                                        state.apps
+                                    } else {
+                                        state.apps.filter { !it.isBlocked }
+                                    }).filter { app ->
+                                        val matchesHomework = !settings.isHomeworkMode || isBypassed ||
+                                            app.category.equals("Educational", ignoreCase = true)
+                                        matchesHomework &&
+                                            app.appName.contains(searchQuery, ignoreCase = true) &&
+                                            (selectedCategory == "All" || app.category.equals(selectedCategory, ignoreCase = true))
+                                    }.sortedWith(appComparator)
+
+                                    val showPinnedSplit = searchQuery.isBlank() && selectedCategory == "All" && visibleApps.any { it.isPinned }
+                                    val pinnedApps = if (showPinnedSplit) visibleApps.filter { it.isPinned } else emptyList()
+                                    val remainingApps = if (showPinnedSplit) {
+                                        visibleApps.filter { !it.isPinned }
+                                    } else {
+                                        visibleApps.sortedWith(compareByDescending<LauncherAppItem> { it.isPinned }.then(appComparator))
+                                    }
+
+                                    HomeSectionHeaderRow(
+                                        showPinnedSplit = showPinnedSplit,
+                                        isBypassed = isBypassed,
+                                        parentAutoLockRemainingMs = state.parentAutoLockRemainingMs,
+                                        onLockParentSession = { viewModel.lockParentSession() }
+                                    )
+
+                                    val handleAppLaunch: (LauncherAppItem) -> Unit = { app ->
+                                        viewModel.touchParentSessionActivity()
+                                        if ((app.isBlocked || app.isDailyLimitReached) && !isBypassed) {
+                                            if (app.isDailyLimitReached && !app.isBlocked) {
+                                                Toast.makeText(
+                                                    context,
+                                                    context.getString(R.string.toast_app_limit_reached, app.appName),
+                                                    Toast.LENGTH_SHORT
+                                                ).show()
+                                            }
+                                            viewModel.pinPromptSuccessCallback = { launchApp(context, app, viewModel) }
+                                            viewModel.showPinPromptForSettings = true
+                                        } else {
+                                            launchApp(context, app, viewModel)
+                                        }
+                                    }
+
+                                    val useCategoryRows = !settings.homeLayoutMode.equals("GRID", ignoreCase = true) &&
+                                        selectedCategory == "All" &&
+                                        searchQuery.isBlank()
+
+                                    when {
+                                        visibleApps.isEmpty() -> {
+                                            HomeEmptyAppsState(
+                                                hasActiveFilter = searchQuery.isNotEmpty() || selectedCategory != "All",
+                                                onResetFilters = {
+                                                    searchQuery = ""
+                                                    isSearchActive = false
+                                                    viewModel.selectCategory("All")
+                                                },
+                                                modifier = Modifier.weight(1f)
+                                            )
+                                        }
+                                        useCategoryRows -> {
+                                            HomeCategoryRowsView(
+                                                visibleApps = visibleApps,
+                                                recentlyUsedApps = state.recentlyUsedApps,
+                                                pinnedApps = pinnedApps,
+                                                isCompact = isCompact,
+                                                gridDensity = settings.gridDensity,
+                                                isBypassed = isBypassed,
+                                                onLaunchApp = handleAppLaunch,
+                                                onLongPressApp = { selectedAppForOptions = it },
+                                                modifier = Modifier.weight(1f)
+                                            )
+                                        }
+                                        else -> {
+                                            HomeClassicGridView(
+                                                recentlyUsedApps = state.recentlyUsedApps,
+                                                showRecentlyUsedStrip = selectedCategory == "All" && searchQuery.isBlank(),
+                                                showPinnedSplit = showPinnedSplit,
+                                                pinnedApps = pinnedApps,
+                                                remainingApps = remainingApps,
+                                                isCompact = isCompact,
+                                                gridDensity = settings.gridDensity,
+                                                isBypassed = isBypassed,
+                                                onLaunchApp = handleAppLaunch,
+                                                onLongPressApp = { selectedAppForOptions = it },
+                                                modifier = Modifier.weight(1f)
+                                            )
+                                        }
                                     }
                                 }
 
-                                // Elegant smooth animated linear progress bar with dynamic urgency color
-                                if (totalLimitMinutes > 0 && !isBypassed) {
-                                    val animatedProgress by animateFloatAsState(
-                                        targetValue = progress,
-                                        animationSpec = tween(durationMillis = 500),
-                                        label = "screentimeProgress"
-                                    )
-                                    val remainingMinutes = (remainingMs / (60 * 1000L)).toInt()
-                                    val barColorStart by animateColorAsState(
-                                        targetValue = when {
-                                            remainingMinutes <= 5 -> Color(0xFFF43F5E)
-                                            remainingMinutes <= 15 -> Color(0xFFF59E0B)
-                                            else -> MaterialTheme.colorScheme.primary
-                                        },
-                                        animationSpec = tween(400),
-                                        label = "screentimeBarColor"
-                                    )
+                                // Non-blocking gradual warm amber bedtime wind-down dimming scrim
+                                val animatedWindDownAlpha by animateFloatAsState(
+                                    targetValue = state.windDownDimAlpha.coerceIn(0f, 0.45f),
+                                    animationSpec = tween(durationMillis = 900),
+                                    label = "windDownDimAlpha"
+                                )
+                                if (animatedWindDownAlpha > 0.005f) {
                                     Box(
                                         modifier = Modifier
-                                            .fillMaxWidth()
-                                            .height(5.dp)
-                                            .clip(CircleShape)
-                                            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f))
-                                    ) {
-                                        Box(
-                                            modifier = Modifier
-                                                .fillMaxHeight()
-                                                .fillMaxWidth(animatedProgress)
-                                                .clip(CircleShape)
-                                                .background(
-                                                    Brush.horizontalGradient(
-                                                        listOf(barColorStart, MaterialTheme.colorScheme.secondary)
-                                                    )
-                                                )
-                                        )
-                                    }
-                                }
-                            }
-                        }
-
-                        val bedtimeStartTotalMins = settings.bedtimeStartHour * 60 + settings.bedtimeStartMinute
-                        val minutesUntilBedtime = if (bedtimeStartTotalMins >= currentMinutesOfDay) {
-                            bedtimeStartTotalMins - currentMinutesOfDay
-                        } else {
-                            (24 * 60 - currentMinutesOfDay) + bedtimeStartTotalMins
-                        }
-
-                        val isBedtimeNow = viewModel.isBedtimeActive(settings)
-                        val todayWarningKey = settings.lastActiveDate
-                        val showBedtimeWarning = !isBedtimeNow &&
-                            !isLocked &&
-                            !isBypassed &&
-                            minutesUntilBedtime in 1..15 &&
-                            viewModel.bedtimeWarningDismissedForDay != todayWarningKey
-
-                        AnimatedVisibility(
-                            visible = showBedtimeWarning,
-                            enter = fadeIn(tween(240)) + expandVertically(),
-                            exit = fadeOut(tween(200)) + shrinkVertically()
-                        ) {
-                            Card(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .border(1.dp, Color(0xFFF59E0B), RoundedCornerShape(16.dp)),
-                                colors = CardDefaults.cardColors(
-                                    containerColor = Color(0xFFF59E0B).copy(alpha = 0.12f)
-                                ),
-                                shape = RoundedCornerShape(16.dp)
-                            ) {
-                                Row(
-                                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Bedtime,
-                                        contentDescription = stringResource(R.string.bedtime_warning_cd),
-                                        tint = Color(0xFFF59E0B),
-                                        modifier = Modifier.size(24.dp)
-                                    )
-                                    Column(modifier = Modifier.weight(1f)) {
-                                        Text(
-                                            text = stringResource(
-                                                R.string.bedtime_warning_title,
-                                                minutesUntilBedtime
-                                            ),
-                                            style = MaterialTheme.typography.bodyMedium.copy(
-                                                fontWeight = FontWeight.Bold,
-                                                color = MaterialTheme.colorScheme.onSurface
-                                            )
-                                        )
-                                        Text(
-                                            text = stringResource(R.string.bedtime_warning_subtitle),
-                                            style = MaterialTheme.typography.labelMedium.copy(
-                                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
-                                            )
-                                        )
-                                    }
-                                    TextButton(
-                                        onClick = { viewModel.dismissBedtimeWarning(todayWarningKey) }
-                                    ) {
-                                        Text(
-                                            text = stringResource(R.string.btn_dismiss),
-                                            style = MaterialTheme.typography.labelSmall.copy(
-                                                fontWeight = FontWeight.Bold,
-                                                color = Color(0xFFF59E0B)
-                                            )
-                                        )
-                                    }
-                                }
-                            }
-                        }
-
-                        // Low-frequency, non-intrusive Rating & Sharing Suggestions (30+ launches & 14-day cooldown)
-                        val showRatingSuggestion = viewModel.shouldShowRatingPrompt(settings)
-                        val showShareSuggestion = viewModel.shouldShowSharePrompt(settings)
-
-                        AnimatedVisibility(
-                            visible = showRatingSuggestion,
-                            enter = fadeIn(tween(240)) + expandVertically(),
-                            exit = fadeOut(tween(180)) + shrinkVertically()
-                        ) {
-                            Card(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f), RoundedCornerShape(16.dp)),
-                                colors = CardDefaults.cardColors(
-                                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)
-                                ),
-                                shape = RoundedCornerShape(16.dp)
-                            ) {
-                                Column(
-                                    modifier = Modifier.padding(14.dp),
-                                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                                ) {
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Default.Star,
-                                            contentDescription = null,
-                                            tint = Color(0xFFF59E0B),
-                                            modifier = Modifier.size(22.dp)
-                                        )
-                                        Column(modifier = Modifier.weight(1f)) {
-                                            Text(
-                                                text = stringResource(R.string.rating_prompt_title),
-                                                style = MaterialTheme.typography.titleSmall.copy(
-                                                    fontWeight = FontWeight.Bold,
-                                                    color = MaterialTheme.colorScheme.onSurface
-                                                )
-                                            )
-                                            Text(
-                                                text = stringResource(R.string.rating_prompt_subtitle),
-                                                style = MaterialTheme.typography.labelSmall.copy(
-                                                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
-                                                )
-                                            )
-                                        }
-                                    }
-
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.End,
-                                        verticalAlignment = Alignment.CenterVertically
-                                    ) {
-                                        TextButton(onClick = { viewModel.dismissRatingPrompt(permanent = true) }) {
-                                            Text(stringResource(R.string.btn_dont_ask_again), style = MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)))
-                                        }
-                                        Spacer(modifier = Modifier.width(4.dp))
-                                        TextButton(onClick = { viewModel.dismissRatingPrompt(permanent = false) }) {
-                                            Text(stringResource(R.string.btn_later), style = MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f)))
-                                        }
-                                        Spacer(modifier = Modifier.width(4.dp))
-                                        Button(
-                                            onClick = { viewModel.rateApp(context) },
-                                            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-                                            shape = RoundedCornerShape(8.dp),
-                                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
-                                        ) {
-                                            Text(stringResource(R.string.btn_rate_now), style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, color = Color.White))
-                                        }
-                                    }
-                                }
-                            }
-                        }
-
-                        AnimatedVisibility(
-                            visible = !showRatingSuggestion && showShareSuggestion,
-                            enter = fadeIn(tween(240)) + expandVertically(),
-                            exit = fadeOut(tween(180)) + shrinkVertically()
-                        ) {
-                            Card(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .border(1.dp, AccentGreen.copy(alpha = 0.5f), RoundedCornerShape(16.dp)),
-                                colors = CardDefaults.cardColors(
-                                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)
-                                ),
-                                shape = RoundedCornerShape(16.dp)
-                            ) {
-                                Column(
-                                    modifier = Modifier.padding(14.dp),
-                                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                                ) {
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Default.Share,
-                                            contentDescription = null,
-                                            tint = AccentGreen,
-                                            modifier = Modifier.size(22.dp)
-                                        )
-                                        Column(modifier = Modifier.weight(1f)) {
-                                            Text(
-                                                text = stringResource(R.string.share_prompt_title),
-                                                style = MaterialTheme.typography.titleSmall.copy(
-                                                    fontWeight = FontWeight.Bold,
-                                                    color = MaterialTheme.colorScheme.onSurface
-                                                )
-                                            )
-                                            Text(
-                                                text = stringResource(R.string.share_prompt_subtitle),
-                                                style = MaterialTheme.typography.labelSmall.copy(
-                                                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
-                                                )
-                                            )
-                                        }
-                                    }
-
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.End,
-                                        verticalAlignment = Alignment.CenterVertically
-                                    ) {
-                                        TextButton(onClick = { viewModel.dismissSharePrompt(permanent = true) }) {
-                                            Text(stringResource(R.string.btn_dont_ask_again), style = MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)))
-                                        }
-                                        Spacer(modifier = Modifier.width(4.dp))
-                                        TextButton(onClick = { viewModel.dismissSharePrompt(permanent = false) }) {
-                                            Text(stringResource(R.string.btn_later), style = MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f)))
-                                        }
-                                        Spacer(modifier = Modifier.width(4.dp))
-                                        Button(
-                                            onClick = { viewModel.shareApp(context) },
-                                            colors = ButtonDefaults.buttonColors(containerColor = AccentGreen),
-                                            shape = RoundedCornerShape(8.dp),
-                                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
-                                        ) {
-                                            Text(stringResource(R.string.btn_share_app), style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, color = Color.White))
-                                        }
-                                    }
-                                }
-                            }
-                        }
-
-                        // CATEGORY & SEARCH FILTER BAR (Unified TV Horizontal Strip)
-                        var isSearchActive by remember { mutableStateOf(false) }
-                        val searchFocusRequester = remember { FocusRequester() }
-
-                        BackHandler(enabled = isSearchActive || searchQuery.isNotEmpty()) {
-                            searchQuery = ""
-                            isSearchActive = false
-                        }
-
-                        LaunchedEffect(isSearchActive) {
-                            if (isSearchActive) {
-                                try {
-                                    searchFocusRequester.requestFocus()
-                                } catch (_: Exception) {
-                                }
-                            }
-                        }
-
-                        val categories = listOf("All", "Streaming", "Games", "Educational", "Productivity", "Other")
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .horizontalScroll(rememberScrollState())
-                                .padding(vertical = 2.dp),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            // Search pill / field
-                            if (isSearchActive) {
-                                OutlinedTextField(
-                                    value = searchQuery,
-                                    onValueChange = { searchQuery = it },
-                                    placeholder = { Text(stringResource(R.string.search_apps_placeholder), color = Color.Gray, style = MaterialTheme.typography.bodySmall) },
-                                    leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(16.dp)) },
-                                    trailingIcon = {
-                                        IconButton(onClick = {
-                                            if (searchQuery.isNotEmpty()) searchQuery = "" else isSearchActive = false
-                                        }) {
-                                            Icon(Icons.Default.Close, contentDescription = stringResource(R.string.clear_search), tint = Color.LightGray, modifier = Modifier.size(16.dp))
-                                        }
-                                    },
-                                    singleLine = true,
-                                    colors = OutlinedTextFieldDefaults.colors(
-                                        focusedTextColor = MaterialTheme.colorScheme.onSurface,
-                                        unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
-                                        focusedBorderColor = MaterialTheme.colorScheme.primary,
-                                        unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
-                                        focusedContainerColor = MaterialTheme.colorScheme.surface,
-                                        unfocusedContainerColor = MaterialTheme.colorScheme.surface
-                                    ),
-                                    shape = RoundedCornerShape(20.dp),
-                                    modifier = Modifier
-                                        .width(220.dp)
-                                        .focusRequester(searchFocusRequester)
-                                )
-                            } else {
-                                var isSearchBtnFocused by remember { mutableStateOf(false) }
-                                val searchScale by animateFloatAsState(targetValue = if (isSearchBtnFocused) 1.08f else 1.0f)
-                                Row(
-                                    modifier = Modifier
-                                        .scale(searchScale)
-                                        .clip(RoundedCornerShape(20.dp))
-                                        .background(
-                                            if (searchQuery.isNotEmpty()) MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)
-                                            else if (isSearchBtnFocused) MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)
-                                            else MaterialTheme.colorScheme.surface.copy(alpha = 0.7f)
-                                        )
-                                        .border(
-                                            width = if (isSearchBtnFocused) 2.dp else 1.dp,
-                                            color = if (isSearchBtnFocused || searchQuery.isNotEmpty()) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f),
-                                            shape = RoundedCornerShape(20.dp)
-                                        )
-                                        .onFocusChanged { isSearchBtnFocused = it.isFocused }
-                                        .focusable()
-                                        .clickable { isSearchActive = true }
-                                        .padding(horizontal = 14.dp, vertical = 7.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Search,
-                                        contentDescription = stringResource(R.string.search_apps_placeholder),
-                                        tint = if (isSearchBtnFocused || searchQuery.isNotEmpty()) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f),
-                                        modifier = Modifier.size(16.dp)
-                                    )
-                                    Text(
-                                        text = if (searchQuery.isNotEmpty()) searchQuery else stringResource(R.string.search_apps_placeholder),
-                                        style = MaterialTheme.typography.labelMedium.copy(
-                                            fontWeight = if (searchQuery.isNotEmpty()) FontWeight.Bold else FontWeight.Medium,
-                                            color = if (isSearchBtnFocused || searchQuery.isNotEmpty()) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f)
-                                        )
-                                    )
-                                    if (searchQuery.isNotEmpty()) {
-                                        Icon(
-                                            imageVector = Icons.Default.Close,
-                                            contentDescription = stringResource(R.string.clear_search),
-                                            tint = MaterialTheme.colorScheme.primary,
-                                            modifier = Modifier
-                                                .size(14.dp)
-                                                .clickable { searchQuery = "" }
-                                        )
-                                    }
-                                }
-                            }
-
-                            categories.forEach { cat ->
-                                val isSelected = selectedCategory.equals(cat, ignoreCase = true)
-                                var isChipFocused by remember { mutableStateOf(false) }
-                                val chipScale by animateFloatAsState(
-                                    targetValue = if (isChipFocused) 1.08f else 1.0f,
-                                    animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
-                                    label = "catChipScale_$cat"
-                                )
-
-                                val chipBg by animateColorAsState(
-                                    targetValue = when {
-                                        isSelected -> MaterialTheme.colorScheme.primary
-                                        isChipFocused -> MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)
-                                        else -> MaterialTheme.colorScheme.surface.copy(alpha = 0.7f)
-                                    },
-                                    animationSpec = tween(160),
-                                    label = "catChipBg_$cat"
-                                )
-                                val chipTextColor by animateColorAsState(
-                                    targetValue = when {
-                                        isSelected -> Color.White
-                                        isChipFocused -> MaterialTheme.colorScheme.primary
-                                        else -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f)
-                                    },
-                                    animationSpec = tween(160),
-                                    label = "catChipText_$cat"
-                                )
-
-                                Row(
-                                    modifier = Modifier
-                                        .scale(chipScale)
-                                        .clip(RoundedCornerShape(20.dp))
-                                        .background(chipBg)
-                                        .border(
-                                            width = if (isChipFocused) 2.dp else 1.dp,
-                                            color = if (isChipFocused) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f),
-                                            shape = RoundedCornerShape(20.dp)
-                                        )
-                                        .onFocusChanged { isChipFocused = it.isFocused }
-                                        .focusable()
-                                        .clickable {
-                                            viewModel.selectCategory(cat)
-                                        }
-                                        .padding(horizontal = 14.dp, vertical = 7.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                                ) {
-                                    val catIcon = when (cat) {
-                                        "Streaming" -> Icons.Default.Tv
-                                        "Games" -> Icons.Default.SportsEsports
-                                        "Educational" -> Icons.Default.School
-                                        "Productivity" -> Icons.Default.CheckCircle
-                                        "Other" -> Icons.Default.Category
-                                        else -> Icons.Default.GridView
-                                    }
-                                    Icon(
-                                        imageVector = catIcon,
-                                        contentDescription = null,
-                                        tint = chipTextColor,
-                                        modifier = Modifier.size(16.dp)
-                                    )
-                                    Text(
-                                        text = getCategoryLabel(cat),
-                                        style = MaterialTheme.typography.labelMedium.copy(
-                                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                            color = chipTextColor
-                                        )
+                                            .fillMaxSize()
+                                            .background(Color(0xFF2B1404).copy(alpha = animatedWindDownAlpha))
+                                            .testTag("wind_down_dim_overlay")
                                     )
                                 }
-                            }
-                        }
 
-                        // FILTER & HERO ROW
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Text(
-                                text = if (isBypassed) stringResource(R.string.your_favorites_parent) else stringResource(R.string.your_favorites),
-                                style = MaterialTheme.typography.labelSmall.copy(
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
-                                    letterSpacing = 1.5.sp
-                                ),
-                                modifier = Modifier.padding(start = 4.dp, top = 4.dp)
-                            )
-
-                            if (isBypassed) {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                                    modifier = Modifier
-                                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.2f), RoundedCornerShape(16.dp))
-                                        .border(1.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(16.dp))
-                                        .padding(horizontal = 12.dp, vertical = 4.dp)
-                                ) {
-                                    Icon(imageVector = Icons.Default.LockOpen, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(16.dp))
-                                    Text(text = stringResource(R.string.unrestricted_session), style = MaterialTheme.typography.labelMedium.copy(color = MaterialTheme.colorScheme.primary))
-                                }
-                            }
-                        }
-
-                        // Filter out blocked apps if in Kids Mode and match category + search
-                        val visibleApps = (if (isBypassed) {
-                            state.apps
-                        } else {
-                            state.apps.filter { !it.isBlocked }
-                        }).filter { app ->
-                            app.appName.contains(searchQuery, ignoreCase = true) &&
-                            (selectedCategory == "All" || app.category.equals(selectedCategory, ignoreCase = true))
-                        }
-
-                        if (visibleApps.isEmpty()) {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .weight(1f),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Column(
-                                    horizontalAlignment = Alignment.CenterHorizontally,
-                                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.AppsOutage,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
-                                        modifier = Modifier.size(54.dp)
-                                    )
-                                    Text(
-                                        text = stringResource(R.string.no_apps_found_title),
-                                        style = MaterialTheme.typography.titleMedium.copy(
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            fontWeight = FontWeight.SemiBold
-                                        )
-                                    )
-                                    Text(
-                                        text = stringResource(R.string.no_apps_found_desc),
-                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
-                                        ),
-                                        textAlign = TextAlign.Center
-                                    )
-                                    if (searchQuery.isNotEmpty() || selectedCategory != "All") {
-                                        var isResetFilterFocused by remember { mutableStateOf(false) }
-                                        Button(
-                                            onClick = {
-                                                searchQuery = ""
-                                                isSearchActive = false
-                                                viewModel.selectCategory("All")
-                                            },
-                                            colors = ButtonDefaults.buttonColors(
-                                                containerColor = MaterialTheme.colorScheme.primary
-                                            ),
-                                            shape = RoundedCornerShape(12.dp),
-                                            modifier = Modifier
-                                                .padding(top = 6.dp)
-                                                .onFocusChanged { isResetFilterFocused = it.isFocused }
-                                                .border(
-                                                    width = if (isResetFilterFocused) 2.dp else 0.dp,
-                                                    color = Color.White,
-                                                    shape = RoundedCornerShape(12.dp)
-                                                )
-                                        ) {
-                                            Icon(
-                                                imageVector = Icons.Default.Refresh,
-                                                contentDescription = null,
-                                                tint = Color.White,
-                                                modifier = Modifier.size(16.dp)
-                                            )
-                                            Spacer(modifier = Modifier.width(6.dp))
-                                            Text(
-                                                text = stringResource(R.string.btn_reset_filters),
-                                                color = Color.White,
-                                                fontWeight = FontWeight.Bold
+                                // Calm Living-Room Ambient Idle Clock Overlay
+                                if (isAmbientClockActive && settings.ambientClockEnabled) {
+                                    val activeProf = state.kidProfiles.firstOrNull { it.id == settings.activeProfileId }
+                                        ?: state.kidProfiles.firstOrNull { it.isActive }
+                                    val bedtimeWindow = viewModel.getUpcomingBedtimeWindow(settings)
+                                    val bedtimeChipText = if (settings.bedtimeEnabled) {
+                                        val formatted = if (settings.use24HourClock) {
+                                            String.format(Locale.getDefault(), "%02d:%02d", bedtimeWindow.startHour, bedtimeWindow.startMinute)
+                                        } else {
+                                            val hr12 = if (bedtimeWindow.startHour > 12) bedtimeWindow.startHour - 12 else if (bedtimeWindow.startHour == 0) 12 else bedtimeWindow.startHour
+                                            stringResource(
+                                                if (bedtimeWindow.startHour >= 12) R.string.bedtime_time_format_pm else R.string.bedtime_time_format_am,
+                                                hr12,
+                                                bedtimeWindow.startMinute
                                             )
                                         }
+                                        stringResource(R.string.profiles_bedtime_summary, formatted)
+                                    } else {
+                                        null
                                     }
-                                }
-                            }
-                        } else {
-                            // APPLICATIONS GRID (Adaptive grid layout with TV focus and mobile touch support)
-                            LazyVerticalGrid(
-                                columns = GridCells.Adaptive(minSize = if (isCompact) 88.dp else 112.dp),
-                                horizontalArrangement = Arrangement.spacedBy(if (isCompact) 8.dp else 12.dp),
-                                verticalArrangement = Arrangement.spacedBy(if (isCompact) 8.dp else 12.dp),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .weight(1f)
-                            ) {
-                                items(visibleApps, key = { it.packageName }) { app ->
-                                    val cachedBitmap = remember(app.packageName, app.icon) {
-                                        drawableToImageBitmap(app.icon)
+                                    val resolvedNote = resolveScheduledAmbientMessage(settings)
+                                    val noteHeaderRes = when (resolvedNote.slot) {
+                                        AmbientNoteSlot.MORNING -> R.string.ambient_morning_note_header
+                                        AmbientNoteSlot.AFTERNOON -> R.string.ambient_afternoon_note_header
+                                        AmbientNoteSlot.EVENING -> R.string.ambient_evening_note_header
+                                        AmbientNoteSlot.DEFAULT -> R.string.ambient_family_note_header
                                     }
-                                    Column(
-                                        horizontalAlignment = Alignment.CenterHorizontally,
-                                        verticalArrangement = Arrangement.spacedBy(6.dp),
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .animateItem()
-                                    ) {
-                                        TvFocusableCard(
-                                            onClick = {
-                                                if (app.isBlocked && !isBypassed) {
-                                                    // Require parent PIN to bypass blocked app
-                                                    viewModel.pinPromptSuccessCallback = {
-                                                        launchApp(context, app, viewModel)
-                                                    }
-                                                    viewModel.showPinPromptForSettings = true
-                                                } else {
-                                                    launchApp(context, app, viewModel)
-                                                }
-                                            },
-                                            onLongClick = {
-                                                selectedAppForOptions = app
-                                            },
-                                            modifier = Modifier
-                                                .size(if (isCompact) 78.dp else 94.dp),
-                                            testTag = "app_item_${app.packageName}"
-                                        ) { isFocused ->
-                                            val iconScale by animateFloatAsState(
-                                                targetValue = if (isFocused) 1.08f else 1.0f,
-                                                animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
-                                                label = "appIconScale"
-                                            )
-                                            Column(
-                                                horizontalAlignment = Alignment.CenterHorizontally,
-                                                verticalArrangement = Arrangement.Center,
-                                                modifier = Modifier.fillMaxSize()
-                                            ) {
-                                                Image(
-                                                    bitmap = cachedBitmap,
-                                                    contentDescription = app.appName,
-                                                    modifier = Modifier
-                                                        .size(if (isCompact) 40.dp else 48.dp)
-                                                        .scale(iconScale)
-                                                        .clip(RoundedCornerShape(12.dp))
-                                                )
-                                            }
-
-                                            // Draw restricted small icon badge if blocked
-                                            if (app.isBlocked) {
-                                                Box(
-                                                    modifier = Modifier
-                                                        .align(Alignment.TopEnd)
-                                                        .padding(6.dp)
-                                                        .size(20.dp)
-                                                        .background(AccentOrange, CircleShape),
-                                                    contentAlignment = Alignment.Center
-                                                ) {
-                                                    Icon(
-                                                        imageVector = Icons.Default.Lock,
-                                                        contentDescription = stringResource(R.string.app_blocked_badge),
-                                                        tint = Color.White,
-                                                        modifier = Modifier.size(12.dp)
-                                                    )
-                                                }
-                                            }
+                                    val nightDimActive = isAmbientNightDimActive(
+                                        settings = settings,
+                                        isBedtimeNow = viewModel.isBedtimeActive(settings)
+                                    )
+                                    HomeAmbientClockScreen(
+                                        currentTime = currentTime,
+                                        profileName = settings.profileName.ifBlank { stringResource(R.string.default_profile_name) },
+                                        avatarColorKey = activeProf?.avatarColorKey ?: settings.accentTheme,
+                                        familyMessage = resolvedNote.message,
+                                        messageHeader = stringResource(noteHeaderRes),
+                                        bedtimeLabel = bedtimeChipText,
+                                        dailyRoutine = state.dailyRoutine,
+                                        burnInDriftEnabled = settings.ambientBurnInDriftEnabled,
+                                        isNightDimActive = nightDimActive,
+                                        onWake = {
+                                            lastUserInteractionMs = System.currentTimeMillis()
+                                            isAmbientClockActive = false
                                         }
-
-                                        Text(
-                                            text = app.appName,
-                                            style = MaterialTheme.typography.bodyMedium.copy(
-                                                fontWeight = FontWeight.SemiBold,
-                                                color = MaterialTheme.colorScheme.onBackground
-                                            ),
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis,
-                                            textAlign = TextAlign.Center,
-                                            modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp)
-                                        )
-
-                                        Text(
-                                            text = getCategoryLabel(app.category),
-                                            style = MaterialTheme.typography.labelSmall.copy(
-                                                color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.5f),
-                                                fontWeight = FontWeight.Medium
-                                            ),
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis
-                                        )
-                                    }
+                                    )
                                 }
                             }
                         }
                     }
                 }
-                }
-                }
             }
         }
 
-        // 4. Secure 4-digit PIN pad prompt overlay with inline shake feedback
+        // Secure 4-digit PIN pad prompt overlay
         if (viewModel.showPinPromptForSettings) {
             TvPinPadDialog(
                 title = stringResource(R.string.pin_dialog_title_auth),
                 errorText = stringResource(R.string.toast_invalid_pin),
                 errorTrigger = viewModel.pinErrorTrigger,
+                lockoutUntilMs = viewModel.pinLockoutUntilMs,
                 onDismiss = {
                     viewModel.showPinPromptForSettings = false
                     viewModel.pinPromptSuccessCallback = null
@@ -1175,7 +615,13 @@ fun LauncherHomeScreen(
                         },
                         onIncorrect = {
                             viewModel.pinErrorTrigger += 1
-                            Toast.makeText(context, context.getString(R.string.toast_invalid_pin), Toast.LENGTH_SHORT).show()
+                            val lockoutSecs = viewModel.getPinLockoutRemainingSeconds()
+                            val msg = if (lockoutSecs > 0) {
+                                context.getString(R.string.pin_lockout_message, lockoutSecs)
+                            } else {
+                                context.getString(R.string.toast_invalid_pin)
+                            }
+                            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
                         }
                     )
                 },
@@ -1187,209 +633,207 @@ fun LauncherHomeScreen(
             )
         }
 
-        // 5. TV PIN Recovery Dialog via Registered Email
+        // TV PIN Recovery Dialog via Parent Security Question
         if (viewModel.showPinRecoveryDialog) {
-            val registeredEmail = (uiState as? LauncherUiState.Success)?.settings?.recoveryEmail ?: ""
+            val currentSettings = (uiState as? LauncherUiState.Success)?.settings
+            val securityQuestion = currentSettings?.securityQuestion ?: ""
+            val hasSecurityQuestion = securityQuestion.isNotBlank() &&
+                !(currentSettings?.securityAnswerHash.isNullOrBlank())
             TvPinRecoveryDialog(
-                registeredEmail = registeredEmail,
-                onDismiss = {
-                    viewModel.showPinRecoveryDialog = false
-                },
-                onRequestOtp = { onGenerated ->
-                    viewModel.sendRecoveryOtp(onGenerated)
-                },
-                onVerifyAndReset = { otp, newPin, onSuccess, onError ->
-                    viewModel.verifyRecoveryOtpAndResetPin(
-                        otp = otp,
+                securityQuestion = securityQuestion,
+                hasSecurityQuestionConfigured = hasSecurityQuestion,
+                onDismiss = { viewModel.showPinRecoveryDialog = false },
+                onVerifyAnswer = { answer, onResult -> viewModel.verifySecurityAnswer(answer, onResult) },
+                onResetPin = { answer, newPin, onSuccess, onError ->
+                    viewModel.verifySecurityAnswerAndResetPin(
+                        answer = answer,
                         newPin = newPin,
                         onSuccess = {
                             Toast.makeText(context, context.getString(R.string.toast_pin_reset_success), Toast.LENGTH_LONG).show()
                             viewModel.showPinRecoveryDialog = false
                             onSuccess()
                         },
-                        onFailed = { _ ->
-                            onError(context.getString(R.string.recovery_err_invalid_otp))
-                        }
+                        onFailed = { onError(context.getString(R.string.security_q_reset_failed)) }
                     )
-                },
-                onSaveEmail = { email ->
-                    viewModel.setRecoveryEmail(email)
                 }
             )
         }
 
-        // 6. App Options Dialog (Open, Block/Unblock, Uninstall, Info)
+        // App Options Dialog
         selectedAppForOptions?.let { app ->
+            fun requireParentAuthOrRun(action: () -> Unit) {
+                if (isBypassed) {
+                    viewModel.touchParentSessionActivity()
+                    action()
+                } else {
+                    viewModel.pinPromptSuccessCallback = action
+                    viewModel.showPinPromptForSettings = true
+                }
+            }
+
             TvAppOptionsDialog(
                 appName = app.appName,
                 packageName = app.packageName,
                 icon = app.icon,
                 isBlocked = app.isBlocked,
+                isPinned = app.isPinned,
                 onDismiss = { selectedAppForOptions = null },
                 onOpenApp = {
                     val targetApp = app
                     selectedAppForOptions = null
-                    if (targetApp.isBlocked && !isBypassed) {
-                        viewModel.pinPromptSuccessCallback = {
-                            launchApp(context, targetApp, viewModel)
+                    if ((targetApp.isBlocked || targetApp.isDailyLimitReached) && !isBypassed) {
+                        if (targetApp.isDailyLimitReached && !targetApp.isBlocked) {
+                            Toast.makeText(
+                                context,
+                                context.getString(R.string.toast_app_limit_reached, targetApp.appName),
+                                Toast.LENGTH_SHORT
+                            ).show()
                         }
-                        viewModel.showPinPromptForSettings = true
+                        requireParentAuthOrRun { launchApp(context, targetApp, viewModel) }
                     } else {
+                        viewModel.touchParentSessionActivity()
                         launchApp(context, targetApp, viewModel)
                     }
+                },
+                onTogglePin = {
+                    val targetApp = app
+                    selectedAppForOptions = null
+                    requireParentAuthOrRun { viewModel.toggleAppPinned(targetApp.packageName, !targetApp.isPinned) }
                 },
                 onToggleBlock = {
                     val targetApp = app
                     selectedAppForOptions = null
-                    viewModel.pinPromptSuccessCallback = {
-                        viewModel.toggleAppBlocked(targetApp.packageName, !targetApp.isBlocked)
-                    }
-                    viewModel.showPinPromptForSettings = true
+                    requireParentAuthOrRun { viewModel.toggleAppBlocked(targetApp.packageName, !targetApp.isBlocked) }
                 },
                 onUninstallApp = {
                     val pkg = app.packageName
                     selectedAppForOptions = null
-                    try {
-                        val uninstallIntent = Intent(Intent.ACTION_DELETE).apply {
-                            data = Uri.parse("package:$pkg")
-                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    requireParentAuthOrRun {
+                        try {
+                            val uninstallIntent = Intent(Intent.ACTION_DELETE).apply {
+                                data = Uri.parse("package:$pkg")
+                                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            }
+                            context.startActivity(uninstallIntent)
+                        } catch (e: Exception) {
+                            Toast.makeText(context, context.getString(R.string.toast_launch_failed, e.message ?: ""), Toast.LENGTH_SHORT).show()
                         }
-                        context.startActivity(uninstallIntent)
-                    } catch (e: Exception) {
-                        Toast.makeText(context, context.getString(R.string.toast_launch_failed, e.message ?: ""), Toast.LENGTH_SHORT).show()
                     }
                 },
                 onAppInfo = {
                     val pkg = app.packageName
                     selectedAppForOptions = null
-                    try {
-                        val infoIntent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
-                            data = Uri.parse("package:$pkg")
-                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    requireParentAuthOrRun {
+                        try {
+                            val infoIntent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                                data = Uri.parse("package:$pkg")
+                                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            }
+                            context.startActivity(infoIntent)
+                        } catch (e: Exception) {
+                            Toast.makeText(context, context.getString(R.string.toast_launch_failed, e.message ?: ""), Toast.LENGTH_SHORT).show()
                         }
-                        context.startActivity(infoIntent)
-                    } catch (e: Exception) {
-                        Toast.makeText(context, context.getString(R.string.toast_launch_failed, e.message ?: ""), Toast.LENGTH_SHORT).show()
+                    }
+                }
+            )
+        }
+
+        // Timed Break & Homework Mode Quick Dialog
+        if (showPauseDialog) {
+            val currentHomeworkMode = (uiState as? LauncherUiState.Success)?.settings?.isHomeworkMode ?: false
+            PauseAndFocusDialog(
+                isHomeworkMode = currentHomeworkMode,
+                onDismiss = { showPauseDialog = false },
+                onSelectBreakDuration = { minutes ->
+                    showPauseDialog = false
+                    viewModel.pauseTvNow(minutes)
+                },
+                onToggleHomeworkMode = { enable ->
+                    showPauseDialog = false
+                    if (!enable && !isBypassed) {
+                        viewModel.pinPromptSuccessCallback = { viewModel.setHomeworkMode(false) }
+                        viewModel.showPinPromptForSettings = true
+                    } else {
+                        viewModel.setHomeworkMode(enable)
+                    }
+                }
+            )
+        }
+
+        // Chore & Reading Bonus Time Dialog (PIN-verified in Kid Mode)
+        if (showChoreBonusDialog) {
+            val successState = uiState as? LauncherUiState.Success
+            val activeId = successState?.settings?.activeProfileId ?: 0
+            val currentChores = filterChoresForProfile(successState?.choreRewards ?: emptyList(), activeId)
+            ChoreBonusDialog(
+                chores = currentChores,
+                todayDateKey = currentDateKey,
+                onDismiss = { showChoreBonusDialog = false },
+                onSelectChore = { chore ->
+                    showChoreBonusDialog = false
+                    val runAward = {
+                        viewModel.awardChoreReward(chore)
+                        Toast.makeText(
+                            context,
+                            context.getString(R.string.chore_bonus_toast_awarded, chore.bonusMinutes, chore.title),
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                    if (isBypassed) {
+                        viewModel.touchParentSessionActivity()
+                        runAward()
+                    } else {
+                        viewModel.pinPromptSuccessCallback = runAward
+                        viewModel.showPinPromptForSettings = true
+                    }
+                },
+                onQuickPlus15m = {
+                    showChoreBonusDialog = false
+                    val runQuick = {
+                        viewModel.grantBonusScreentime(15)
+                        Toast.makeText(context, context.getString(R.string.toast_added_screentime), Toast.LENGTH_SHORT).show()
+                    }
+                    if (isBypassed) {
+                        viewModel.touchParentSessionActivity()
+                        runQuick()
+                    } else {
+                        viewModel.pinPromptSuccessCallback = runQuick
+                        viewModel.showPinPromptForSettings = true
+                    }
+                }
+            )
+        }
+
+        // Multi-Child Profile Switcher Dialog (PIN-verified when switching to a different child in Kid Mode)
+        if (showProfileSwitcherDialog) {
+            val successState = uiState as? LauncherUiState.Success
+            val profiles = successState?.kidProfiles ?: emptyList()
+            val activeId = successState?.settings?.activeProfileId ?: 0
+            KidProfileSwitcherDialog(
+                profiles = profiles,
+                activeProfileId = activeId,
+                use24HourClock = use24HourClock,
+                onDismiss = { showProfileSwitcherDialog = false },
+                onSelectProfile = { chosen ->
+                    showProfileSwitcherDialog = false
+                    if (chosen.id == activeId) return@KidProfileSwitcherDialog
+                    val runSwitch = {
+                        viewModel.switchKidProfile(chosen.id)
+                        Toast.makeText(
+                            context,
+                            context.getString(R.string.profiles_switched_toast, chosen.name),
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                    if (isBypassed) {
+                        viewModel.touchParentSessionActivity()
+                        runSwitch()
+                    } else {
+                        viewModel.pinPromptSuccessCallback = runSwitch
+                        viewModel.showPinPromptForSettings = true
                     }
                 }
             )
         }
     }
 }
-
-@Composable
-fun ScreentimeStatusCard(
-    settings: ParentalSettings,
-    remainingMs: Long,
-    isBypassed: Boolean,
-    onExtendClicked: () -> Unit
-) {
-    var isPillFocused by remember { mutableStateOf(false) }
-
-    val containerBg = if (isBypassed) {
-        MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)
-    } else {
-        MaterialTheme.colorScheme.surface
-    }
-
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = Modifier
-            .height(54.dp)
-            .clip(RoundedCornerShape(27.dp))
-            .background(containerBg)
-            .border(
-                width = if (isPillFocused) 2.dp else 1.dp,
-                color = if (isPillFocused) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f),
-                shape = RoundedCornerShape(27.dp)
-            )
-            .onFocusChanged { isPillFocused = it.isFocused }
-            .focusable()
-            .clickable {
-                if (settings.dailyLimitMinutes > 0 && !isBypassed) {
-                    onExtendClicked()
-                }
-            }
-            .padding(horizontal = 16.dp, vertical = 6.dp)
-    ) {
-        val icon = if (isBypassed) Icons.Default.SupervisorAccount else Icons.Default.Shield
-        val color = if (isBypassed) MaterialTheme.colorScheme.primary else AccentGreen
-
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = color,
-            modifier = Modifier.size(22.dp)
-        )
-
-        Column {
-            Text(
-                text = if (isBypassed) stringResource(R.string.supervisor_mode) else stringResource(R.string.remaining_screentime),
-                style = MaterialTheme.typography.labelSmall.copy(
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
-                    fontWeight = FontWeight.Medium
-                )
-            )
-
-            val text = when {
-                isBypassed -> stringResource(R.string.unlimited_session)
-                settings.dailyLimitMinutes == 0 -> stringResource(R.string.unlimited_play)
-                else -> {
-                    val remainingMins = (remainingMs / (60 * 1000L)).toInt()
-                    val remainingSecs = ((remainingMs % (60 * 1000L)) / 1000L).toInt()
-                    if (remainingMins > 0) stringResource(R.string.remaining_mins, remainingMins) else stringResource(R.string.remaining_secs, remainingSecs)
-                }
-            }
-
-            Text(
-                text = text,
-                style = MaterialTheme.typography.bodyMedium.copy(
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-            )
-        }
-
-        // If child screentime has a countdown limit, display a quick "+15" pill parents can click easily
-        if (settings.dailyLimitMinutes > 0 && !isBypassed) {
-            Spacer(modifier = Modifier.width(4.dp))
-            Box(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
-                    .padding(horizontal = 8.dp, vertical = 2.dp)
-            ) {
-                Text(
-                    text = stringResource(R.string.plus_15m_short),
-                    style = MaterialTheme.typography.labelSmall.copy(
-                        fontWeight = FontWeight.Bold,
-                        color = AccentOrange
-                    )
-                )
-            }
-        }
-    }
-}
-
-private fun launchApp(
-    context: Context,
-    app: LauncherAppItem,
-    viewModel: LauncherViewModel
-) {
-    try {
-        val pm = context.packageManager
-        val launchIntent = pm.getLeanbackLaunchIntentForPackage(app.packageName)
-            ?: pm.getLaunchIntentForPackage(app.packageName)
-            ?: Intent(Intent.ACTION_MAIN).apply {
-                component = ComponentName(app.packageName, app.activityName)
-                addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER)
-            }
-        launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        context.startActivity(launchIntent)
-        viewModel.logAppLaunch(app.packageName, app.appName)
-    } catch (e: Exception) {
-        Toast.makeText(context, context.getString(R.string.toast_launch_failed, e.message ?: ""), Toast.LENGTH_SHORT).show()
-    }
-}
-

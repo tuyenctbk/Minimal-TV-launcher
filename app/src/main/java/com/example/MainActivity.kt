@@ -112,6 +112,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val themeMode by viewModel.themeMode.collectAsState()
+            val accentTheme by viewModel.accentTheme.collectAsState()
             val uiState by viewModel.uiState.collectAsState()
             var showBrandSplash by remember { mutableStateOf(true) }
 
@@ -122,7 +123,10 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
-            MyApplicationTheme(darkTheme = themeMode != "LIGHT") {
+            MyApplicationTheme(
+                darkTheme = themeMode != "LIGHT",
+                accentTheme = accentTheme
+            ) {
                 Scaffold(
                     modifier = Modifier.fillMaxSize(),
                     contentWindowInsets = WindowInsets.safeDrawing
@@ -153,6 +157,7 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         if (::viewModel.isInitialized) {
+            viewModel.onReturnedToLauncher()
             viewModel.refreshApps()
         }
     }

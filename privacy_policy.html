@@ -38,7 +38,7 @@
             padding: 40px 20px;
         }
         .container {
-            max-width: 800px;
+            max-width: 820px;
             margin: 0 auto;
             background: var(--card-bg);
             padding: 48px;
@@ -108,86 +108,93 @@
 <body>
     <div class="container">
         <header>
-            <div class="badge">Family &amp; Privacy First</div>
+            <div class="badge">100% Offline &amp; Family Privacy First</div>
             <h1>Privacy Policy</h1>
-            <div class="effective-date"><strong>Application:</strong> Minimal TV Launcher</div>
-            <div class="effective-date"><strong>Effective Date:</strong> September 5, 2026</div>
+            <div class="effective-date"><strong>Application:</strong> Minimal TV Launcher (<code>com.aistudio.tvlauncher.kidsprotect</code>)</div>
+            <div class="effective-date"><strong>Version:</strong> 2.5</div>
+            <div class="effective-date"><strong>Effective Date:</strong> December 29, 2026</div>
         </header>
 
         <section>
             <h2>1. Introduction &amp; Core Commitment</h2>
             <p>
-                <strong>Minimal TV Launcher</strong> ("we", "our", or "the app") is designed specifically for Android TV and Google TV living room environments with family safety, distraction-free entertainment, and child wellness in mind. We believe privacy is a fundamental right. 
+                <strong>Minimal TV Launcher</strong> ("we", "our", or "the app") is built specifically for Android TV and Google TV living room environments with family safety, distraction-free entertainment, and balanced child screen habits in mind. We treat family privacy as non-negotiable.
             </p>
             <p>
-                <strong>Our principle is simple:</strong> We do not collect, store, transmit, monetize, or sell any personal data, usage habits, device identifiers, or biometric information.
+                <strong>Our principle is simple:</strong> The app does not request internet access and never collects, stores externally, transmits, monetizes, or sells personal data, viewing habits, child profile names, device identifiers, or biometric information.
             </p>
         </section>
 
         <section>
-            <h2>2. Information Collection and Storage</h2>
+            <h2>2. Local-Only Data Processing &amp; Storage</h2>
             <p>
-                Minimal TV Launcher functions as an <strong>offline-first</strong> launcher application. All operational configurations remain exclusively on your local device:
+                Minimal TV Launcher operates <strong>100% offline</strong>. All configuration and supervision data stays strictly on your television or Android device inside the app's private sandboxed SQLite database (Android Room):
             </p>
             <ul>
-                <li><strong>Application Catalog:</strong> The app queries the local Android package manager solely to display installed TV applications on your home screen. This list is processed locally and is never sent to external servers.</li>
-                <li><strong>Parental Controls &amp; Settings:</strong> Screen time limits, bedtime schedules, customized app categories, PIN protections, and local activity counters are saved locally in private device storage (Android DataStore / SharedPreferences).</li>
-                <li><strong>No Telemetry or Tracking:</strong> The app contains no third-party tracking SDKs, no behavioral telemetry, no crash reporting beacons with personal data, and no targeted advertising frameworks.</li>
+                <li><strong>Installed Application Catalog:</strong> The app queries the local Android <code>PackageManager</code> solely to list installed TV applications on your home screen by category (Streaming, Educational, Games, Productivity, Other) and enforce parental App Guard rules. No package list ever leaves your device.</li>
+                <li><strong>Multi-Child Profiles &amp; Supervision Rules:</strong> Child profile names, avatar colors, per-child daily and weekend screen time allowances, bedtime and morning wake-up schedules, wind-down settings, per-app limits and blocked app rules, chore rewards, and ambient clock family notes are stored exclusively in local private app storage.</li>
+                <li><strong>On-Device Activity Monitoring:</strong> Daily active screen time totals, 7-day usage history, and app launch logs are recorded locally solely to power parental timers and the Activity Monitoring tab. Parents can reset today's counters or delete/clear all logs at any time.</li>
+                <li><strong>PIN &amp; Local Security Question Recovery:</strong> Parental 4-digit PIN protection and optional PIN recovery security question answers are stored locally; security answers are protected using a per-record cryptographic salt and SHA-256 hash. No email address or external server is used for PIN recovery.</li>
+                <li><strong>Optional User-Initiated Exports:</strong> When a parent explicitly chooses to export a JSON configuration backup or export/share a weekly CSV or plain-text screen time report, the app writes only to the user-selected destination via Android's Storage Access Framework or standard Android Share Sheet.</li>
+                <li><strong>Zero Ads, Telemetry, or Tracking:</strong> The app contains no advertising SDKs, no analytics beacons, no crash reporters transmitting user data, and no cloud sync backends.</li>
             </ul>
         </section>
 
         <section>
-            <h2>3. Children's Privacy (COPPA &amp; GDPR-K Compliance)</h2>
+            <h2>3. Children's Privacy &amp; Transparent Supervision</h2>
             <p>
-                We strictly adhere to the Children's Online Privacy Protection Act (COPPA), GDPR Kids protection guidelines, and Google Play Families Policy:
+                Minimal TV Launcher complies with COPPA, GDPR-K, and Google Play Families &amp; Monitoring Tool policies:
             </p>
             <ul>
-                <li>We do not knowingly collect personal identifiable information from children of any age.</li>
-                <li>The launcher provides robust, PIN-protected screen time timers and bedtime restrictions to help parents supervise TV usage.</li>
-                <li>No online accounts or social media logins are required to use the launcher.</li>
+                <li>We do not collect, transmit, or share personal information from adults or children of any age.</li>
+                <li>The app declares itself transparently as an on-device child monitoring tool (<code>isMonitoringTool="child_monitoring"</code>) exclusively for parents and guardians managing shared family TVs.</li>
+                <li>A prominent supervision status card is always displayed on the home screen whenever parental limits are active—monitoring is never hidden or disguised.</li>
+                <li>No online accounts, phone numbers, or email logins are required.</li>
             </ul>
         </section>
 
         <section>
-            <h2>4. Permissions Used</h2>
-            <p>Minimal TV Launcher requests only the standard system permissions necessary to function as a TV home launcher:</p>
+            <h2>4. Android Permissions Used</h2>
+            <p>Minimal TV Launcher follows strict least-privilege design and requests only one specialized system permission:</p>
             <ul>
-                <li><code>QUERY_ALL_PACKAGES</code>: Required to index and display installed Android TV applications in categories (Streaming, Games, Education, Tools).</li>
-                <li><code>SYSTEM_ALERT_WINDOW</code>: Used solely to display the full-screen Bedtime Lock and Screen Time Limit notice when daily limits expire.</li>
+                <li><code>QUERY_ALL_PACKAGES</code>: Required for a TV home launcher to discover, categorize, launch, pin, and restrict installed applications on your device.</li>
             </ul>
-        </section>
-
-        <section>
-            <h2>5. Third-Party Links &amp; External Applications</h2>
             <p>
-                Launching a third-party application (such as Netflix, YouTube, or educational games) transfers control to that respective application. Those third-party apps are governed by their own individual privacy policies and terms of service.
+                <strong>Permissions Explicitly NOT Requested:</strong> Minimal TV Launcher does <strong>not</strong> request <code>INTERNET</code>, <code>SYSTEM_ALERT_WINDOW</code>, location, camera, microphone, contacts, call logs, SMS, or broad external storage permissions.
             </p>
         </section>
 
         <section>
-            <h2>6. Security of Your Data</h2>
+            <h2>5. Third-Party Applications</h2>
             <p>
-                Parental PIN codes and supervisor configurations are encrypted and protected using standard Android security mechanisms within the application's isolated sandbox storage.
+                When you open a third-party streaming, gaming, or learning app from Minimal TV Launcher, control passes to that external application, which is governed by its own privacy policy and terms of service.
+            </p>
+        </section>
+
+        <section>
+            <h2>6. Data Retention &amp; Deletion</h2>
+            <p>
+                Because all data resides locally on your device, you have complete control over retention. You may clear activity logs, reset screen time counters, delete child profiles, or uninstall the app at any time to permanently erase all locally stored data.
             </p>
         </section>
 
         <section>
             <h2>7. Changes to This Policy</h2>
             <p>
-                If updates are made to this Privacy Policy, the revised document will be updated within the application and accompanying app repository with a revised effective date.
+                If we update this Privacy Policy, the revised version and updated effective date will be published alongside the app release.
             </p>
         </section>
 
         <section>
             <h2>8. Contact Information</h2>
             <p>
-                If you have questions, feedback, or suggestions regarding this Privacy Policy or the security of Minimal TV Launcher, please contact the development team at:
+                If you have questions or feedback regarding this Privacy Policy or Minimal TV Launcher's privacy practices, please contact:
             </p>
             <p><strong>Email:</strong> <a href="mailto:support@minimaltvlauncher.app" style="color: var(--primary);">support@minimaltvlauncher.app</a></p>
         </section>
 
         <footer>
-            <p>&copy; 2026 Minimal TV Launcher. All rights reserved. Compliant with Google Play Store Policies.</p>
+            <p>&copy; 2026 Minimal TV Launcher. All rights reserved. Built 100% offline with family privacy first.</p>
         </footer>
     </div>
 </body>

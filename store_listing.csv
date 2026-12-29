@@ -1,467 +1,466 @@
 "Locale","Language","App Name (max 30 chars)","Short Description (max 80 chars)","Full Description (max 4000 chars)"
-"en-US","English","Minimal TV Launcher & Control","Clean, ad-free Android TV launcher with built-in parental controls & app guard.","Minimal TV Launcher provides a clean, distraction-free home screen experience designed specifically for Android TV and Google TV devices. Built for modern living rooms and families, it combines a fast, clutter-free app launcher with complete parental control tools.
+"en-US","English","Minimal TV: Kid Safe Launcher","Clean TV home screen with child profiles, screen time limits, and bedtime lock.","Minimal TV Launcher gives your Android TV and Google TV living room a calm, organized home screen built for families. Switch effortlessly between curated Category Rows or Classic App Grid while keeping kids' viewing balanced with built-in parental controls.
 
 KEY FEATURES
 
-• Distraction-Free Home Screen: Launch your favorite streaming, gaming, and educational apps without ads, sponsored rows, or home screen clutter.
-• App Guard & Batch Restrictions: Lock or hide individual apps behind a parental PIN, or block entire categories like Games with a single click.
-• Intelligent App Categorization & Instant Search: Automatically detects newly installed TV apps and organizes them into Streaming, Games, Educational, Productivity, and Other categories with instant search.
-• Daily Screen Time Limits: Set healthy daily TV time allowances for kids with a live progress indicator, quick +15 minute parent bonus time, and a gentle full-screen lock when time expires.
-• Scheduled Bedtime Mode: Automatically locks app access during nighttime hours with a 15-minute advance reminder to encourage healthy sleep routines.
-• Four-Digit Parental PIN & Recovery: Protect settings, app locks, and screen time rules with a secure PIN and built-in email OTP recovery.
-• Activity Monitoring Dashboard: Review daily screen time usage, top launched apps, and chronological launch logs at a glance.
-• Living Room Themes: Seamlessly switch between Night Cinema (Dark Theme) and Bright Living Room (Light Theme) for any lighting condition.
-• Smooth TV Remote Experience: Fluid focus animations and 10-foot UI typography crafted specifically for standard D-pad TV remotes.
-• Privacy & Family First: 100% offline-first architecture — zero ads, zero personal data collection, and zero third-party tracking.
+• Clean Living Room Home: Open streaming, learning, and game apps in Category Rows, Classic Grid, or Recently Used order with instant search and zero home screen clutter.
+• Multi-Child Profiles: Create up to 6 kid profiles, each with its own avatar color, daily screen time budget, bedtime schedule, and per-child blocked apps list.
+• App Guard & Homework Mode: Lock or hide distracting apps behind a parent PIN, toggle entire categories, set per-app daily limits, or enable Homework Mode for educational apps only.
+• Screen Time, Breaks & Chore Bonuses: Set separate weekday and weekend allowances, pause the TV for timed breaks, and reward kids with bonus minutes for chores and reading.
+• Bedtime Wind-Down & Morning Lock: Gently dim the screen before sleep with custom family messages and keep the TV locked until your chosen morning wake-up hour.
+• Ambient Idle Clock: Turn idle TV screens into a living-room clock with OLED burn-in drift, dim night mode, and scheduled morning, afternoon, and evening family notes.
+• Reports & Local Backups: Track 7-day viewing trends, reset per-app timers, export CSV or text summaries, and back up your family setup to a local JSON file.
+• PIN & Security Question Recovery: Protect settings with a 4-digit parent PIN, auto-lock timer, brute-force cooldown, and offline security question recovery.
+• 100% Offline Privacy: Zero ads, zero tracking, and no internet permission requested. All rules and logs stay strictly on your TV.
 
-Take back control of your living room entertainment with Minimal TV Launcher."
-"es-ES","Spanish","Minimal TV Launcher y Control","Lanzador para Android TV limpio, rápido y con control parental integrado.","Minimal TV Launcher ofrece una pantalla de inicio limpia y sin distracciones, diseñada para Android TV y Google TV. Pensado para familias, combina un lanzador intuitivo con herramientas de control parental.
+Bring calm, safe entertainment to your living room with Minimal TV Launcher."
+"es-ES","Spanish","Minimal TV: Control Parental","Pantalla de TV limpia con perfiles infantiles, límites diarios y modo descanso.","Minimal TV Launcher ofrece a tu Android TV y Google TV una pantalla de inicio ordenada y tranquila para toda la familia. Cambia entre Filas por Categoría o Cuadrícula Clásica mientras equilibras el uso infantil con control parental integrado.
 
-CARACTERÍSTICAS PRINCIPALES
+FUNCIONES PRINCIPALES
 
-• Inicio Sin Distracciones: Accede a tus apps de streaming, juegos y educación sin anuncios molestos ni filas patrocinadas.
-• Categorías Inteligentes: Organiza tus aplicaciones en Streaming, Juegos, Educativas y Productividad.
-• Límites de Tiempo de Pantalla: Establece límites diarios para los niños. Al terminar el tiempo, la pantalla se bloquea suavemente.
-• Modo Hora de Dormir: Bloquea automáticamente las apps por la noche para fomentar un descanso saludable.
-• PIN Parental de 4 Dígitos: Protege los ajustes y el desbloqueo de apps con un código PIN seguro.
-• Recuperación de PIN: Recupera tu código parental fácilmente mediante verificación por correo electrónico.
-• Temas para el Salón: Cambia entre Modo Oscuro (Cine Nocturno) y Modo Claro (Salón Iluminado).
-• Privacidad Total: Funciona sin conexión. Sin recopilación de datos personales ni rastreadores.
-• Optimizado para Mando a Distancia: Compatible con controles de cruceta (D-pad) y mandos de TV.
+• Inicio Claro y Ordenado: Accede rápido a streaming, aprendizaje y juegos con filas de categorías, cuadrícula, recientes y búsqueda instantánea sin distracciones.
+• Perfiles Multi-Hijo: Crea hasta 6 perfiles infantiles con su propio color, límite diario, horario de descanso y lista personalizada de apps bloqueadas.
+• App Guard y Modo Estudio: Bloquea apps con PIN parental, gestiona límites individuales por app o activa el Modo Estudio para mostrar solo apps educativas.
+• Tiempo de Pantalla y Tareas: Configura límites distintos entre semana y fin de semana, pausa el TV temporalmente y premia tareas o lectura con minutos extra.
+• Atenuación Nocturna y Alarma Matinal: Atenúa la pantalla gradualmente antes de dormir con mensajes familiares y bloquea el TV hasta la hora de despertar.
+• Reloj Ambiental de Salón: Muestra la hora con protección anti-quemado OLED, modo noche tenue y notas familiares programadas por franja horaria.
+• Informes y Copias Locales: Consulta gráficos de 7 días, reinicia contadores por app, exporta informes CSV o texto y guarda copias locales en JSON.
+• PIN y Pregunta de Seguridad: Protege ajustes con PIN de 4 dígitos, autobloqueo y recuperación local mediante pregunta secreta sin conexión.
+• Privacidad Total sin Conexión: Sin anuncios, sin rastreo y sin permiso de internet. Toda la información permanece únicamente en tu televisor.
 
-Disfruta de una experiencia de televisión organizada y segura con Minimal TV Launcher."
-"fr-FR","French","Minimal TV Launcher & Contrôle","Lanceur Android TV épuré et sécurisé avec contrôle parental intégré.","Minimal TV Launcher offre un écran d'accueil épuré et sans distraction pour Android TV et Google TV. Idéal pour les familles, il combine une navigation fluide avec un contrôle parental complet.
+Disfruta de una televisión familiar organizada y segura con Minimal TV Launcher."
+"fr-FR","French","Minimal TV: Contrôle Parental","Accueil TV épuré avec profils enfants, limites d'écran et verrou de nuit.","Minimal TV Launcher transforme l'écran d'accueil de votre Android TV et Google TV en un espace calme et structuré pour la famille. Alternez entre Lignes par Catégorie et Grille Classique tout en encadrant l'usage des enfants.
 
 FONCTIONNALITÉS PRINCIPALES
 
-• Écran Sans Distraction : Accédez rapidement à vos applications de streaming et de jeux sans publicités intrusives.
-• Catégorisation Intelligente : Classez vos applications en Streaming, Jeux, Éducation et Outils.
-• Limites de Temps d'Écran : Définissez un temps quotidien pour vos enfants. L'écran se verrouille quand la limite est atteinte.
-• Mode Heure du Coucher : Bloquez l'accès aux applications la nuit pour préserver le sommeil.
-• Code PIN Parental à 4 Chiffres : Sécurisez les réglages et le déverrouillage grâce à un code secret.
-• Récupération du PIN : Réinitialisez facilement le code PIN par validation e-mail en cas d'oubli.
-• Thèmes de Salon : Basculez entre le Mode Sombre (Cinéma) et le Mode Clair (Salon Lumineux).
-• Respect de la Vie Privée : Fonctionnement hors ligne. Aucune collecte de données personnelles ni suivi publicitaire.
-• Optimisé Télécommande TV : Navigation fluide et naturelle avec les touches directionnelles (D-pad).
+• Accueil TV Sans Encombrement: Lancez vos apps de streaming, jeux et éducation via les lignes par catégorie, la grille classique, les récentes et la recherche rapide.
+• Profils Multi-Enfants: Créez jusqu'à 6 profils avec avatar, budget quotidien, horaire de coucher et liste d'applications bloquées propres à chaque enfant.
+• App Guard et Mode Devoirs: Verrouillez des apps par PIN parental, fixez des limites quotidiennes par app ou activez le Mode Devoirs (éducatif uniquement).
+• Limites, Pauses et Corvées: Gérez des limites semaine/week-end, mettez la TV en pause temporaire et accordez des minutes bonus pour les tâches ou la lecture.
+• Apaisement Nocturne et Réveil: Assombrissez doucement l'écran avant le coucher avec un message personnalisé et gardez la TV verrouillée jusqu'au réveil.
+• Horloge Ambiante de Salon: Affichez l'heure avec dérive anti-marquage OLED, mode nuit tamisé et notes familiales programmées matin, après-midi et soir.
+• Rapports et Sauvegardes Locales: Suivez les 7 derniers jours, réinitialisez par app, exportez en CSV ou texte et sauvegardez la configuration en JSON local.
+• Code PIN et Question Secrète: Sécurisez les réglages avec PIN à 4 chiffres, verrouillage automatique et récupération hors ligne par question de sécurité.
+• Confidentialité 100 % Hors Ligne: Zéro publicité, zéro suivi et aucune autorisation internet requise. Vos réglages restent exclusivement sur votre téléviseur.
 
-Apportez simplicité et sérénité à votre téléviseur avec Minimal TV Launcher."
-"de-DE","German","Minimal TV Launcher & Schutz","Übersichtlicher Android TV Launcher mit integrierter Kindersicherung.","Minimal TV Launcher bietet einen aufgeräumten, ablenkungsfreien Startbildschirm für Android TV und Google TV. Entwickelt für Familien, vereint die App ein klares Design mit zuverlässiger Kindersicherung.
+Retrouvez une expérience télévisée sereine et maîtrisée avec Minimal TV Launcher."
+"de-DE","German","Minimal TV: Kinder & Schutz","Ruhiger TV-Startbildschirm mit Kinderprofilen, Zeitlimits und Schlafenszeit.","Minimal TV Launcher verleiht Ihrem Android TV und Google TV einen ruhigen, übersichtlichen Startbildschirm für Familien. Wechseln Sie flexibel zwischen Kategoriereihen und App-Raster, während integrierte Kindersicherungen für gesunde TV-Zeiten sorgen.
 
 HAUPTFUNKTIONEN
 
-• Ablenkungsfreier Startbildschirm: Schneller Zugriff auf Streaming-, Spiele- und Lern-Apps ohne Werbung oder gesponserte Inhalte.
-• Intelligente Kategorisierung: Ordnen Sie Apps übersichtlich nach Streaming, Spiele, Bildung und Werkzeuge.
-• Tägliche Bildschirmzeit-Limits: Legen Sie tägliche TV-Zeiten für Kinder fest. Bei Ablauf sperrt sich der Bildschirm automatisch.
-• Schlafenszeit-Modus: Blockiert App-Zugriffe in den Nachtstunden für erholsamen Schlaf.
-• 4-stellige Eltern-PIN: Schützt Systemeinstellungen und App-Freigaben sicher vor unbefugtem Zugriff.
-• PIN-Wiederherstellung: Einfaches Zurücksetzen der PIN per E-Mail-Sicherheitscode.
-• Wohnzimmer-Designs: Wechseln Sie flexibel zwischen Nachtkino (Dunkel) und Hellem Wohnzimmer (Hell).
-• Hohe Privatsphäre: Vollständig offline-fähig. Keine Datenerfassung, kein Tracking, keine Werbung.
-• Fernbedienungsoptimiert: Perfekte Steuerung mit D-Pad und Standard-TV-Fernbedienungen.
+• Aufgeräumter TV-Start: Starten Sie Streaming-, Lern- und Spiele-Apps über Kategoriereihen, klassisches Raster, Zuletzt verwendet und Sofortsuche.
+• Mehrere Kinderprofile: Erstellen Sie bis zu 6 Profile mit eigenem Farb-Avatar, Tageslimit, Schlafenszeitplan und individueller App-Sperrliste.
+• App Guard & Lernmodus: Sperren Sie einzelne Apps per Eltern-PIN, begrenzen Sie tägliche App-Zeiten oder zeigen Sie im Lernmodus nur Bildungs-Apps an.
+• Bildschirmzeit, Pausen & Aufgaben: Trennen Sie Werktags- und Wochenendlimits, pausieren Sie den Fernseher befristet und belohnen Sie Aufgaben oder Lesen mit Bonusminuten.
+• Abenddimmung & Morgensperre: Dimmt den Bildschirm vor dem Schlafengehen sanft mit eigener Familiennachricht und sperrt bis zur Weckzeit am Morgen.
+• Ambient-Ruheuhr: Verwandelt ruhige Pausen in eine Wohnzimmeruhr mit OLED-Einbrennschutz, Nachtdimmung und tageszeitabhängigen Familiennotizen.
+• Berichte & Lokale Backups: 7-Tage-Verlauf ansehen, App-Zähler zurücksetzen, CSV- oder Textberichte exportieren und Einstellungen lokal als JSON sichern.
+• Eltern-PIN & Sicherheitsfrage: Schützen Sie Einstellungen per 4-stelliger PIN, Auto-Sperre und Offline-Wiederherstellung per Sicherheitsfrage.
+• 100 % Offline-Datenschutz: Keine Werbung, kein Tracking und keine Internetberechtigung. Alle Daten bleiben ausschließlich auf Ihrem TV.
 
-Gestalten Sie Ihr Fernseherlebnis einfach, sicher und übersichtlich mit Minimal TV Launcher."
-"it-IT","Italian","Minimal TV Launcher & Control","Launcher Android TV pulito ed essenziale con controllo genitori integrato.","Minimal TV Launcher offre una schermata iniziale pulita e priva di distrazioni per Android TV e Google TV. Pensato per tutta la famiglia, unisce facilità d'uso e controllo genitori avanzato.
+Gestalten Sie entspannte Familienabende vor dem Fernseher mit Minimal TV Launcher."
+"it-IT","Italian","Minimal TV: Controllo Genitori","Schermata TV pulita con profili bimbi, limiti schermo e blocco notturno.","Minimal TV Launcher offre al tuo Android TV e Google TV una schermata iniziale ordinata e serena pensata per la famiglia. Passa facilmente dalle Righe per Categoria alla Griglia Classica mantenendo sane abitudini di visione.
 
-CARATTERISTICHE PRINCIPALI
+FUNZIONI PRINCIPALI
 
-• Schermata Pulita e Ordinata: Accedi a streaming, giochi e app educative senza annunci o righe sponsorizzate.
-• Categorie Intelligenti: Raggruppa le tue applicazioni in Streaming, Giochi, Istruzione e Strumenti.
-• Limiti di Tempo Giornalieri: Imposta un tempo massimo di visione per i bambini con blocco automatico.
-• Modalità Buonanotte: Blocca le applicazioni nelle ore notturne per favorire il riposo.
-• PIN Genitori a 4 Cifre: Proteggi le impostazioni e lo sblocco temporaneo con un codice di sicurezza.
-• Recupero PIN: Procedura semplice di reimpostazione del codice tramite verifica e-mail.
-• Temi Salotto: Scegli tra Modalità Scura (Cinema Notturno) e Modalità Chiara (Giorno).
-• Massima Privacy: Funzionamento locale e offline. Nessuna raccolta di dati personali o tracciamento.
-• Ottimizzato per Telecomando: Perfetta navigazione con i tasti direzionali D-pad del telecomando TV.
+• Home TV Senza Distrazioni: Avvia streaming, giochi e app educative tramite righe per categoria, griglia classica, usate di recente e ricerca istantanea.
+• Profili Multi-Bambino: Crea fino a 6 profili con avatar colorato, limite giornaliero, orario della nanna e app bloccate specifiche per ciascun bambino.
+• App Guard e Modalità Compiti: Blocca app dietro PIN genitore, imposta limiti per singola app o attiva la Modalità Compiti per mostrare solo app educative.
+• Limiti, Pause e Premi Faccende: Distingui tra giorni feriali e weekend, metti in pausa la TV a tempo e assegna minuti bonus per faccende o lettura.
+• Attenuazione Sera e Blocco Mattina: Abbassa dolcemente la luminosità prima di dormire con messaggi personalizzati e mantieni il blocco fino al risveglio.
+• Orologio Ambientale da Salotto: Mostra l'ora con spostamento anti burn-in OLED, modalità notte tenue e note familiari programmate per fascia oraria.
+• Report e Backup Locali: Controlla i grafici a 7 giorni, azzera singole app, esporta report CSV o testo e salva la configurazione in JSON locale.
+• PIN e Domanda di Sicurezza: Proteggi le impostazioni con PIN a 4 cifre, blocco automatico e recupero locale offline tramite domanda segreta.
+• Privacy 100% Offline: Zero pubblicità, zero tracciamento e nessuna autorizzazione internet richiesta. Tutti i dati restano solo sulla tua TV.
 
-Rendi la tua TV più ordinata e sicura per i tuoi figli con Minimal TV Launcher."
-"pt-PT","Portuguese","Minimal TV Launcher e Controlo","Iniciador Android TV limpo, rápido e com controlo parental integrado.","Minimal TV Launcher oferece um ecrã inicial limpo e sem distrações para Android TV e Google TV. Criado para famílias, combina organização visual com controlo parental avançado.
+Rendi il salotto più sicuro e organizzato con Minimal TV Launcher."
+"pt-PT","Portuguese","Minimal TV: Controlo Parental","Ecrã inicial de TV limpo com perfis infantis, limites diários e hora de dormir.","O Minimal TV Launcher oferece ao seu Android TV e Google TV um ecrã inicial calmo e organizado para toda a família. Alterne entre Linhas por Categoria e Grelha Clássica enquanto gere o tempo de ecrã das crianças.
 
-PRINCIPAIS FUNCIONALIDADES
+FUNCIONALIDADES PRINCIPAIS
 
-• Ecrã Inicial Sem Distrações: Acesso direto aos seus serviços de streaming, jogos e educação sem anúncios ou recomendações forçadas.
-• Categorias Inteligentes: Organize aplicações em Streaming, Jogos, Educativas e Ferramentas.
-• Limites de Tempo de Ecrã: Defina tempos diários para crianças. O ecrã bloqueia suavemente quando o tempo termina.
-• Horário de Dormir: Restrinja o uso de aplicações à noite para incentivar rotinas de sono saudáveis.
-• PIN Parental de 4 Dígitos: Proteja as definições e o desbloqueio com um código de segurança.
-• Recuperação de PIN: Redefina facilmente o seu PIN através de verificação por e-mail.
-• Temas de Visualização: Alterne entre Modo Escuro (Cinema Noturno) e Modo Claro (Sala Iluminada).
-• Privacidade Total: Funcionamento totalmente local. Sem recolha de dados pessoais nem rastreadores.
-• Otimizado para Comando: Navegação precisa e intuitiva com o D-pad do comando da TV.
+• Ecrã Inicial Organizado: Aceda rapidamente a streaming, jogos e apps educativas com linhas de categorias, grelha clássica, recentes e pesquisa imediata.
+• Perfis Multi-Criança: Crie até 6 perfis infantis com cor própria, limite diário, horário de dormir e lista individual de apps bloqueadas.
+• App Guard e Modo Estudo: Bloqueie apps com PIN parental, defina limites por app ou ative o Modo Estudo para mostrar apenas aplicações educativas.
+• Limites, Pausas e Tarefas: Configure limites para dias úteis e fim de semana, faça pausas temporárias e recompense tarefas ou leitura com minutos extra.
+• Escurecimento Noturno e Alarme: Reduza suavemente o brilho antes de dormir com mensagens familiares e mantenha a TV bloqueada até à hora de acordar.
+• Relógio Ambiente de Sala: Exiba a hora com proteção OLED anti-queimadura, modo noturno suave e notas familiares agendadas por período do dia.
+• Relatórios e Cópias Locais: Analise gráficos de 7 dias, reponha contadores por app, exporte relatórios CSV ou texto e guarde cópias JSON locais.
+• PIN e Pergunta de Segurança: Proteja as definições com PIN de 4 dígitos, bloqueio automático e recuperação offline por pergunta secreta.
+• Privacidade 100% Offline: Sem anúncios, sem rastreamento e sem permissão de internet. Todos os dados permanecem apenas na sua TV.
 
-Mantenha a sua televisão organizada e segura com o Minimal TV Launcher."
-"ru-RU","Russian","Minimal TV Лаунчер и Контроль","Лаконичный лаунчер для Android TV с родительским контролем и лимитами.","Minimal TV Launcher — это удобный и лаконичный главный экран для Android TV и Google TV. Приложение создано для семейного использования и объединяет чистый интерфейс с функциями родительского контроля.
+Traga equilíbrio e tranquilidade à sala de estar com o Minimal TV Launcher."
+"ru-RU","Russian","Minimal TV: Родительский экран","Удобный экран ТВ с детскими профилями, лимитами времени и ночной блокировкой.","Minimal TV Launcher превращает главный экран Android TV и Google TV в спокойное и понятное пространство для всей семьи. Переключайтесь между рядами категорий и классической сеткой, контролируя экранное время детей.
 
 ОСНОВНЫЕ ВОЗМОЖНОСТИ
 
-• Чистый главный экран: Никакой рекламы и навязчивых рекомендаций. Только нужные приложения.
-• Удобные категории: Сортируйте приложения по разделам: Стриминг, Игры, Обучение и Инструменты.
-• Лимиты экранного времени: Устанавливайте дневной лимит для детей. При исчерпании времени экран блокируется.
-• Режим сна: Ограничение запуска приложений в ночные часы для поддержания режима сна.
-• Родительский 4-значный PIN: Защита настроек и разблокировки приложений надежным кодом.
-• Восстановление PIN: Возможность безопасного сброса кода через подтверждение по e-mail.
-• Темы оформления: Легкое переключение между Темной (Ночной кинозал) и Светлой (Яркая гостиная) темами.
-• Безопасность и конфиденциальность: Полностью автономная работа без сбора личных данных и трекеров.
-• Оптимизация для пульта: Удобное управление кнопками пульта телевизора (D-pad).
+• Чистый главный экран: Быстрый запуск стриминга, игр и обучающих приложений через ряды категорий, сетку, «Недавние» и мгновенный поиск.
+• Детские профили: Создавайте до 6 профилей с отдельным цветом, дневным лимитом, расписанием сна и персональным списком заблокированных приложений.
+• Защита приложений и режим учёбы: Блокируйте приложения ПИН-кодом, задавайте лимиты на отдельные программы или оставляйте только обучающие.
+• Лимиты, паузы и бонусы за дела: Настраивайте лимиты для будней и выходных, ставьте ТВ на паузу по таймеру и поощряйте чтение и дела бонусными минутами.
+• Вечернее затемнение и утренний замок: Плавное снижение яркости перед сном с семейным сообщением и блокировка до заданного часа пробуждения.
+• Фоновые часы для гостиной: Стильные часы со сдвигом от выгорания OLED, ночным режимом и семейными заметками по времени суток.
+• Отчёты и локальные копии: График за 7 дней, сброс таймеров приложений, экспорт CSV и текстовых отчётов, а также локальный бэкап в JSON.
+• ПИН-код и контрольный вопрос: Защита настроек 4-значным ПИН-кодом, автоблокировка и офлайн-восстановление через секретный вопрос.
+• 100% офлайн-приватность: Без рекламы, трекеров и доступа в интернет. Все настройки и журналы хранятся только на вашем телевизоре.
 
-Сделайте использование телевизора удобным и безопасным с Minimal TV Launcher."
-"ja-JP","Japanese","Minimal TV Launcher & 管理","機能的でシンプルなAndroid TV用ホーム画面。保護者による制限機能付き。","Minimal TV Launcherは、Android TVおよびGoogle TV専用に設計されたシンプルで洗練されたホームアプリです。家族で安心して使えるペアレンタルコントロール機能を搭載しています。
+Сделайте просмотр ТВ спокойным и безопасным вместе с Minimal TV Launcher."
+"ja-JP","Japanese","Minimal TV: 子ども見守りランチャー","子ども別プロフィール、視聴時間制限、就寝ロックを備えた清潔なTVホーム画面。","Minimal TV Launcherは、Android TVやGoogle TVのリビング画面を家族向けにすっきり整理するランチャーです。カテゴリ行とクラシックグリッドを切り替えながら、安心の見守り機能で視聴バランスを整えます。
 
-主な特徴
+主な機能
 
-• 広告のないシンプルな画面: スポンサー枠や邪魔な広告がなく、動画やゲームアプリに素早くアクセスできます。
-• 自動カテゴリ整理: アプリを「配信」「ゲーム」「教育」「ツール」などに整理して表示します。
-• スクリーンタイム制限: お子様のご利用時間を設定可能。時間が来ると自動的に画面がロックされます。
-• おやすみモード: 夜間の利用を制限し、規則正しい睡眠習慣をサポートします。
-• 4桁の保護者PINコード: 各種設定や制限の解除を暗証番号でしっかり保護します。
-• PIN再設定機能: 暗証番号をお忘れの場合もメール認証で安全に再設定できます。
-• リビング向けテーマ: ダークモード（映画館風）とライトモードをワンタッチで切り替え可能。
-• 高いプライバシー保護: オフライン設計。個人情報の収集や外部トラッキングは一切行いません。
-• リモコン完全対応: TVリモコンの十字キー（D-pad）でスムーズに操作できます。
+• 見やすいホーム画面: カテゴリ行、クラシックグリッド、最近使ったアプリ、即時検索で動画・学習・ゲームアプリを迷わず起動できます。
+• 複数子どもプロフィール: 最大6人までプロフィールを作成し、1日の上限時間、就寝時間、子どもごとのブロックアプリを個別に設定できます。
+• アプリ保護と宿題モード: 親のPINで特定アプリを制限したり、アプリ別の1日上限を設定したり、宿題モードで学習アプリだけを表示できます。
+• 視聴時間管理とお手伝いボーナス: 平日と週末で別々の上限設定、タイマー付きTV一時停止、お手伝いや読書へのボーナス時間付与が可能です。
+• 就寝前の減光と朝のアラームロック: 就寝前に画面をやさしく暗くしてメッセージを表示し、設定した起床時刻までロックを維持できます。
+• アンビエント待機時計: 焼き付き防止シフトや夜間控えめ表示、朝・昼・夕の時間帯別ファミリーメッセージ付きのリビング時計を表示します。
+• 週間レポートとローカルバックアップ: 7日間の視聴グラフ確認、アプリ別リセット、CSVやテキストの共有、JSON設定の保存・復元に対応。
+• 4桁PINと秘密の質問: 保護者PIN保護、自動ロック、オフラインの秘密の質問によるPIN再設定を備えています。
+• 100%オフライン設計: 広告なし、追跡なし、インターネット権限不要。データはすべてテレビ本体内にのみ保存されます。
 
-快適で安心なテレビライフをMinimal TV Launcherでお楽しみください。"
-"ko-KR","Korean","Minimal TV 런처 & 자녀보호","깔끔한 안드로이드 TV 런처와 강력한 자녀 보호 및 시청 시간 제한 기능.","Minimal TV Launcher는 Android TV 및 Google TV를 위한 깔끔하고 직관적인 홈 화면 런처입니다. 가족을 위한 안전한 시청 환경과 자녀 보호 기능을 제공합니다.
+Minimal TV Launcherで、安心で快適なリビングTV環境を始めましょう。"
+"ko-KR","Korean","Minimal TV: 키즈 보호 런처","자녀별 프로필, 시청 시간 제한, 취침 잠금을 갖춘 깔끔한 TV 홈 화면.","Minimal TV Launcher는 Android TV와 Google TV 거실 화면을 온 가족이 쓰기 좋게 정돈해 주는 홈 런처입니다. 카테고리 행과 클래식 그리드를 오가며 자녀의 시청 습관을 안전하게 관리하세요.
 
 주요 기능
 
-• 광고 없는 깔끔한 홈 화면: 불필요한 추천 및 광고 없이 스트리밍과 게임 앱에 바로 접근할 수 있습니다.
-• 스마트 앱 카테고리: 스트리밍, 게임, 교육, 도구 등으로 앱을 깔끔하게 분류합니다.
-• 일일 시청 시간 제한: 자녀의 TV 이용 시간을 설정하고 한도 도달 시 화면을 안전하게 잠급니다.
-• 취침 시간 잠금: 밤 시간대 앱 실행을 차단하여 건강한 수면 습관을 돕습니다.
-• 4자리 부모 PIN 코드: 설정 및 앱 잠금 해제를 안전한 비밀번호로 보호합니다.
-• PIN 복구 지원: 비밀번호 분실 시 이메일 인증을 통해 간편하게 재설정할 수 있습니다.
-• 거실 맞춤형 테마: 다크 모드(야간 시네마)와 라이트 모드를 자유롭게 전환할 수 있습니다.
-• 철저한 개인정보 보호: 로컬 오프라인 작동 방식으로 개인정보 수집 및 추적이 없습니다.
-• TV 리모컨 최적화: 방향키(D-pad)로 쾌적하고 부드럽게 탐색할 수 있습니다.
+• 정돈된 TV 홈 화면: 카테고리 행, 클래식 그리드, 최근 사용 앱, 빠른 검색으로 스트리밍·학습·게임 앱을 복잡함 없이 실행합니다.
+• 자녀별 다중 프로필: 최대 6개의 프로필을 만들고 아이마다 하루 시청 한도, 취침 시간표, 차단 앱 목록을 따로 지정할 수 있습니다.
+• 앱 보호 및 숙제 모드: 보호자 PIN으로 앱을 잠그고 앱별 일일 제한을 두거나 숙제 모드로 교육용 앱만 표시할 수 있습니다.
+• 시간 제한·휴식·집안일 보너스: 평일과 주말 한도를 구분하고 타이머 휴식 잠금 및 집안일·독서 보너스 시간 지급 기능을 지원합니다.
+• 취침 전 화면 감광 및 아침 잠금: 취침 전 화면을 부드럽게 어둡게 하고 가족 안내 문구와 기상 시간 잠금을 제공합니다.
+• 거실 대기 시계: OLED 번인 방지 이동, 야간 저휘도 모드, 아침·오후·저녁 시간대별 가족 메모가 표시되는 대기 시계를 제공합니다.
+• 주간 리포트 및 로컬 백업: 7일 시청 추이 확인, 앱별 시간 초기화, CSV·텍스트 내보내기, 로컬 JSON 백업 복원을 지원합니다.
+• 4자리 PIN 및 보안 질문 복구: 보호자 PIN, 자동 잠금, 오프라인 보안 질문을 통한 안전한 PIN 재설정을 지원합니다.
+• 100% 오프라인 개인정보 보호: 광고와 추적 없이 인터넷 권한조차 요구하지 않으며 모든 기록은 TV 기기 내부에만 저장됩니다.
 
-Minimal TV Launcher로 온 가족이 안심하고 TV를 사용해 보세요."
-"zh-CN","Simplified Chinese","Minimal TV 桌面与家长控制","简洁无广告的安卓电视桌面，内置儿童使用时长限制与就寝锁定。","Minimal TV Launcher 是一款专为 Android TV 和 Google TV 设计的极简电视桌面应用。界面干净清爽，兼具强大的家长控制与时间管理功能。
+Minimal TV Launcher로 안전하고 편안한 거실 TV 환경을 만들어 보세요."
+"zh-CN","Chinese (Simplified)","Minimal TV: 儿童护航桌面","清爽的电视主屏幕，内置多儿童档案、观看限时与睡眠锁定。","Minimal TV Launcher 为您的 Android TV 和 Google TV 打造简洁宁静的家庭桌面。可在分类横排与经典网格间自由切换，并通过内置家长控制帮孩子养成健康的观影习惯。
 
 核心功能
 
-• 极简无广告主页：去除冗余推荐与广告干扰，快速开启常用影视、游戏与学习应用。
-• 智能应用分类：清晰整理影音流媒体、游戏、教育、工具等应用分类。
-• 每日屏幕时间限制：为孩子设定健康的每日观看时长，超时后自动柔和锁屏。
-• 就寝时间守护：设置夜间睡眠时间段，自动锁定应用使用，培养规律作息。
-• 4位家长专属PIN码：安全锁定设置面板与临时权限变更。
-• 安全找回PIN码：支持通过安全邮箱验证快速重置家长密码。
-• 客厅专属双主题：支持深色影院模式与明亮客厅模式自由切换。
-• 隐私安全保障：全本地离线运行，不收集个人隐私与行为数据。
-• 遥控器完美适配：针对电视遥控器方向键（D-pad）深度优化，操作流畅。
+• 清爽电视桌面：支持分类横排、经典应用网格、最近使用行与即时搜索，轻松打开视频、学习与游戏应用。
+• 多儿童独立档案：最多创建 6 个儿童档案，各自拥有头像颜色、每日时长限额、就寝计划与专属禁用应用列表。
+• 应用防护与作业模式：使用家长 PIN 锁定或隐藏应用、设置单应用每日时长，或开启作业模式仅显示学习类应用。
+• 时长限额与家务奖励：区分工作日与周末限额、支持定时暂停休息，并通过完成家务或阅读为孩子发放奖励分钟数。
+• 睡前舒缓与晨间锁：睡前柔和渐暗画面并展示温馨提示，同时可在早晨起床时间前保持锁定。
+• 客厅氛围时钟：待机时显示客厅时钟，支持防 OLED 烧屏像素微移、夜间调暗模式及早/午/晚定时家庭留言。
+• 使用报告与本地备份：查看 7 天趋势图、重置单个应用计时、导出 CSV 或文本报告，并支持本地 JSON 备份恢复。
+• 4 位 PIN 与安全问题找回：支持家长 PIN 保护、自动回锁及离线安全问题重置密码。
+• 100% 离线隐私保护：无广告、无跟踪、不申请网络权限，所有设置和日志仅保存在您的电视本地。
 
-使用 Minimal TV Launcher，打造清爽安全的家庭客厅大屏体验。"
-"zh-TW","Traditional Chinese","Minimal TV 桌面與家長控制","簡潔無廣告的 Android TV 桌面，內建使用時長限制與就寢鎖定。","Minimal TV Launcher 是一款專為 Android TV 與 Google TV 設計的極簡電視桌面應用。介面乾淨俐落，提供完整的家長監護與時長管理功能。
+用 Minimal TV Launcher 为全家带来安静、安心的客厅娱乐体验。"
+"zh-TW","Chinese (Traditional)","Minimal TV: 兒童守護桌面","清爽的電視主畫面，內建多兒童檔案、觀看限時與就寢鎖定。","Minimal TV Launcher 為您的 Android TV 與 Google TV 打造簡潔寧靜的家庭主畫面。可在分類橫列與經典格線間自由切換，並以內建家長監護工具守護孩子健康用眼。
 
-主要功能
+核心功能
 
-• 極簡無廣告首頁：告別繁雜的廣告與推薦橫幅，快速啟動常用的影音串流與遊戲應用。
-• 智慧應用分類：直覺整理串流媒體、遊戲、教育與工具各類應用。
-• 每日螢幕時間限制：為孩童設定每日使用上限，時間到達時自動安全鎖定。
-• 就寢時間守護：設定夜間鎖定時段，守護良好作息規律。
-• 4位數家長安全密碼：嚴格保護設定面板與解鎖權限。
-• 密碼重設機制：忘記密碼時可透過電子郵件驗證安全重設。
-• 雙重客廳主題：隨心切換夜間劇院（深色）與明亮客廳（淺色）主題。
-• 重視隱私與安全：純本機離線運作，絕不蒐集個人資訊或使用軌跡。
-• 遙控器完美適配：針對電視遙控器方向鍵（D-pad）優化，操作順暢自然。
+• 清爽客廳桌面：支援分類橫列、經典格線、最近使用列與即時搜尋，快速開啟影音、學習與遊戲應用程式。
+• 多兒童獨立檔案：最多建立 6 位兒童檔案，各自擁有頭像配色、每日時長上限、就寢時間表與專屬封鎖清單。
+• 應用防護與作業模式：透過家長 PIN 鎖定或隱藏應用、設定單一應用每日上限，或啟用作業模式僅顯示學習應用。
+• 時長限制與家務獎勵：區分平日與週末限額、支援定時暫停休息，並可為孩子完成家務或閱讀發放獎勵時間。
+• 睡前舒緩與晨間鎖定：睡前柔和調暗螢幕並顯示溫馨留言，並於設定的起床時間前維持電視鎖定。
+• 客廳待機時鐘：閒置時顯示時鐘，支援防 OLED 烙印位移、夜間低亮模式及早／午／晚排程家庭留言板。
+• 週報匯出與本機備份：檢視 7 天使用趨勢、重設單一應用計時、匯出 CSV 或文字報告，並支援本機 JSON 備份還原。
+• 4 位數 PIN 與安全問題重設：支援家長 PIN 保護、自動鎖定及離線安全問題重設功能。
+• 100% 離線隱私保護：零廣告、零追蹤，不要求網際網路權限，所有設定與紀錄僅儲存於電視本機。
 
-透過 Minimal TV Launcher，為全家人帶來輕鬆安心的智慧電視體驗。"
-"vi-VN","Vietnamese","Minimal TV Launcher & Quản Lý","Giao diện Android TV tối giản, mượt mà cùng tính năng quản lý trẻ em.","Minimal TV Launcher mang đến màn hình chính gọn gàng, không quảng cáo dành riêng cho Android TV và Google TV. Thiết kế tối ưu cho gia đình với các công cụ kiểm soát thời gian thông minh.
+立即透過 Minimal TV Launcher 打造安心有序的客廳娛樂空間。"
+"vi-VN","Vietnamese","Minimal TV: Bảo Vệ Trẻ Em","Màn hình TV gọn nhẹ với hồ sơ cho từng bé, giới hạn giờ xem và khóa giờ ngủ.","Minimal TV Launcher mang đến màn hình chính gọn gàng, êm dịu cho Android TV và Google TV của gia đình. Dễ dàng chuyển đổi giữa Hàng Danh Mục và Lưới Cổ Điển cùng bộ công cụ kiểm soát phụ huynh tích hợp sẵn.
 
 TÍNH NĂNG NỔI BẬT
 
-• Giao Diện Tối Giản: Truy cập nhanh các ứng dụng xem phim, học tập và trò chơi mà không bị làm phiền bởi quảng cáo rác.
-• Phân Loại Thông Minh: Tự động sắp xếp ứng dụng theo Truyền hình, Trò chơi, Giáo dục và Công cụ.
-• Giới Hạn Thời Gian Xem: Đặt giới hạn thời gian xem TV mỗi ngày cho trẻ. Màn hình tự động khóa khi hết giờ.
-• Khóa Giờ Đi Ngủ: Tự động chặn ứng dụng vào ban đêm để rèn luyện thói quen ngủ đúng giờ.
-• Mã PIN Phụ Huynh 4 Số: Bảo vệ toàn bộ cài đặt và quyền mở khóa bằng mã PIN bảo mật.
-• Khôi Phục Mã PIN: Dễ dàng đặt lại mã PIN qua xác thực email an toàn khi quên.
-• Giao Diện Phòng Khách: Chuyển đổi linh hoạt giữa Chế độ Tối (Rạp phim đêm) và Chế độ Sáng.
-• Bảo Mật & Riêng Tư: Hoạt động hoàn toàn ngoại tuyến. Không thu thập dữ liệu cá nhân hay theo dõi người dùng.
-• Tối Ưu Cho Điều Khiển TV: Điều hướng mượt mà, chính xác với các phím điều hướng D-pad của remote.
+• Màn Hình Chính Gọn Gàng: Mở nhanh ứng dụng xem phim, học tập và giải trí với hàng danh mục, lưới ứng dụng, mục gần đây và tìm kiếm tức thì.
+• Nhiều Hồ Sơ Cho Trẻ: Tạo tối đa 6 hồ sơ với màu đại diện, giới hạn giờ xem, lịch đi ngủ và danh sách chặn ứng dụng riêng cho từng bé.
+• Bảo Vệ Ứng Dụng & Chế Độ Học Bài: Khóa hoặc ẩn ứng dụng bằng mã PIN, giới hạn thời gian từng app hoặc bật Chế Độ Học Bài chỉ hiện app giáo dục.
+• Giới Hạn Giờ Xem & Thưởng Việc Nhà: Tách biệt giới hạn ngày thường và cuối tuần, tạm dừng TV hẹn giờ và thưởng thêm phút khi bé làm việc nhà hoặc đọc sách.
+• Dịu Màn Hình Giờ Ngủ & Khóa Sáng: Giảm sáng nhẹ nhàng trước giờ ngủ kèm lời nhắn gia đình và khóa TV đến giờ thức dậy buổi sáng.
+• Đồng Hồ Chờ Phòng Khách: Hiển thị đồng hồ lớn với dịch chuyển chống lưu ảnh OLED, chế độ đêm dịu mắt và ghi chú gia đình theo buổi sáng, chiều, tối.
+• Báo Cáo & Sao Lưu Cục Bộ: Xem biểu đồ 7 ngày, đặt lại từng app, xuất báo cáo CSV hoặc văn bản và sao lưu thiết lập bằng tệp JSON cục bộ.
+• Mã PIN & Câu Hỏi Bảo Mật: Bảo vệ cài đặt bằng PIN 4 số, tự động khóa và khôi phục PIN ngoại tuyến qua câu hỏi bảo mật.
+• Riêng Tư Ngoại Tuyến 100%: Không quảng cáo, không theo dõi và không xin quyền Internet. Mọi dữ liệu chỉ nằm trên TV của bạn.
 
-Trải nghiệm không gian giải trí an toàn và ngăn nắp cùng Minimal TV Launcher."
-"ar-SA","Arabic","Minimal TV Launcher والتحكم","واجهة أندرويد تي في بسيطة وسريعة مع ميزات الرقابة الأبوية الذكية.","يوفر Minimal TV Launcher واجهة رئيسية أنيقة وخالية من المشتتات لأجهزة Android TV و Google TV. صُمم خصيصاً للعائلات لتوفير بيئة مشاهدة آمنة ومنظمة.
+Mang lại không gian giải trí an toàn và ngăn nắp với Minimal TV Launcher."
+"ar-SA","Arabic","Minimal TV: حماية الأطفال","شاشة تلفزيون مرتبة مع ملفات للأطفال وحدود المشاهدة وقفل النوم.","يمنحك Minimal TV Launcher شاشة رئيسية هادئة ومنظمة لأجهزة Android TV وGoogle TV مصممة خصيصاً للعائلات. بدّل بسهولة بين صفوف الفئات والشبكة الكلاسيكية مع أدوات رقابة أبوية متكاملة.
 
 الميزات الرئيسية
 
-• شاشة رئيسية بدون مشتتات: وصول فوري لتطبيقات البث والألعاب والتعليم بدون إعلانات مزعجة.
-• تصنيف ذكي للتطبيقات: تنظيم التطبيقات بسهولة في فئات البث، والألعاب، والتعليم، والأدوات.
-• تحديد وقت الشاشة اليومي: ضبط وقت استخدام يومي للأطفال مع قفل الشاشة تلقائياً عند انتهاء الوقت.
-• وضع وقت النوم: قفل التطبيقات أثناء ساعات الليل للمساعدة في تنظيم أوقات النوم.
-• رمز PIN الأبوي المكون من 4 أرقام: حماية الإعدادات وإلغاء القفل برمز سري موثوق.
-• استعادة رمز PIN: استعادة سهلة للرمز السري عبر تأكيد البريد الإلكتروني.
-• سمات غرفة المعيشة: التبديل السلس بين الوضع الداكن (سينما ليلية) والوضع الفاتح.
-• خصوصية وأمان تام: يعمل بدون اتصال بالإنترنت دون جمع أي بيانات شخصية أو تتبع.
-• متوافق تماماً مع جهاز التحكم: تحكم سلس ودقيق باستخدام أزرار الاتجاهات (D-pad) لجهاز التحكم عن بُعد.
+• شاشة رئيسية منظمة: افتح تطبيقات البث والتعلم والألعاب عبر صفوف الفئات والشبكة والمستخدمة مؤخراً والبحث الفوري دون فوضى.
+• ملفات متعددة للأطفال: أنشئ حتى 6 ملفات للأطفال، لكل طفل لونه الخاص، وحد المشاهدة اليومي، ووقت النوم، وقائمة التطبيقات المحظورة.
+• حارس التطبيقات ووضع الدراسة: اقفل التطبيقات برمز PIN، وحدد حدوداً لكل تطبيق، أو فعّل وضع الدراسة لعرض التطبيقات التعليمية فقط.
+• حدود الشاشة ومكافآت المهام: خصص حدوداً لأيام الأسبوع وعطلة نهاية الأسبوع، وأوقف التلفاز مؤقتاً للاستراحة، وكافئ المهام والقراءة بدقائق إضافية.
+• تهدئة ما قبل النوم وقفل الصباح: تعتيم لطيف قبل النوم مع رسائل عائلية مخصصة وإبقاء التلفاز مقفلاً حتى ساعة الاستيقاظ.
+• ساعة الانتظار المنزلية: حوّل الشاشة الخاملة إلى ساعة هادئة مع حماية OLED من الاحتراق، ووضع ليلي خافت، وملاحظات مجدولة حسب وقت اليوم.
+• التقارير والنسخ الاحتياطي المحلي: راقب إحصاءات 7 أيام، وأعد ضبط التطبيقات، وصدّر تقارير CSV أو نصية، واحفظ الإعدادات محلياً بصيغة JSON.
+• رمز PIN وسؤال الأمان: احمِ الإعدادات برمز من 4 أرقام، وقفل تلقائي، واستعادة محلية دون اتصال عبر سؤال الأمان.
+• خصوصية 100% دون إنترنت: بلا إعلانات وبلا تتبع ودون طلب إذن الإنترنت. تبقى جميع البيانات على جهاز التلفاز فقط.
 
-استمتع بتجربة تلفزيون آمنة ومنظمة مع Minimal TV Launcher."
-"hi-IN","Hindi","Minimal TV Launcher व नियंत्रण","सरल और सुरक्षित Android TV लॉन्चर, जिसमें पैरेंटल कंट्रोल शामिल है।","Minimal TV Launcher आपके Android TV और Google TV के लिए एक साफ़ और विज्ञापन-मुक्त होम स्क्रीन प्रदान करता है। यह परिवारों के लिए एक सुरक्षित और व्यवस्थित टीवी अनुभव सुनिश्चित करता है।
+استمتع بتجربة تلفاز عائلية آمنة ومنظمة مع Minimal TV Launcher."
+"hi-IN","Hindi","Minimal TV: किड्स सुरक्षा","बच्चों की प्रोफ़ाइल, स्क्रीन समय सीमा और बेडटाइम लॉक वाला शांत टीवी होम।","Minimal TV Launcher आपके Android TV और Google TV को परिवार के अनुकूल एक शांत और व्यवस्थित होम स्क्रीन देता है। श्रेणी पंक्तियों या क्लासिक ग्रिड में आसानी से स्विच करें और बच्चों के टीवी समय को संतुलित रखें।
 
-मुख्य विशेषताएँ
+मुख्य विशेषताएं
 
-• साफ़ होम स्क्रीन: बिना किसी विज्ञापन या अनावश्यक अनुशंसाओं के अपने पसंदीदा ऐप्स सीधे खोलें।
-• स्मार्ट ऐप श्रेणियाँ: ऐप्स को स्ट्रीमिंग, गेम्स, शिक्षा और टूल्स में व्यवस्थित करें।
-• स्क्रीन समय सीमा: बच्चों के लिए दैनिक समय सीमा तय करें। समय पूरा होने पर स्क्रीन स्वतः लॉक हो जाती है।
-• सोने का समय मोड: रात के समय ऐप्स को लॉक करें ताकि बच्चे समय पर सो सकें।
-• 4-अंकों का पेरेंटल पिन: सेटिंग्स और अनलॉक को सुरक्षित पिन कोड से सुरक्षित रखें।
-• आसान पिन रिकवरी: पिन भूल जाने पर ईमेल सत्यापन के माध्यम से आसानी से रीसेट करें।
-• डार्क और लाइट थीम: नाइट सिनेमा (डार्क) और ब्राइट लिविंग रूम (लाइट) थीम में आसानी से स्विच करें।
-• पूर्ण गोपनीयता: पूरी तरह ऑफ़लाइन कार्य करता है। कोई व्यक्तिगत डेटा एकत्र या ट्रैक नहीं किया जाता।
-• रिमोट के अनुकूल: टीवी रिमोट के डी-पैड (D-pad) बटनों के साथ सहज नेविगेशन।
+• व्यवस्थित टीवी होम: श्रेणी पंक्तियों, क्लासिक ग्रिड, हालिया उपयोग और त्वरित खोज के साथ स्ट्रीमिंग, शिक्षा और गेम ऐप्स आसानी से खोलें।
+• कई बच्चों की प्रोफ़ाइल: 6 तक प्रोफ़ाइल बनाएं जिनमें हर बच्चे का रंग, दैनिक समय सीमा, सोने का समय और अलग ब्लॉक ऐप सूची हो।
+• ऐप गार्ड और होमवर्क मोड: पैरेंट PIN से ऐप्स लॉक करें, प्रति-ऐप दैनिक सीमा सेट करें या केवल शैक्षिक ऐप्स दिखाने के लिए होमवर्क मोड चालू करें।
+• स्क्रीन सीमा, ब्रेक और काम बोनस: सप्ताह और सप्ताहांत की अलग सीमाएं रखें, टाइमर ब्रेक लें और काम या पढ़ाई पर बोनस मिनट दें।
+• सोने से पहले डिमिंग और सुबह का लॉक: सोने से पहले स्क्रीन को धीरे से हल्का करें और सुबह जागने के तय समय तक टीवी लॉक रखें।
+• एम्बिएंट आइडल घड़ी: OLED बर्न-इन सुरक्षा, हल्के नाइट मोड और सुबह, दोपहर व शाम के पारिवारिक संदेशों के साथ लिविंग रूम घड़ी दिखाएं।
+• रिपोर्ट और स्थानीय बैकअप: 7-दिन का ग्राफ़ देखें, प्रति-ऐप टाइमर रीसेट करें, CSV या टेक्स्ट रिपोर्ट साझा करें और स्थानीय JSON बैकअप सहेजें।
+• 4-अंकीय PIN और सुरक्षा प्रश्न: ऑटो-लॉक, कूलडाउन और ऑफ़लाइन सुरक्षा प्रश्न के साथ सेटिंग्स को सुरक्षित रखें।
+• 100% ऑफ़लाइन गोपनीयता: कोई विज्ञापन नहीं, कोई ट्रैकिंग नहीं और इंटरनेट अनुमति की आवश्यकता नहीं। सभी डेटा केवल आपके टीवी पर रहता है।
 
-Minimal TV Launcher के साथ अपने टीवी को सरल और सुरक्षित बनाएं।"
-"bn-BD","Bengali","Minimal TV Launcher কন্ট্রোল","পরিচ্ছন্ন অ্যান্ড্রয়েড টিভি লঞ্চার ও প্যারেন্টাল কন্ট্রোল সুবিধা।","Minimal TV Launcher আপনার Android TV এবং Google TV-এর জন্য একটি পরিচ্ছন্ন ও বিজ্ঞাপনহীন হোম স্ক্রিন অভিজ্ঞতা প্রদান করে। পরিবারের জন্য এটি একটি নিরাপদ ও সুন্দর সমাধান।
+Minimal TV Launcher के साथ सुरक्षित और शांत पारिवारिक टीवी अनुभव पाएं।"
+"bn-BD","Bengali","Minimal TV: কিডস সুরক্ষা","শিশু প্রোফাইল, স্ক্রিন টাইম সীমা ও ঘুমের লকসহ পরিচ্ছন্ন টিভি হোম।","Minimal TV Launcher আপনার Android TV এবং Google TV-কে পরিবারের উপযোগী একটি শান্ত ও গোছানো হোম স্ক্রিন দেয়। ক্যাটাগরি সারি বা ক্লাসিক গ্রিডে পরিবর্তন করুন এবং শিশুদের দেখা নিয়ন্ত্রিত রাখুন।
 
-মূল বৈশিষ্ট্যসমূহ
+মূল বৈশিষ্ট্য
 
-• পরিচ্ছন্ন হোম স্ক্রিন: কোনো অপ্রয়োজনীয় বিজ্ঞাপন ছাড়াই স্ট্রিমিং ও গেম অ্যাপ ব্যবহার করুন।
-• স্মার্ট বিভাগ: অ্যাপগুলোকে স্ট্রিমিং, গেমস, শিক্ষা এবং টুলস ক্যাটাগরিতে সাজিয়ে রাখুন।
-• স্ক্রিন টাইম লিমিট: শিশুদের জন্য প্রতিদিনের দেখার সময়সীমা নির্ধারণ করুন। সময় শেষ হলে স্ক্রিন লক হয়ে যাবে।
-• ঘুমের সময় মোড: রাতে অ্যাপ ব্যবহার সীমিত করে নিয়মিত ঘুমের অভ্যাস তৈরি করুন।
-• ৪-সংখ্যার প্যারেন্টাল পিন: সেটিংস ও আনলক সুরক্ষিত রাখতে একটি গোপন পিন ব্যবহার করুন।
-• পিন পুনরুদ্ধারের সুবিধা: পিন ভুলে গেলে ইমেইল ভেরিফিকেশনের মাধ্যমে সহজে রিসেট করুন।
-• সুন্দর থিম: ডার্ক মোড এবং লাইট মোডের মধ্যে সহজে পরিবর্তন করার সুবিধা।
-• সম্পূর্ণ গোপনীয়তা: সম্পূর্ণ অফলাইনে কাজ করে। কোনো ব্যক্তিগত তথ্য সংগ্রহ বা ট্র্যাক করা হয় না।
-• টিভি রিমোট উপযোগী: রিমোটের ডিরেকশনাল বাটন দিয়ে সহজেই পরিচালনা করা যায়।
+• গোছানো টিভি হোম: ক্যাটাগরি সারি, ক্লাসিক গ্রিড, সম্প্রতি ব্যবহৃত এবং দ্রুত সার্চ দিয়ে স্ট্রিমিং, শিক্ষা ও গেম অ্যাপ সহজে চালু করুন।
+• একাধিক শিশু প্রোফাইল: ৬টি পর্যন্ত প্রোফাইল তৈরি করুন যেখানে প্রতিটি শিশুর আলাদা রঙ, দৈনিক সীমা, ঘুমের সময় ও ব্লক করা অ্যাপ থাকবে।
+• অ্যাপ গার্ড ও হোমওয়ার্ক মোড: অভিভাবক পিন দিয়ে অ্যাপ লক করুন, প্রতি অ্যাপের সময় নির্ধারণ করুন অথবা শুধু শিক্ষামূলক অ্যাপের জন্য হোমওয়ার্ক মোড চালু করুন।
+• স্ক্রিন সীমা, বিরতি ও কাজের বোনাস: সপ্তাহ ও ছুটির দিনের আলাদা সীমা দিন, টাইমার বিরতি নিন এবং কাজ বা পড়ার জন্য বোনাস মিনিট দিন।
+• ঘুমের আগে ম্লান আলো ও সকালের লক: ঘুমের আগে স্ক্রিন ধীরে ম্লান করুন এবং সকালের নির্ধারিত সময় পর্যন্ত টিভি লক রাখুন।
+• অ্যাম্বিয়েন্ট ঘড়ি মোড: OLED বার্ন-ইন সুরক্ষা, হালকা নাইট মোড এবং সকাল, দুপুর ও সন্ধ্যার পারিবারিক নোটসহ বসার ঘরের ঘড়ি দেখান।
+• রিপোর্ট ও লোকাল ব্যাকআপ: ৭-দিনের ব্যবহার দেখুন, প্রতি অ্যাপ রিসেট করুন, CSV বা টেক্সট রিপোর্ট এক্সপোর্ট করুন এবং লোকাল JSON ব্যাকআপ রাখুন।
+• ৪-সংখ্যার পিন ও নিরাপত্তা প্রশ্ন: অটো-লক ও অফলাইন নিরাপত্তা প্রশ্নের মাধ্যমে অভিভাবক সেটিংস সুরক্ষিত রাখুন।
+• ১০০% অফলাইন গোপনীয়তা: কোনো বিজ্ঞাপন নেই, কোনো ট্র্যাকিং নেই এবং ইন্টারনেট অনুমতির প্রয়োজন নেই। সব তথ্য শুধু আপনার টিভিতেই থাকে।
 
-Minimal TV Launcher ব্যবহার করে আপনার টিভিকে নিরাপদ ও সহজ রাখুন।"
-"id-ID","Indonesian","Minimal TV Launcher & Kontrol","Peluncur Android TV yang bersih dan cepat dengan kontrol orang tua terpadu.","Minimal TV Launcher menghadirkan tampilan beranda yang rapi dan bebas gangguan untuk Android TV dan Google TV. Dirancang untuk keluarga dengan fitur kontrol orang tua yang lengkap.
+Minimal TV Launcher দিয়ে পরিবারের টিভি দেখাকে নিরাপদ ও সুশৃঙ্খল করুন।"
+"id-ID","Indonesian","Minimal TV: Kontrol Orang Tua","Layar TV bersih dengan profil anak, batas waktu layar, dan kunci jam tidur.","Minimal TV Launcher menghadirkan layar utama yang tenang dan rapi untuk Android TV dan Google TV keluarga Anda. Beralih dengan mudah antara Baris Kategori atau Kisi Klasik sambil menjaga kebiasaan menonton anak tetap sehat.
 
 FITUR UTAMA
 
-• Beranda Bebas Iklan: Buka aplikasi streaming, game, dan edukasi tanpa iklan atau rekomendasi yang mengganggu.
-• Kategori Aplikasi Pintar: Susun aplikasi ke dalam kategori Streaming, Game, Edukasi, dan Alat.
-• Batas Waktu Layar Harian: Atur waktu menonton harian untuk anak. Layar otomatis terkunci saat waktu habis.
-• Jadwal Waktu Tidur: Batasi akses aplikasi di malam hari untuk menjaga pola tidur sehat.
-• PIN Orang Tua 4 Digit: Lindungi pengaturan dan pembukaan kunci dengan kode PIN yang aman.
-• Pemulihan PIN Mudah: Reset PIN orang tua dengan aman melalui verifikasi email jika lupa.
-• Tema Ruang Tamu: Beralih dengan mudah antara Mode Gelap (Bioskop Malam) dan Mode Terang.
-• Privasi Terjamin: Berjalan offline sepenuhnya tanpa pengumpulan data pribadi atau pelacakan.
-• Optimal untuk Remote TV: Navigasi mulus menggunakan tombol arah (D-pad) remote control TV.
+• Layar Utama Rapi: Buka aplikasi streaming, belajar, dan gim lewat baris kategori, kisi klasik, terakhir digunakan, dan pencarian cepat.
+• Multi-Profil Anak: Buat hingga 6 profil anak dengan warna avatar, batas waktu harian, jadwal tidur, dan daftar aplikasi terblokir masing-masing.
+• App Guard & Mode Belajar: Kunci aplikasi dengan PIN orang tua, atur batas harian tiap aplikasi, atau aktifkan Mode Belajar khusus aplikasi edukasi.
+• Batas Layar, Jeda & Bonus Tugas: Pisahkan batas hari kerja dan akhir pekan, jeda TV terjadwal, serta beri bonus menit untuk tugas atau membaca.
+• Peredupan Tidur & Kunci Pagi: Redupkan layar perlahan sebelum tidur dengan pesan keluarga dan jaga TV tetap terkunci hingga jam bangun pagi.
+• Jam Ambient Ruang Tamu: Ubah layar diam menjadi jam dengan perlindungan OLED burn-in drift, mode malam redup, dan catatan terjadwal pagi hingga malam.
+• Laporan & Cadangan Lokal: Pantau grafik 7 hari, atur ulang timer aplikasi, ekspor laporan CSV atau teks, dan simpan cadangan JSON lokal.
+• PIN 4 Digit & Pertanyaan Keamanan: Lindungi pengaturan dengan PIN, kunci otomatis, dan pemulihan offline lewat pertanyaan rahasia.
+• Privasi 100% Offline: Tanpa iklan, tanpa pelacakan, dan tanpa izin internet. Semua data hanya tersimpan di TV Anda.
 
-Jadikan ruang keluarga lebih nyaman dan aman dengan Minimal TV Launcher."
-"tr-TR","Turkish","Minimal TV Başlatıcı & Kontrol","Ebeveyn denetimi özellikli sade ve hızlı Android TV başlatıcısı.","Minimal TV Launcher, Android TV ve Google TV cihazları için sade, reklamsız ve kullanımı kolay bir ana ekran deneyimi sunar. Aileler için ebeveyn denetimi araçlarıyla donatılmıştır.
+Wujudkan hiburan ruang tamu yang aman dan teratur bersama Minimal TV Launcher."
+"tr-TR","Turkish","Minimal TV: Çocuk Koruma","Çocuk profilleri, ekran süresi ve uyku kilidi sunan sade TV ana ekranı.","Minimal TV Launcher, Android TV ve Google TV cihazlarınıza aileler için tasarlanmış düzenli ve sakin bir ana ekran sunar. Kategori Satırları ile Klasik Izgara arasında kolayca geçiş yaparken çocukların izleme alışkanlıklarını dengeleyin.
 
-ÖNE ÇIKAN ÖZELLİKLER
+TEMEL ÖZELLİKLER
 
-• Sade Ana Ekran: Rahatsız edici reklamlar veya sponsorlu içerikler olmadan favori uygulamalarınıza hızla ulaşın.
-• Akıllı Kategoriler: Uygulamalarınızı Yayın, Oyunlar, Eğitim ve Araçlar olarak düzenleyin.
-• Günlük Ekran Süresi Sınırı: Çocuklar için günlük süre belirleyin; süre bittiğinde ekran kilitlensin.
-• Uyku Vakti Modu: Düzenli uyku alışkanlığı için gece saatlerinde uygulama erişimini engelleyin.
-• 4 Haneli Ebeveyn PIN Kodu: Ayarları ve kilit açma işlemlerini güvenli bir PIN ile koruyun.
-• PIN Sıfırlama Kolaylığı: Unutulan PIN kodunu e-posta doğrulamasıyla kolayca yenileyin.
-• Oturma Odası Temaları: Koyu Tema (Gece Sineması) ve Açık Tema arasında kolayca geçiş yapın.
-• Tam Gizlilik: Çevrimdışı çalışır. Kişisel veri toplamaz veya kullanıcıyı takip etmez.
-• TV Kumandasına Tam Uyum: Kumandanın yön tuşlarıyla (D-pad) akıcı ve rahat kontrol.
+• Sade Oturma Odası Ekranı: Yayın, eğitim ve oyun uygulamalarını kategori satırları, klasik ızgara, son kullanılanlar ve hızlı arama ile açın.
+• Çoklu Çocuk Profilleri: Her biri kendi rengi, günlük ekran süresi sınırı, uyku saati ve engellenen uygulama listesine sahip 6 adede kadar profil oluşturun.
+• Uygulama Koruması ve Ödev Modu: Uygulamaları ebeveyn PIN'i ile kilitleyin, uygulama başına günlük sınır koyun veya yalnızca eğitim uygulamalarını gösterin.
+• Ekran Süresi, Mola ve Görev Bonusu: Hafta içi ve hafta sonu için ayrı sınırlar belirleyin, TV'yi süreli duraklatın ve görev ya da okuma için ekstra dakika verin.
+• Uyku Öncesi Karartma ve Sabah Kilidi: Uyku saatinden önce ekranı nazikçe karartıp aile mesajı gösterin ve belirlenen uyanma saatine kadar kilidi koruyun.
+• Ambiyans Bekleme Saati: OLED yanma korumalı kaydırma, kısık gece modu ve sabah/öğle/akşam planlı aile notlarıyla oturma odası saati görüntüleyin.
+• Raporlar ve Yerel Yedekleme: 7 günlük grafiği izleyin, uygulama sayaçlarını sıfırlayın, CSV veya metin raporu paylaşın ve JSON yedeği alın.
+• PIN ve Güvenlik Sorusu Kurtarma: Ayarları 4 haneli PIN, otomatik kilitleme ve çevrimdışı güvenlik sorusu ile koruyun.
+• %100 Çevrimdışı Gizlilik: Reklam yok, izleme yok, internet izni gerektirmez. Tüm kurallar ve kayıtlar yalnızca TV'nizde saklanır.
 
-Minimal TV Launcher ile televizyonunuzu daha düzenli ve aileniz için güvenli hale getirin."
-"th-TH","Thai","Minimal TV Launcher & ดูแลเด็ก","ลอนเชอร์ Android TV เรียบง่าย ไร้โฆษณา พร้อมระบบควบคุมสำหรับผู้ปกครอง","Minimal TV Launcher นำเสนอหน้าจอหลักที่เรียบง่ายและสะอาดตาสำหรับ Android TV และ Google TV ออกแบบมาเพื่อครอบครัวที่ต้องการความปลอดภัยและไร้สิ่งรบกวน
+Minimal TV Launcher ile oturma odanıza güvenli ve huzurlu bir düzen getirin."
+"th-TH","Thai","Minimal TV: คุ้มครองเด็ก","หน้าจอทีวีสะอาดตา พร้อมโปรไฟล์เด็ก จำกัดเวลาหน้าจอ และล็อกเวลานอน","Minimal TV Launcher มอบหน้าจอหลักที่สงบและเป็นระเบียบสำหรับ Android TV และ Google TV เพื่อครอบครัว สลับระหว่างแถวหมวดหมู่และตารางคลาสสิกได้ง่าย พร้อมเครื่องมือดูแลการรับชมสำหรับเด็กในตัว
 
-ฟีเจอร์เด่น
+คุณสมบัติหลัก
 
-• หน้าจอหลักสะอาดตา: เข้าถึงแอปสตรีมมิ่ง เกม และการศึกษาได้รวดเร็ว โดยไม่มีโฆษณาหรือแถบแนะนำกวนใจ
-• จัดหมวดหมู่อัจฉริยะ: แยกแอปเป็นหมวดสตรีมมิ่ง เกม การศึกษา และเครื่องมืออย่างเป็นระเบียบ
-• จำกัดเวลาหน้าจอรายวัน: ตั้งเวลาการใช้งานสำหรับเด็ก เมื่อหมดเวลาหน้าจอจะล็อคอัตโนมัติ
-• โหมดเวลานอน: ล็อคการเปิดแอปช่วงเวลากลางคืนเพื่อเสริมสร้างวินัยการนอนที่ดี
-• รหัส PIN ผู้ปกครอง 4 หลัก: ปกป้องการตั้งค่าและการปลดล็อคด้วยรหัสผ่านที่ปลอดภัย
-• กู้คืนรหัส PIN ได้ง่าย: รีเซ็ตรหัสผ่านได้อย่างปลอดภัยผ่านการยืนยันทางอีเมล
-• ธีมห้องนั่งเล่น: สลับระหว่างโหมดมืด (โรงภาพยนตร์ยามค่ำ) และโหมดสว่างได้อย่างอิสระ
-• ปลอดภัยและเป็นส่วนตัว: ทำงานแบบออฟไลน์ ไม่มีการเก็บข้อมูลส่วนบุคคลหรือติดตามการใช้งาน
-• รองรับรีโมททีวีเต็มรูปแบบ: ควบคุมได้อย่างลื่นไหลด้วยปุ่มทิศทาง (D-pad) บนรีโมท
+• หน้าจอหลักเป็นระเบียบ: เปิดแอปสตรีมมิง การเรียนรู้ และเกมผ่านแถวหมวดหมู่ ตารางแอป แอปล่าสุด และการค้นหาทันทีโดยไร้สิ่งรบกวน
+• โปรไฟล์เด็กหลายบัญชี: สร้างโปรไฟล์ลูกได้สูงสุด 6 โปรไฟล์ แยกสีประจำตัว ขีดจำกัดรายวัน ตารางนอน และรายการแอปที่บล็อกของแต่ละคน
+• ปกป้องแอปและโหมดการบ้าน: ล็อกแอปด้วย PIN ผู้ปกครอง ตั้งเวลาจำกัดรายแอป หรือเปิดโหมดการบ้านเพื่อแสดงเฉพาะแอปเพื่อการศึกษา
+• เวลาหน้าจอ พักสายตา และโบนัสงานบ้าน: แยกขีดจำกัดวันธรรมดากับสุดสัปดาห์ พักหน้าจอทีวีชั่วคราว และให้โบนัสเวลาเพิ่มเมื่องานบ้านหรือการอ่านเสร็จสิ้น
+• หรี่แสงก่อนนอนและล็อกตอนเช้า: ค่อยๆ หรี่แสงหน้าจอก่อนเวลานอนพร้อมข้อความครอบครัว และล็อกทีวีไว้จนถึงเวลาตื่นที่ตั้งไว้
+• นาฬิกาหน้าจอพักสำหรับห้องนั่งเล่น: แสดงนาฬิกาพร้อมระบบเลื่อนป้องกันจอไหม้ OLED โหมดกลางคืนแสงนุ่มนวล และบันทึกครอบครัวตามช่วงเวลา
+• รายงานและสำรองข้อมูลในเครื่อง: ดูสถิติ 7 วัน รีเซ็ตเวลารายแอป ส่งออกไฟล์ CSV หรือข้อความ และสำรองการตั้งค่าเป็น JSON ในเครื่อง
+• รหัส PIN และคำถามความปลอดภัย: ปกป้องการตั้งค่าด้วย PIN 4 หลัก ล็อกอัตโนมัติ และกู้คืน PIN แบบออฟไลน์ผ่านคำถามความปลอดภัย
+• ความเป็นส่วนตัวออฟไลน์ 100%: ไม่มีโฆษณา ไม่มีการติดตาม และไม่ขอสิทธิ์อินเทอร์เน็ต ข้อมูลทั้งหมดอยู่บนทีวีของคุณเท่านั้น
 
-สร้างบรรยากาศการดูทีวีที่ปลอดภัยและเป็นระเบียบด้วย Minimal TV Launcher"
-"pl-PL","Polish","Minimal TV Launcher i Kontrola","Przejrzysty launcher na Android TV z wbudowaną kontrolą rodzicielską.","Minimal TV Launcher to przejrzysty i intuicyjny ekran główny dla urządzeń Android TV oraz Google TV. Zaprojektowany z myślą o rodzinach, łączy prostotę z funkcjami ochrony rodzicielskiej.
+สร้างพื้นที่ความบันเทิงในครอบครัวที่ปลอดภัยและสมดุลด้วย Minimal TV Launcher"
+"pl-PL","Polish","Minimal TV: Ochrona Dzieci","Czysty ekran TV z profilami dzieci, limitami czasu i blokadą na sen.","Minimal TV Launcher zapewnia spokojny i uporządkowany ekran główny dla Android TV i Google TV stworzony dla rodzin. Przełączaj się między rzędami kategorii a klasyczną siatką aplikacji, dbając o zdrowe nawyki dzieci.
 
-GŁÓWNE CECHY
+NAJWAŻNIEJSZE FUNKCJE
 
-• Ekran Bez Zbędnych Elementów: Szybki dostęp do serwisów streamingowych i gier bez natrętnych reklam.
-• Inteligentne Kategorie: Organizuj aplikacje w kategorie: Streaming, Gry, Edukacja i Narzędzia.
-• Dzienny Limit Czasu Ekranu: Ustaw maksymalny czas oglądania dla dzieci z automatyczną blokadą.
-• Tryb Pory Snu: Blokuj dostęp do aplikacji w godzinach nocnych, aby zadbać o zdrowy sen.
-• 4-Cyfrowy PIN Rodzicielski: Chroń ustawienia i odblokowywanie aplikacji bezpiecznym kodem.
-• Odzyskiwanie Kodu PIN: Bezpieczny i szybki reset kodu PIN za pomocą weryfikacji e-mail.
-• Motywy do Salonu: Przełączaj między Trybem Ciemnym (Nocne Kino) a Trybem Jasnym.
-• Pełna Prywatność: Aplikacja działa lokalnie offline. Brak zbierania danych osobowych i śledzenia.
-• Zoptymalizowany pod Pilota: Wygodna nawigacja za pomocą przycisków kierunkowych (D-pad).
+• Uporządkowany Ekran TV: Otwieraj aplikacje streamingowe, edukacyjne i gry dzięki rzędom kategorii, siatce, ostatnio używanym i szybkiemu wyszukiwaniu.
+• Profile Wielu Dzieci: Twórz do 6 profili dziecięcych z własnym kolorem, dziennym limitem, harmonogramem snu i indywidualną listą blokowanych aplikacji.
+• Ochrona Aplikacji i Tryb Nauki: Blokuj aplikacje kodem PIN rodzica, ustalaj dzienne limity dla wybranych aplikacji lub włącz Tryb Nauki (tylko edukacja).
+• Limity, Przerwy i Bonusy za Zadania: Rozdzielaj limity na dni robocze i weekendy, włączaj przerwy czasowe i nagradzaj obowiązki lub czytanie dodatkowymi minutami.
+• Wyciszanie Przed Snem i Blokada Ranna: Delikatnie przyciemniaj ekran z rodzinną wiadomością przed snem i blokuj TV do wybranej godziny pobudki.
+• Zegar Ambient do Salonu: Zabezpieczenie przed wypaleniem OLED, stonowany tryb nocny oraz zaplanowane notatki rodzinne na rano, popołudnie i wieczór.
+• Raporty i Lokalne Kopie: Przeglądaj wykres z 7 dni, resetuj pojedyncze aplikacje, eksportuj raporty CSV lub tekstowe i zapisuj kopie JSON lokalnie.
+• PIN i Pytanie Bezpieczeństwa: Chroń ustawienia 4-cyfrowym kodem PIN, automatyczną blokadą i odzyskiwaniem offline przez sekretne pytanie.
+• 100% Prywatności Offline: Zero reklam, zero śledzenia i brak uprawnienia do internetu. Wszystkie ustawienia zostają wyłącznie na telewizorze.
 
-Wprowadź porządek i bezpieczeństwo do swojego salonu z Minimal TV Launcher."
-"nl-NL","Dutch","Minimal TV Launcher & Controle","Strakke Android TV-launcher met ingebouwd ouderlijk toezicht.","Minimal TV Launcher biedt een opgeruimd en rustig startscherm voor Android TV en Google TV. Ontworpen voor gezinnen, combineert het eenvoud met krachtig ouderlijk toezicht.
+Wprowadź spokój i porządek do rodzinnego salonu z Minimal TV Launcher."
+"nl-NL","Dutch","Minimal TV: Ouderlijk Toezicht","Overzichtelijk TV-startscherm met kindprofielen, tijdslimiet en bedtijdslot.","Minimal TV Launcher biedt een rustig en overzichtelijk startscherm voor Android TV en Google TV, speciaal voor gezinnen. Wissel moeiteloos tussen categorierijen en het klassieke raster terwijl kinderen binnen gezonde kijkgrenzen blijven.
 
 BELANGRIJKSTE FUNCTIES
 
-• Rustig Startscherm: Direct toegang tot streaming, games en educatieve apps zonder advertenties of aanbevelingen.
-• Slimme Categorieën: Sorteer apps overzichtelijk in Streaming, Games, Educatie en Hulpprogramma's.
-• Dagelijkse Schermtijdlimieten: Stel dagelijkse tv-tijd in voor kinderen. Het scherm vergrendelt automatisch als de tijd op is.
-• Bedtijdmodus: Blokkeer app-toegang tijdens de nacht voor een goede nachtrust.
-• 4-Cijferige Ouderlijke Pincode: Beveilig instellingen en ontgrendeling met een geheime code.
-• Pincode Herstellen: Eenvoudig de pincode resetten via e-mailverificatie bij verlies.
-• Woonkamerthema's: Schakel soepel tussen Donkere Modus (Nachtbioscoop) en Lichte Modus.
-• Volledige Privacy: Werkt volledig lokaal en offline. Geen gegevensverzameling of tracking.
-• Geoptimaliseerd voor Afstandsbediening: Vloeiende bediening via de navigatietoetsen (D-pad).
+• Rustig TV-Startscherm: Open streaming-, leer- en game-apps via categorierijen, klassiek raster, recent gebruikt en direct zoeken zonder reclameruis.
+• Meerdere Kindprofielen: Maak tot 6 kindprofielen met eigen kleur, daglimiet, bedtijdschema en geblokkeerde apps per kind.
+• App Guard & Huiswerkmodus: Vergrendel apps met een ouder-PIN, stel limieten per app in of toon alleen educatieve apps in de Huiswerkmodus.
+• Schermtijd, Pauzes & Klusjesbonus: Stel aparte week- en weekendlimieten in, pauzeer de TV met een timer en beloon klusjes of lezen met extra minuten.
+• Dimmen voor Bedtijd & Ochtendslot: Dim het scherm geleidelijk met een persoonlijk bericht en houd de TV vergrendeld tot het wektijdstip.
+• Ambient Woonkamerklok: Voorkom OLED-inbranding met pixelverschuiving, gebruik de gedimde nachtstand en plan familieberichten per dagdeel.
+• Rapporten & Lokale Back-ups: Bekijk 7-daagse trends, reset app-timers, deel CSV- of tekstrapporten en maak een lokale JSON-back-up.
+• 4-Cijferige PIN & Beveiligingsvraag: Beveilig instellingen met PIN, automatische vergrendeling en offline herstel via een geheime vraag.
+• 100% Offline Privacy: Geen advertenties, geen tracking en geen internetmachtiging vereist. Alle gegevens blijven alleen op uw TV.
 
-Maak uw tv-ervaring overzichtelijk en veilig met Minimal TV Launcher."
-"uk-UA","Ukrainian","Minimal TV Лаунчер і Контроль","Зручний лаунчер для Android TV із надійним батьківським контролем.","Minimal TV Launcher — це простий, швидкий та зручний головний екран для Android TV та Google TV. Створений для сімейного комфорту, він поєднує мінімалістичний дизайн із захистом дітей.
+Maak tv-kijken in de woonkamer rustig en overzichtelijk met Minimal TV Launcher."
+"uk-UA","Ukrainian","Minimal TV: Захист дітей","Охайний екран ТВ із дитячими профілями, лімітами часу та нічним блокуванням.","Minimal TV Launcher перетворює головний екран Android TV і Google TV на спокійний, впорядкований простір для всієї родини. Перемикайтеся між рядками категорій і класичною сіткою, контролюючи перегляд дітей.
 
-ОСНОВНІ ФУНКЦІЇ
+ОСНОВНІ МОЖЛИВОСТІ
 
-• Чистий головний екран: Жодної нав'язливої реклами чи небажаних рекомендацій.
-• Розумні категорії: Впорядковуйте додатки за розділами: Стрімінг, Ігри, Навчання та Інструменти.
-• Ліміт екранного часу: Встановлюйте щоденні обмеження перегляду телевізора для дітей.
-• Режим сну: Автоматичне блокування додатків у нічний час для підтримки здорового режиму.
-• 4-значний батьківський PIN-код: Захист налаштувань та розблокування надійним паролем.
-• Відновлення PIN-коду: Зручне скидання забутого коду через підтвердження електронною поштою.
-• Теми для вітальні: Легке перемикання між Темною (Нічний кінотеатр) та Світлою темами.
-• Повна конфіденційність: Працює офлайн без збору персональних даних чи стеження.
-• Оптимізовано для пульта TV: Зручне керування за допомогою кнопок навігації (D-pad).
+• Чистий головний екран: Швидкий запуск стримінгу, ігор та навчання через рядки категорій, сітку, «Недавні» й миттєвий пошук без зайвого шуму.
+• Мультипрофілі для дітей: Створюйте до 6 профілів зі своїм кольором, денним лімітом, часом сну та індивідуальним списком заблокованих програм.
+• Захист програм і режим навчання: Блокуйте програми батьківським PIN-кодом, обмежуйте окремі застосунки або залишайте лише навчальні в режимі навчання.
+• Ліміти, паузи та бонуси за справи: Окремі ліміти для буднів і вихідних, таймер паузи ТВ та додаткові хвилини за домашні справи чи читання.
+• Вечірнє затемнення й ранковий замок: Лагідне зниження яскравості перед сном із сімейним повідомленням і блокування до ранку.
+• Фоновий годинник для вітальні: Зміщення проти вигоряння OLED, тьмяний нічний режим і родинні нотатки за часом доби.
+• Звіти та локальні копії: Статистика за 7 днів, скидання таймерів програм, експорт CSV чи текстових звітів та локальний JSON-бекап.
+• 4-значний PIN і секретне питання: Автоблокування батьківського режиму та офлайн-відновлення пароля через контрольне питання.
+• 100% офлайн-приватність: Жодної реклами, трекерів чи дозволу на інтернет. Усі дані зберігаються виключно на вашому телевізорі.
 
-Зробіть перегляд телевізора приємним і безпечним із Minimal TV Launcher."
-"ro-RO","Romanian","Minimal TV Launcher & Control","Lansator Android TV curat și rapid, cu control parental integrat.","Minimal TV Launcher oferă un ecran principal curat și fără distrageri pentru Android TV și Google TV. Creat pentru familii, combină simplitatea cu funcții sigure de control parental.
+Зробіть сімейний перегляд ТБ спокійним та безпечним із Minimal TV Launcher."
+"ro-RO","Romanian","Minimal TV: Control Parental","Ecran TV curat cu profiluri copii, limite zilnice și blocare de noapte.","Minimal TV Launcher oferă dispozitivelor Android TV și Google TV un ecran principal calm și bine organizat pentru familie. Comută ușor între Rânduri pe Categorii și Grilă Clasică în timp ce menții echilibrul vizionării pentru copii.
 
-CARACTERISTICI PRINCIPALE
+FUNCȚIONALITĂȚI PRINCIPALE
 
-• Ecran Principal Fără Distrageri: Deschide rapid aplicațiile de streaming și jocuri fără reclame deranjante.
-• Categorii Inteligente: Organizează aplicațiile în Streaming, Jocuri, Educație și Utilitare.
-• Limite Zilnice de Timp la Ecran: Setează timpul zilnic pentru copii. Ecranul se blochează la expirarea timpului.
-• Program pentru Ora de Culcare: Blochează accesul la aplicații noaptea pentru un somn odihnitor.
-• PIN Parental din 4 Cifre: Protejează setările și deblocarea cu un cod PIN de securitate.
-• Recuperare PIN: Resetare facilă a codului PIN prin verificare pe e-mail.
-• Teme pentru Living: Comutare rapidă între Mod Întunecat (Cinema de Noapte) și Mod Luminos.
-• Confidențialitate Garantată: Funcționare offline fără colectare de date personale sau urmărire.
-• Optimizat pentru Telecomandă: Navigare fluidă și precisă cu tastele direcționale D-pad.
+• Ecran Principal Organizat: Deschide rapid aplicații de streaming, educație și jocuri prin rânduri pe categorii, grilă, recente și căutare instantanee.
+• Profiluri Multi-Copil: Creează până la 6 profiluri cu culoare dedicată, limită zilnică, orar de culcare și listă proprie de aplicații blocate.
+• App Guard și Mod Teme: Blochează aplicații cu PIN parental, setează limite per aplicație sau activează Modul Teme pentru conținut educativ.
+• Limite, Pauze și Bonusuri Activități: Separă limitele din timpul săptămânii de weekend, pune pauză cu temporizator și răsplătește lectura sau treburile cu minute extra.
+• Estompare de Seară și Blocare Matinală: Reduce treptat luminozitatea înainte de somn cu mesaje de familie și blochează TV-ul până la ora trezirii.
+• Ceas Ambiental de Living: Protecție OLED împotriva arderii ecranului, mod de noapte discret și note programate dimineața, după-amiaza și seara.
+• Rapoarte și Copii Locale: Analizează grafice pe 7 zile, resetează per aplicație, exportă rapoarte CSV sau text și salvează copii JSON locale.
+• PIN și Întrebare de Siguranță: Protejează setările cu PIN din 4 cifre, blocare automată și recuperare offline prin întrebare secretă.
+• Confidențialitate 100% Offline: Fără reclame, fără urmărire și fără permisiune de internet. Toate datele rămân exclusiv pe televizorul tău.
 
-Bucură-te de o experiență TV organizată și sigură cu Minimal TV Launcher."
-"el-GR","Greek","Minimal TV Launcher & Έλεγχος","Καθαρή αρχική οθόνη Android TV με ενσωματωμένο γονικό έλεγχο.","Το Minimal TV Launcher προσφέρει μια καθαρή και λιτή αρχική οθόνη για συσκευές Android TV και Google TV. Σχεδιασμένο για οικογένειες, συνδυάζει ευκολία και γονικό έλεγχο.
+Adu liniște și organizare în sufragerie cu Minimal TV Launcher."
+"el-GR","Greek","Minimal TV: Γονικός Έλεγχος","Καθαρή αρχική οθόνη TV με προφίλ παιδιών, όρια χρόνου και κλείδωμα ύπνου.","Το Minimal TV Launcher προσφέρει μια ήρεμη, τακτοποιημένη αρχική οθόνη για Android TV και Google TV σχεδιασμένη για οικογένειες. Εναλλάξτε εύκολα μεταξύ σειρών κατηγοριών και κλασικού πλέγματος διατηρώντας ισορροπημένες συνήθειες θέασης.
 
 ΚΥΡΙΑ ΧΑΡΑΚΤΗΡΙΣΤΙΚΑ
 
-• Αρχική Οθόνη Χωρίς Περισπασμούς: Άμεση πρόσβαση σε streaming και παιχνίδια χωρίς διαφημίσεις.
-• Έξυπνες Κατηγορίες: Οργανώστε τις εφαρμογές σε Streaming, Παιχνίδια, Εκπαίδευση και Εργαλεία.
-• Ημερήσια Όρια Χρόνου Οθόνης: Ορίστε ημερήσιο χρόνο χρήσης για τα παιδιά με αυτόματο κλείδωμα.
-• Λειτουργία Ώρας Ύπνου: Περιορίστε τη χρήση εφαρμογών τη νύχτα για καλύτερο ύπνο.
-• 4ψήφιο Γονικό PIN: Προστατέψτε τις ρυθμίσεις και το ξεκλείδωμα με έναν ασφαλή κωδικό.
-• Επαναφορά PIN: Εύκολη επαναφορά κωδικού PIN μέσω επιβεβαίωσης email.
-• Θέματα Σαλονιού: Επιλέξτε ανάμεσα σε Σκούρο Θέμα (Νυχτερινό Σινεμά) και Φωτεινό Θέμα.
-• Πλήρης Ιδιωτικότητα: Λειτουργεί εκτός σύνδεσης χωρίς συλλογή προσωπικών δεδομένων ή καταγραφή.
-• Βελτιστοποιημένο για Τηλεχειριστήριο: Άνετη πλοήγηση με τα βελάκια κατεύθυνσης (D-pad).
+• Οργανωμένη Οθόνη TV: Ανοίξτε εφαρμογές streaming, μάθησης και παιχνιδιών με σειρές κατηγοριών, πλέγμα, πρόσφατα και άμεση αναζήτηση.
+• Πολλαπλά Παιδικά Προφίλ: Δημιουργήστε έως 6 προφίλ με ξεχωριστό χρώμα, ημερήσιο όριο, ωράριο ύπνου και ατομική λίστα αποκλεισμένων εφαρμογών.
+• Προστασία Εφαρμογών & Λειτουργία Μελέτης: Κλειδώστε εφαρμογές με γονικό PIN, ορίστε όρια ανά εφαρμογή ή εμφανίστε μόνο εκπαιδευτικές εφαρμογές.
+• Όρια Οθόνης, Διαλείμματα & Μπόνους: Ξεχωριστά όρια καθημερινών και Σαββατοκύριακου, χρονομετρημένη παύση TV και επιπλέον λεπτά για εργασίες ή διάβασμα.
+• Χαλάρωση Ύπνου & Πρωινό Κλείδωμα: Απαλό χαμήλωμα φωτεινότητας πριν τον ύπνο με οικογενειακά μηνύματα και κλείδωμα έως την ώρα αφύπνισης.
+• Ατμοσφαιρικό Ρολόι Σαλονιού: Προστασία burn-in για OLED, απαλή νυχτερινή λειτουργία και προγραμματισμένες σημειώσεις πρωί, απόγευμα και βράδυ.
+• Αναφορές & Τοπικά Αντίγραφα: Δείτε γραφήματα 7 ημερών, μηδενίστε μετρητές ανά εφαρμογή, εξάγετε CSV ή κείμενο και αποθηκεύστε JSON τοπικά.
+• PIN 4 Ψηφίων & Ερώτηση Ασφαλείας: Αυτόματο κλείδωμα γονέα και τοπική επαναφορά PIN εκτός σύνδεσης με μυστική ερώτηση.
+• 100% Ιδιωτικότητα Εκτός Σύνδεσης: Χωρίς διαφημίσεις, χωρίς παρακολούθηση και χωρίς άδεια διαδικτύου. Όλα παραμένουν μόνο στην τηλεόρασή σας.
 
-Κάντε την τηλεόρασή σας πιο ασφαλή και οργανωμένη με το Minimal TV Launcher."
-"cs-CZ","Czech","Minimal TV Launcher & Kontrola","Přehledný spouštěč pro Android TV s integrovanou rodičovskou kontrolou.","Minimal TV Launcher přináší přehlednou a nerušenou domovskou obrazovku pro Android TV a Google TV. Vytvořeno pro rodiny, které hledají snadné ovládání a spolehlivou rodičovskou kontrolu.
+Απολαύστε ήρεμη και ασφαλή τηλεόραση για όλη την οικογένεια με το Minimal TV Launcher."
+"cs-CZ","Czech","Minimal TV: Rodičovský zámek","Čistá obrazovka TV s dětskými profily, časovými limity a večerním zámkem.","Minimal TV Launcher přináší do vašeho obýváku přehlednou a klidnou domovskou obrazovku pro Android TV a Google TV. Přepínejte mezi řádky kategorií a klasickou mřížkou a mějte dětský čas u obrazovky bezpečně pod kontrolou.
 
 HLAVNÍ FUNKCE
 
-• Obrazovka Bez Rušení: Rychlý přístup ke streamování a hrám bez otravných reklam a sponzorovaných řádků.
-• Chytré Kategorie: Přehledné rozdělení aplikací na Streamování, Hry, Vzdělávání a Nástroje.
-• Denní Limity Času u Obrazovky: Nastavte denní limit pro děti. Po vypršení se obrazovka zamkne.
-• Režim Večerky: Blokujte spouštění aplikací v noci pro zdravý spánek vašich dětí.
-• 4místný Rodičovský PIN: Zabezpečte nastavení a odemykání aplikací bezpečnostním kódem.
-• Obnovení PINu: Snadné a bezpečné obnovení zapomenutého PINu přes ověření e-mailem.
-• Motivy pro Obývací Pokoj: Přepínejte mezi Tmavým režimem (Večerní kino) a Světlým režimem.
-• Ochrana Soukromí: Funguje zcela offline bez sběru osobních údajů a sledování.
-• Optimalizováno pro TV Ovladač: Plynulá a přesná navigace pomocí směrových tlačítek (D-pad).
+• Přehledná domovská obrazovka: Spouštějte streamovací, výukové i herní aplikace přes řádky kategorií, mřížku, nedávné a okamžité vyhledávání.
+• Více dětských profilů: Vytvořte až 6 profilů s vlastní barvou, denním limitem, večerkou a individuálním seznamem blokovaných aplikací.
+• App Guard a Režim učení: Zamkněte aplikace rodičovským PINem, nastavte denní limity pro jednotlivé aplikace nebo povolte jen vzdělávací aplikace.
+• Časové limity, pauzy a odměny: Oddělené limity pro všední dny a víkend, časovaná pauza TV a bonusové minuty za domácí úkoly či čtení.
+• Ztlumení před spaním a ranní zámek: Jemné pohasnutí obrazovky s rodinnou zprávou před večerkou a uzamčení TV až do ranního budíčku.
+• Ambientní hodiny do obýváku: Ochrana proti vypálení OLED, tlumený noční režim a naplánované rodinné poznámky pro ráno, odpoledne a večer.
+• Přehledy a místní zálohy: Sledujte 7denní grafy, resetujte čas u jednotlivých aplikací, exportujte CSV či text a zálohujte nastavení do JSON.
+• 4místný PIN a bezpečnostní otázka: Automatické zamčení rodičovského režimu a bezpečné obnovení PINu offline pomocí tajné otázky.
+• 100% soukromí bez internetu: Žádné reklamy, žádné sledování a žádné oprávnění k internetu. Všechna data zůstávají pouze ve vaší televizi.
 
-Získejte kontrolu a pořádek na své televizi s aplikací Minimal TV Launcher."
-"sv-SE","Swedish","Minimal TV Launcher & Kontroll","Ren och snabb Android TV-startskärm med inbyggd föräldrakontroll.","Minimal TV Launcher ger en ren och distraktionsfri startskärm för Android TV och Google TV. Perfekt anpassad för familjer med smarta verktyg för föräldrakontroll.
+Dopřejte své rodině klidné a bezpečné sledování televize s Minimal TV Launcher."
+"sv-SE","Swedish","Minimal TV: Barnvänligt TV-hem","Ren TV-startskärm med barnprofiler, skärmtidsgränser och läggdagslås.","Minimal TV Launcher ger din Android TV och Google TV en lugn och organiserad startskärm skapad för familjer. Växla enkelt mellan kategorirader och klassiskt rutnät samtidigt som inbyggda föräldrakontroller skapar balanserade TV-vanor.
 
 HUVUDFUNKTIONER
 
-• Distraktionsfri Startskärm: Snabb åtkomst till streaming, spel och utbildning utan irriterande annonser.
-• Smarta Appkategorier: Organisera dina appar i Streaming, Spel, Utbildning och Verktyg.
-• Dagliga Skärmtidsgränser: Sätt en tidsgräns för barnen. Skärmen låses automatiskt när tiden tar slut.
-• Läggdagsläge: Begränsa appanvändning under natten för bättre sömnvanor.
-• 4-Siffrig Föräldra-PIN: Skydda inställningar och tillfällig upplåsning med en säker PIN-kod.
-• Återställning av PIN: Enkel återställning av PIN-koden via e-postverifiering om du glömmer den.
-• Vardagsrumsteman: Växla smidigt mellan Mörkt läge (Kvällsbio) och Ljust läge.
-• Fullständig Integritet: Helt offline-anpassad utan insamling av personuppgifter eller spårning.
-• Optimerad för TV-fjärrkontroll: Smidig navigering med fjärrkontrollens styrkors (D-pad).
+• Ren TV-startskärm: Öppna streaming-, lär- och spelappar via kategorirader, klassiskt rutnät, senast använda och direktsökning utan reklamstörningar.
+• Flera barnprofiler: Skapa upp till 6 barnprofiler med egen färg, daglig skärmtidsbudget, läggdagsschema och individuellt blockerade appar.
+• App Guard & Läxläge: Lås appar med föräldra-PIN, sätt dagliga gränser per app eller visa endast utbildningsappar i Läxläge.
+• Skärmtid, Pauser & Sysslobonus: Använd separata gränser för vardag och helg, pausa TV:n tidsbestämt och belöna sysslor eller läsning med bonusminuter.
+• Nedtoning & Morgonlås: Tona mjukt ned skärmen före läggdags med eget familjemeddelande och håll TV:n låst fram till vald väckningstid.
+• Ambient klockskärm: Skydd mot OLED-inbränning, dämpat nattläge och schemalagda familjenotiser för morgon, eftermiddag och kväll.
+• Rapporter & Lokala säkerhetskopior: Se 7-dagars trender, nollställ enskilda appar, exportera CSV eller text och spara lokal JSON-backup.
+• PIN-kod & Säkerhetsfråga: Skydda inställningar med 4-siffrig PIN, autolås och offlineåterställning via hemlig fråga.
+• 100 % Offline-integritet: Inga annonser, ingen spårning och ingen internetbehörighet. All data stannar enbart på din TV.
 
-Skapa en trygg och stilren TV-miljö för hela familjen med Minimal TV Launcher."
-"hu-HU","Hungarian","Minimal TV Launcher & Védelem","Letisztult Android TV felület beépített szülői felügyelettel.","A Minimal TV Launcher letisztult, zavaró tényezőktől mentes kezdőképernyőt biztosít Android TV és Google TV eszközökhöz. Családok számára készült, megbízható szülői felügyelettel.
+Skapa ett lugnt och tryggt vardagsrum med Minimal TV Launcher."
+"hu-HU","Hungarian","Minimal TV: Szülői TV-indító","Letisztult TV-kezdőképernyő gyerekprofilokkal, időkorláttal és esti zárral.","A Minimal TV Launcher nyugodt, átlátható kezdőképernyőt biztosít Android TV és Google TV készülékére családok számára. Váltson könnyedén a kategóriasorok és a klasszikus rács között, miközben a beépített szülői felügyelet egyensúlyban tartja a tévézést.
 
-FŐBB JELLEMZŐK
+FŐBB FUNKCIÓK
 
-• Zavarmentes Kezdőképernyő: Gyors hozzáférés a streaming és játék alkalmazásokhoz reklámok nélkül.
-• Okos Kategóriák: Rendszerezze alkalmazásait Streaming, Játékok, Oktatás és Eszközök szerint.
-• Napi Képernyőidő Korlátok: Állítson be napi időkorlátot a gyerekeknek; lejáratkor a képernyő zárolódik.
-• Lefekvési Idő Mód: Blokkolja az alkalmazások indítását éjszaka a pihentető alvás érdekében.
-• 4-Jegyű Szülői PIN Kód: Védje a beállításokat és a feloldást biztonságos PIN kóddal.
-• PIN Visszaállítás: Biztonságos és egyszerű PIN visszaállítás e-mailes ellenőrzéssel.
-• Nappali Témák: Váltson könnyedén a Sötét Mód (Éjszakai Mozi) és a Világos Mód között.
-• Teljes Adatvédelem: Teljesen offline működés. Nem gyűjt és nem továbbít személyes adatokat.
-• Távirányítóra Optimalizálva: Kényelmes és pontos navigáció a TV távirányító iránygombjaival (D-pad).
+• Letisztult TV-kezdőlap: Nyissa meg gyorsan a streaming-, tanuló- és játékalkalmazásokat kategóriasorokból, rácsból, a legutóbbiak közül vagy azonnali kereséssel.
+• Több gyerekprofil: Hozzon létre akár 6 profilt saját színnel, napi kerettel, lefekvési renddel és gyerekenként eltérő blokkolt alkalmazáslistával.
+• App Guard és Tanulás mód: Zárolja az alkalmazásokat szülői PIN-nel, állítson be alkalmazásonkénti napi korlátot, vagy jelenítsen meg csak oktatóappokat.
+• Képernyőidő, Szünet és Bónuszpercek: Külön hétköznapi és hétvégi korlátok, időzített TV-szünet, valamint plusz percek házimunkáért vagy olvasásért.
+• Esti halványítás és Reggeli zár: Lefekvés előtt lágyan sötétíti a képernyőt egyedi üzenettel, reggel pedig a beállított ébredési óráig zárva tart.
+• Nappali készenléti óra: OLED beégés elleni eltolással, tompított éjszakai móddal és napszakhoz kötött családi üzenőtáblával.
+• Jelentések és Helyi mentés: 7 napos grafikonok, alkalmazásonkénti nullázás, CSV és szöveges export, valamint helyi JSON biztonsági mentés.
+• 4 jegyű PIN és Biztonsági kérdés: Automatikus visszazárás és offline PIN-visszaállítás titkos kérdéssel.
+• 100% Offline adatvédelem: Nincsenek hirdetések, nincs követés, és internetengedélyt sem kér. Minden adat kizárólag a TV-n marad.
 
-Tegye egyszerűvé és biztonságossá a tévézést a Minimal TV Launcher segítségével."
-"da-DK","Danish","Minimal TV Launcher & Kontrol","Enkel og hurtig Android TV-starter med integreret forældrekontrol.","Minimal TV Launcher giver en overskuelig og distraktionsfri startskærm til Android TV og Google TV. Skabt til familier med fokus på enkelhed og tryg forældrekontrol.
+Teremtsen nyugodt és biztonságos családi tévézést a Minimal TV Launcherrel."
+"da-DK","Danish","Minimal TV: Børnevenlig TV","Ren TV-startskærm med børneprofiler, skærmtidsgrænser og sengetidslås.","Minimal TV Launcher giver dit Android TV og Google TV en rolig og overskuelig startskærm skabt til familier. Skift frit mellem kategorirækker og klassisk gitter, mens indbygget forældrekontrol skaber sunde skærmvaner.
 
-NØGLEFUNKTIONER
+HOVEDFUNKTIONER
 
-• Distraktionsfri Startskærm: Få hurtig adgang til streaming, spil og læringsapps uden reklamer.
-• Intelligente Kategorier: Organiser nemt dine apps i Streaming, Spil, Læring og Værktøjer.
-• Daglige Skærmtidsgrænser: Sæt daglige tidsgrænser for børnene. Skærmen låser automatisk, når tiden er gået.
-• Sengetidstilstand: Bloker adgang til apps om natten for at støtte gode sovevaner.
-• 4-Cifret Forældre-PIN: Beskyt indstillinger og oplåsning med en sikker PIN-kode.
-• PIN-Gendannelse: Nulstil nemt og sikkert din PIN-kode via e-mailbekræftelse.
-• Stuetemaer: Skift mellem Mørk Tilstand (Aftenbiograf) og Lys Tilstand.
-• Fuld Databeskyttelse: Fungerer 100% offline uden indsamling af personlige data eller sporing.
-• Optimeret til Fjernbetjening: Hurtig og præcis styring med fjernbetjeningens piletaster (D-pad).
+• Overskuelig TV-startskærm: Åbn streaming-, lærings- og spilapps via kategorirækker, klassisk gitter, senest brugte og øjeblikkelig søgning.
+• Flere børneprofiler: Opret op til 6 børneprofiler med egen farve, daglig skærmtidsgrænse, sengetidsplan og individuelle blokerede apps.
+• App Guard & Lektietilstand: Lås apps med forældre-PIN, sæt daglige grænser pr. app, eller vis kun læringsapps i Lektietilstand.
+• Skærmtid, Pauser & Pligtbonus: Adskil hverdags- og weekendgrænser, sæt TV'et på tidsindstillet pause, og giv bonusminutter for pligter eller læsning.
+• Nedtoning & Morgenlås: Dæmp skærmen blidt før sengetid med familiebesked, og hold TV'et låst indtil det valgte morgenvækningstidspunkt.
+• Ambient stueur: OLED-beskyttelse mod fastbrænding, dæmpet nattilstand og planlagte familiebeskeder til morgen, eftermiddag og aften.
+• Rapporter & Lokal backup: Følg 7-dages statistik, nulstil enkelte apps, eksporter CSV- eller tekstrapporter, og gem lokal JSON-backup.
+• 4-cifret PIN & Sikkerhedsspørgsmål: Automatisk lås og offline PIN-nulstilling via hemmeligt spørgsmål.
+• 100 % Offline privatliv: Ingen reklamer, ingen sporing og ingen internettilladelse. Alle data forbliver udelukkende på dit TV.
 
-Gør stuen mere overskuelig og børnevenlig med Minimal TV Launcher."
-"fi-FI","Finnish","Minimal TV Launcher & Hallinta","Selkeä Android TV -aloitusnäyttö sisäänrakennetulla lapsilukolla.","Minimal TV Launcher tarjoaa selkeän ja häiriöttömän aloitusnäytön Android TV- ja Google TV -laitteille. Suunniteltu perheille, yhdistäen helppokäyttöisyyden ja luotettavan lapsilukon.
+Få en rolig og tryg TV-oplevelse i stuen med Minimal TV Launcher."
+"fi-FI","Finnish","Minimal TV: Lasten TV-koti","Selkeä TV-aloitusnäyttö lapsiprofiileilla, ruutuaikarajoilla ja nukkumislukolla.","Minimal TV Launcher tuo Android TV- ja Google TV -laitteeseesi rauhallisen ja selkeän perhekäyttöön suunnitellun aloitusnäytön. Vaihda vaivattomasti kategoriarivien ja klassisen ruudukon välillä samalla kun vanhempien hallinta pitää ruutuajan tasapainossa.
 
 TÄRKEIMMÄT OMINAISUUDET
 
-• Häiriötön Aloitusnäyttö: Nopea pääsy suoratoisto- ja pelisovelluksiin ilman häiritseviä mainoksia.
-• Älykäs Sovellusjaottelu: Järjestä sovellukset suoratoiston, pelien, oppimisen ja työkalujen mukaan.
-• Päivittäiset Ruutuaikarajat: Aseta lapsille päivittäinen aikaraja, jonka jälkeen näyttö lukittuu automaattisesti.
-• Nukkumaanmenotila: Estä sovellusten käyttö yöaikaan terveellisten unirutiinien tueksi.
-• 4-Numeroinen Vanhemman PIN: Suojaa asetukset ja lukituksen avaus turvallisella koodilla.
-• PIN-koodin Palautus: Helppo ja turvallinen PIN-koodin nollaus sähköpostivahvistuksella.
-• Olohuoneen Teemat: Vaihda vaivattomasti Tumman tilan (Yöelokuvat) ja Vaalean tilan välillä.
-• Täysi Yksityisyys: Toimii täysin paikallisesti ilman henkilötietojen keräämistä tai seurantaa.
-• Kaukosäädinoptimoitu: Sujuva ja tarkka navigointi television kaukosäätimen suuntanäppäimillä (D-pad).
+• Selkeä TV-aloitusnäyttö: Avaa suoratoisto-, oppimis- ja pelisovellukset kategoriariveistä, ruudukosta, viimeksi käytetyistä tai pikahaulla ilman mainosmelua.
+• Useita lapsiprofiileja: Luo jopa 6 profiilia omalla värillä, päivärajalla, nukkumaanmenoajalla ja lapsikohtaisesti estetyillä sovelluksilla.
+• App Guard & Läksytila: Lukitse sovelluksia vanhemman PIN-koodilla, aseta sovelluskohtaisia päivärajoja tai näytä vain opetussovellukset.
+• Ruutuaika, Tauot & Askarebonus: Erota arki- ja viikonloppurajat, ajasta TV-taukoja ja palkitse askareista tai lukemisesta lisäminuuteilla.
+• Iltahimmennys & Aamulukko: Himmentää ruudun lempeästi ennen unta perheviestin kera ja pitää TV:n lukittuna aamun heräämisaikaan saakka.
+• Olohuoneen lepokello: OLED-kiinnipalamissuoja, himmeä yötila sekä ajastetut perhemuistiinpanot aamuun, iltapäivään ja iltaan.
+• Raportit & Paikalliset varmuuskopiot: Tarkastele 7 päivän trendiä, nollaa yksittäisiä sovelluksia, vie CSV- tai tekstiraportti ja tallenna JSON-varmuuskopio.
+• 4-numeroinen PIN & Turvakysymys: Automaattinen lukitus ja verkkoriippumaton PIN-palautus salaisella kysymyksellä.
+• 100 % Offline-yksityisyys: Ei mainoksia, ei seurantaa eikä verkkolupaa. Kaikki tiedot pysyvät ainoastaan televisiossasi.
 
-Tuo selkeyttä ja turvallisuutta television katseluun Minimal TV Launcherilla."
-"no-NO","Norwegian","Minimal TV Launcher & Kontroll","Enkel og rask Android TV-startskjerm med innebygd foreldrekontroll.","Minimal TV Launcher gir en ren og distrasjonsfri startskjerm for Android TV og Google TV. Tilpasset for barnefamilier med trygg og fleksibel foreldrekontroll.
+Tuo rauhaa ja selkeyttä perheen olohuoneeseen Minimal TV Launcherilla."
+"no-NO","Norwegian","Minimal TV: Barnevennlig TV","Ryddig TV-startskjerm med barneprofiler, skjermtidsgrenser og leggetidslås.","Minimal TV Launcher gir Android TV og Google TV en rolig og ryddig startskjerm laget for familier. Veksle sømløst mellom kategorirader og klassisk rutenett mens innebygd foreldrekontroll sikrer balansert TV-bruk.
 
 HOVEDFUNKSJONER
 
-• Distrasjonsfri Startskjerm: Rask tilgang til strømmeapper og spill uten forstyrrende annonser.
-• Smarte Appkategorier: Organiser appene dine i Strømming, Spill, Læring og Verktøy.
-• Daglige Skjermtidsgrenser: Sett daglige tidsgrenser for barna. Skjermen låses når tiden er brukt opp.
-• Leggetidsmodus: Begrens apptilgang om natten for å sikre gode søvnrutiner.
-• 4-Sifret Foreldre-PIN: Sikre innstillinger og opplåsing med en hemmelig PIN-kode.
-• Enkel PIN-Gjenoppretting: Tilbakestill PIN-koden trygt via e-postbekreftelse hvis du glemmer den.
-• Stuetemaer: Bytt enkelt mellom Mørk Modus (Kino) og Lys Modus.
-• Fullt Personvern: Kjører 100% lokalt offline uten innsamling av personopplysninger eller sporing.
-• Optimalisert for TV-Fjernkontroll: Rask og nøyaktig navigasjon med fjernkontrollens piltaster (D-pad).
+• Ryddig TV-startskjerm: Åpne strømme-, lærings- og spillapper via kategorirader, klassisk rutenett, sist brukt og øyeblikkelig søk uten forstyrrelser.
+• Flere barneprofiler: Opprett opptil 6 barneprofiler med egen farge, daglig grense, leggetidsplan og egen liste over blokkerte apper.
+• App Guard & Leksemodus: Lås apper med foreldre-PIN, sett daglige grenser per app, eller vis kun læringsapper i Leksemodus.
+• Skjermtid, Pauser & Gjøremålbonus: Skill mellom hverdags- og helgegrenser, sett TV på tidsbestemt pause, og belønn gjøremål eller lesing med ekstra minutter.
+• Neddimming & Morgenlås: Demper skjermen gradvis før leggetid med familienotat og holder TV-en låst frem til valgt morgentidspunkt.
+• Ambient stueklokke: OLED-beskyttelse mot innbrenning, dempet nattmodus og planlagte familienotater for morgen, ettermiddag og kveld.
+• Rapporter & Lokal sikkerhetskopi: Se 7-dagers statistikk, nullstill enkeltapper, eksporter CSV eller tekst og lagre lokal JSON-kopi.
+• 4-sifret PIN & Sikkerhetsspørsmål: Automatisk lås og frakoblet tilbakestilling av PIN med hemmelig spørsmål.
+• 100 % Frakoblet personvern: Ingen reklame, ingen sporing og ingen internettilgang. Alle data blir værende kun på din TV.
 
-Gjør TV-opplevelsen enkel og familievennlig med Minimal TV Launcher."
-"ms-MY","Malay","Minimal TV Launcher & Kawalan","Pelancar Android TV bersih dan pantas dengan kawalan ibu bapa terbina.","Minimal TV Launcher menawarkan skrin utama yang kemas dan bebas gangguan untuk Android TV dan Google TV. Direka khas untuk keluarga dengan ciri kawalan ibu bapa yang lengkap.
+Skap en trygg og rolig TV-opplevelse i stuen med Minimal TV Launcher."
+"ms-MY","Malay","Minimal TV: Kawalan Anak","Skrin utama TV bersih dengan profil anak, had masa skrin dan kunci tidur.","Minimal TV Launcher membawakan skrin utama yang tenang dan tersusun untuk Android TV dan Google TV keluarga anda. Tukar antara Baris Kategori dan Grid Klasik dengan mudah sambil mengawal tabiat tontonan kanak-kanak.
 
 CIRI-CIRI UTAMA
 
-• Skrin Utama Bebas Iklan: Akses pantas ke aplikasi penstriman, permainan dan pembelajaran tanpa gangguan iklan.
-• Kategori Aplikasi Pintar: Susun aplikasi mengikut Penstriman, Permainan, Pendidikan dan Alatan.
-• Had Masa Skrin Harian: Tetapkan had masa tontonan harian untuk anak-anak dengan kunci automatik.
-• Mod Waktu Tidur: Sekat akses aplikasi pada waktu malam untuk menjaga waktu tidur yang teratur.
-• PIN Ibu Bapa 4 Digit: Lindungi tetapan dan buka kunci sementara dengan kod PIN selamat.
-• Pemulihan PIN Mudah: Tetapkan semula PIN ibu bapa dengan mudah melalui pengesahan e-mel.
-• Tema Ruang Tamu: Bertukar antara Mod Gelap (Pawagam Malam) dan Mod Cerah dengan mudah.
-• Privasi Terjamin: Berfungsi sepenuhnya di luar talian tanpa pengumpulan data peribadi atau penjejakan.
-• Dioptimumkan untuk Alat Kawalan TV: Navigasi lancar menggunakan butang arah (D-pad) alat kawalan jauh.
+• Skrin Utama Tersusun: Buka aplikasi penstriman, pendidikan dan permainan melalui baris kategori, grid klasik, baru digunakan dan carian pantas.
+• Berbilang Profil Anak: Cipta sehingga 6 profil anak dengan warna avatar, had harian, jadual waktu tidur dan senarai aplikasi disekat tersendiri.
+• Pengawal Aplikasi & Mod Belajar: Kunci aplikasi dengan PIN ibu bapa, tetapkan had harian per aplikasi atau paparkan aplikasi pendidikan sahaja.
+• Had Masa, Rehat & Bonus Tugas: Asingkan had hari biasa dan hujung minggu, jeda TV mengikut masa dan beri minit bonus untuk tugas atau membaca.
+• Malapkan Sebelum Tidur & Kunci Pagi: Malapkan skrin secara lembut sebelum tidur dengan mesej keluarga dan kekal berkunci hingga waktu bangun pagi.
+• Jam Ambien Ruang Tamu: Perlindungan hanyut OLED, mod malam redup dan nota keluarga berjadual untuk pagi, petang dan malam.
+• Laporan & Sandaran Tempatan: Pantau carta 7 hari, set semula setiap aplikasi, eksport CSV atau ringkasan teks serta sandaran JSON tempatan.
+• PIN 4 Digit & Soalan Keselamatan: Kunci automatik dan pemulihan PIN luar talian menggunakan soalan rahsia ibu bapa.
+• Privasi Luar Talian 100%: Tiada iklan, tiada penjejakan dan tiada kebenaran internet. Semua data kekal pada TV anda sahaja.
 
-Jadikan pengalaman menonton TV lebih teratur dan selamat dengan Minimal TV Launcher."
-"fil-PH","Filipino","Minimal TV Launcher & Kontrol","Malinis na Android TV launcher na may built-in na parental control.","Ang Minimal TV Launcher ay nagbibigay ng malinis at maayos na home screen para sa Android TV at Google TV. Ginawa para sa pamilya na may kumpletong parental controls.
+Jadikan hiburan ruang tamu lebih selamat dan teratur dengan Minimal TV Launcher."
+"fil-PH","Filipino","Minimal TV: Gabay sa Bata","Maayos na TV home screen na may mga profile ng bata, limit, at bedtime lock.","Nagbibigay ang Minimal TV Launcher ng payapa at maayos na home screen para sa Android TV at Google TV ng pamilya. Lumipat sa pagitan ng Category Rows at Classic Grid habang pinapanatiling balanse ang panonood ng mga bata.
 
 MGA PANGUNAHING TAMPOK
 
-• Maayos na Home Screen: Mabilis na buksan ang mga paboritong streaming at laro nang walang nakakainis na ads.
-• Matalinong Kategorya: Ayusin ang mga app sa Streaming, Laro, Edukasyon, at Tools.
-• Limitasyon sa Screen Time: Magtakda ng oras sa panonood ng TV para sa mga bata na may awtomatikong lock.
-• Bedtime Schedule Mode: I-lock ang mga app sa oras ng pagtulog sa gabi upang mapanatili ang tamang tulog.
-• 4-Digit Parental PIN: Protektahan ang mga setting at pag-unlock gamit ang secure na PIN code.
-• Pagbawi ng PIN: Madaling i-reset ang PIN sa pamamagitan ng email verification kapag nakalimutan.
-• Mga Tema sa Sala: Lumipat sa pagitan ng Dark Mode (Night Cinema) at Light Mode.
-• Garantisadong Pribasiya: Gumagana nang offline nang walang pangongolekta ng personal na impormasyon.
-• Angkop sa TV Remote: Maayos at mabilis na navigation gamit ang D-pad ng TV remote control.
+• Maayos na TV Home: Buksan ang mga streaming, learning, at game app sa pamamagitan ng category rows, classic grid, recently used, at mabilisang paghahanap.
+• Maraming Profile ng Bata: Gumawa ng hanggang 6 na profile na may sariling kulay, arawang limitasyon, oras ng pagtulog, at listahan ng mga naka-block na app.
+• App Guard at Homework Mode: I-lock ang mga app gamit ang parent PIN, magtakda ng limit bawat app, o ipakita lamang ang mga educational app.
+• Screen Time, Pahinga at Bonus sa Gawain: Ihiwalay ang limit sa weekday at weekend, i-pause ang TV nang may timer, at magbigay ng dagdag minuto sa mga gawaing-bahay o pagbabasa.
+• Pagdilim Bago Matulog at Morning Lock: Dahan-dahang pinadadilim ang screen bago matulog kasama ang mensahe ng pamilya at naka-lock hanggang oras ng paggising.
+• Ambient Idle Clock sa Sala: May OLED burn-in drift protection, dim night mode, at nakaiskedyul na paalala para sa umaga, hapon, at gabi.
+• Mga Ulat at Lokal na Backup: Tingnan ang 7-araw na chart, i-reset ang bawat app, mag-export ng CSV o text report, at mag-save ng lokal na JSON backup.
+• 4-Digit PIN at Security Question: May auto-lock at offline na pag-reset ng PIN gamit ang lihim na tanong ng magulang.
+• 100% Offline na Pribasiya: Walang ads, walang tracking, at hindi humihingi ng internet permission. Mananatili lamang sa TV ang lahat ng data.
 
-Gawing mas maayos at ligtas ang panonood ng TV gamit ang Minimal TV Launcher."
+Gawing ligtas at kalmado ang panonood ng pamilya gamit ang Minimal TV Launcher."
