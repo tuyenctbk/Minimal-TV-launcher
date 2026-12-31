@@ -408,4 +408,16 @@
     <string name="report_last_7_days">Sidste 7 dage:</string>
     <string name="report_app_usage_limit_item">%1$s: %2$dm / %3$dm grænse</string>
     <string name="report_most_launched">Mest åbnede apps:</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Opdatering tilgængelig</string>
+    <string name="in_app_update_available_desc">En nyere version er klar på Google Play.</string>
+    <string name="in_app_update_btn_update">Opdater nu</string>
+    <string name="in_app_update_downloading">Downloader opdatering…</string>
+    <string name="in_app_update_downloading_progress">Downloader opdatering (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Opdatering klar til installation</string>
+    <string name="in_app_update_ready_desc">Genstart appen for at fuldføre opdateringen.</string>
+    <string name="in_app_update_btn_restart">Genstart</string>
+    <string name="in_app_update_btn_dismiss">Afvis</string>
+    <string name="in_app_update_installing">Installerer opdatering…</string>
 </resources>

@@ -408,4 +408,16 @@
     <string name="report_last_7_days">Τελευταίες 7 ημέρες:</string>
     <string name="report_app_usage_limit_item">%1$s: %2$dλ / όριο %3$dλ</string>
     <string name="report_most_launched">Πιο συχνές εφαρμογές:</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Διαθέσιμη ενημέρωση</string>
+    <string name="in_app_update_available_desc">Μια νεότερη έκδοση είναι έτοιμη στο Google Play.</string>
+    <string name="in_app_update_btn_update">Ενημέρωση τώρα</string>
+    <string name="in_app_update_downloading">Λήψη ενημέρωσης…</string>
+    <string name="in_app_update_downloading_progress">Λήψη ενημέρωσης (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Ενημέρωση έτοιμη για εγκατάσταση</string>
+    <string name="in_app_update_ready_desc">Επανεκκινήστε την εφαρμογή για να ολοκληρωθεί η ενημέρωση.</string>
+    <string name="in_app_update_btn_restart">Επανεκκίνηση</string>
+    <string name="in_app_update_btn_dismiss">Παράβλεψη</string>
+    <string name="in_app_update_installing">Εγκατάσταση ενημέρωσης…</string>
 </resources>

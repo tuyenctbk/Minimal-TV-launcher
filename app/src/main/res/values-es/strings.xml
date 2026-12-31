@@ -408,4 +408,16 @@
     <string name="report_last_7_days">Últimos 7 días:</string>
     <string name="report_app_usage_limit_item">%1$s: %2$dm / límite de %3$dm</string>
     <string name="report_most_launched">Aplicaciones más abiertas:</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Actualización disponible</string>
+    <string name="in_app_update_available_desc">Hay una nueva versión disponible en Google Play.</string>
+    <string name="in_app_update_btn_update">Actualizar ahora</string>
+    <string name="in_app_update_downloading">Descargando actualización…</string>
+    <string name="in_app_update_downloading_progress">Descargando actualización (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Actualización lista para instalar</string>
+    <string name="in_app_update_ready_desc">Reinicia la aplicación para completar la actualización.</string>
+    <string name="in_app_update_btn_restart">Reiniciar</string>
+    <string name="in_app_update_btn_dismiss">Cerrar</string>
+    <string name="in_app_update_installing">Instalando actualización…</string>
 </resources>

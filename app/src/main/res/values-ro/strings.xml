@@ -408,4 +408,16 @@
     <string name="report_last_7_days">Ultimele 7 zile:</string>
     <string name="report_app_usage_limit_item">%1$s: %2$dm / limită %3$dm</string>
     <string name="report_most_launched">Cele mai deschise aplicații:</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Actualizare disponibilă</string>
+    <string name="in_app_update_available_desc">O versiune mai nouă este disponibilă pe Google Play.</string>
+    <string name="in_app_update_btn_update">Actualizează acum</string>
+    <string name="in_app_update_downloading">Se descarcă actualizarea…</string>
+    <string name="in_app_update_downloading_progress">Se descarcă actualizarea (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Actualizare gata de instalare</string>
+    <string name="in_app_update_ready_desc">Repornește aplicația pentru a finaliza actualizarea.</string>
+    <string name="in_app_update_btn_restart">Repornește</string>
+    <string name="in_app_update_btn_dismiss">Închide</string>
+    <string name="in_app_update_installing">Se instalează actualizarea…</string>
 </resources>

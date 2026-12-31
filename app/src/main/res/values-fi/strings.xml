@@ -408,4 +408,16 @@
     <string name="report_last_7_days">Viimeiset 7 päivää:</string>
     <string name="report_app_usage_limit_item">%1$s: %2$dm / %3$dm raja</string>
     <string name="report_most_launched">Eniten avatut sovellukset:</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Päivitys saatavilla</string>
+    <string name="in_app_update_available_desc">Uudempi versio on saatavilla Google Play -kaupassa.</string>
+    <string name="in_app_update_btn_update">Päivitä nyt</string>
+    <string name="in_app_update_downloading">Ladataan päivitystä…</string>
+    <string name="in_app_update_downloading_progress">Ladataan päivitystä (%1$d %%)…</string>
+    <string name="in_app_update_ready_title">Päivitys valmis asennettavaksi</string>
+    <string name="in_app_update_ready_desc">Viimeistele päivitys käynnistämällä sovellus uudelleen.</string>
+    <string name="in_app_update_btn_restart">Käynnistä uudelleen</string>
+    <string name="in_app_update_btn_dismiss">Sulje</string>
+    <string name="in_app_update_installing">Asennetaan päivitystä…</string>
 </resources>

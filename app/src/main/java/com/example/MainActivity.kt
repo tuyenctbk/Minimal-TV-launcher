@@ -1,5 +1,9 @@
 package com.example
 
+import androidx.activity.result.contract.ActivityResultContracts
+import com.example.update.InAppUpdateController
+import com.example.update.InAppUpdateHost
+
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -65,6 +69,14 @@ import com.example.ui.theme.MyApplicationTheme
 import kotlinx.coroutines.delay
 
 class MainActivity : ComponentActivity() {
+    private lateinit var inAppUpdateController: InAppUpdateController
+
+    private val inAppUpdateLauncher = registerForActivityResult(
+        ActivityResultContracts.StartIntentSenderForResult()
+    ) { result ->
+        inAppUpdateController.handleActivityResult(result.resultCode)
+    }
+
 
     private lateinit var repository: LauncherRepository
     private lateinit var viewModel: LauncherViewModel
@@ -72,6 +84,10 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        inAppUpdateController = InAppUpdateController(this).also {
+            it.attach(inAppUpdateLauncher)
+        }
+        inAppUpdateController.checkForUpdates(manual = false, autoLaunchFlow = true)
         enableEdgeToEdge()
 
         // 1. Obtain singleton Room Database instance
@@ -111,6 +127,8 @@ class MainActivity : ComponentActivity() {
         ContextCompat.registerReceiver(this, receiver, filter, ContextCompat.RECEIVER_EXPORTED)
 
         setContent {
+            InAppUpdateHost(controller = inAppUpdateController) {
+
             val themeMode by viewModel.themeMode.collectAsState()
             val accentTheme by viewModel.accentTheme.collectAsState()
             val uiState by viewModel.uiState.collectAsState()
@@ -143,6 +161,8 @@ class MainActivity : ComponentActivity() {
                     }
                 }
             }
+        
+            }
         }
     }
 
@@ -156,6 +176,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.resumeStalledUpdateIfNeeded()
         if (::viewModel.isInitialized) {
             viewModel.onReturnedToLauncher()
             viewModel.refreshApps()
@@ -163,6 +184,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onDestroy() {
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onDestroy()
         super.onDestroy()
         packageChangeReceiver?.let {
             try {
@@ -170,6 +192,16 @@ class MainActivity : ComponentActivity() {
             } catch (_: Exception) {
             }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onStart()
+    }
+
+    override fun onStop() {
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onStop()
+        super.onStop()
     }
 }
 

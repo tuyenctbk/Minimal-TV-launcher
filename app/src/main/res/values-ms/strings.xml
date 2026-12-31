@@ -408,4 +408,16 @@
     <string name="report_last_7_days">7 Hari Lepas:</string>
     <string name="report_app_usage_limit_item">%1$s: %2$dm / had %3$dm</string>
     <string name="report_most_launched">Aplikasi Paling Kerap Dibuka:</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Kemas Kini Tersedia</string>
+    <string name="in_app_update_available_desc">Versi lebih baharu telah sedia di Google Play.</string>
+    <string name="in_app_update_btn_update">Kemas Kini Sekarang</string>
+    <string name="in_app_update_downloading">Memuat turun kemas kini…</string>
+    <string name="in_app_update_downloading_progress">Memuat turun kemas kini (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Kemas Kini Sedia Dipasang</string>
+    <string name="in_app_update_ready_desc">Mulakan semula aplikasi untuk melengkapkan kemas kini.</string>
+    <string name="in_app_update_btn_restart">Mulakan Semula</string>
+    <string name="in_app_update_btn_dismiss">Tutup</string>
+    <string name="in_app_update_installing">Memasang kemas kini…</string>
 </resources>

@@ -408,4 +408,16 @@
     <string name="report_last_7_days">Senaste 7 dagarna:</string>
     <string name="report_app_usage_limit_item">%1$s: %2$dm / gräns %3$dm</string>
     <string name="report_most_launched">Mest startade appar:</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Uppdatering tillgänglig</string>
+    <string name="in_app_update_available_desc">En nyare version finns tillgänglig på Google Play.</string>
+    <string name="in_app_update_btn_update">Uppdatera nu</string>
+    <string name="in_app_update_downloading">Laddar ner uppdatering…</string>
+    <string name="in_app_update_downloading_progress">Laddar ner uppdatering (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Uppdatering redo att installeras</string>
+    <string name="in_app_update_ready_desc">Starta om appen för att slutföra uppdateringen.</string>
+    <string name="in_app_update_btn_restart">Starta om</string>
+    <string name="in_app_update_btn_dismiss">Avfärda</string>
+    <string name="in_app_update_installing">Installerar uppdatering…</string>
 </resources>

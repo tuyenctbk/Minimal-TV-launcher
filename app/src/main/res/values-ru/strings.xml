@@ -408,4 +408,16 @@
     <string name="report_last_7_days">Последние 7 дней:</string>
     <string name="report_app_usage_limit_item">%1$s: %2$dм / лимит %3$dм</string>
     <string name="report_most_launched">Чаще всего запускаемые приложения:</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Доступно обновление</string>
+    <string name="in_app_update_available_desc">Новая версия доступна в Google Play.</string>
+    <string name="in_app_update_btn_update">Обновить сейчас</string>
+    <string name="in_app_update_downloading">Загрузка обновления…</string>
+    <string name="in_app_update_downloading_progress">Загрузка обновления (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Обновление готово к установке</string>
+    <string name="in_app_update_ready_desc">Перезапустите приложение, чтобы завершить обновление.</string>
+    <string name="in_app_update_btn_restart">Перезапустить</string>
+    <string name="in_app_update_btn_dismiss">Закрыть</string>
+    <string name="in_app_update_installing">Установка обновления…</string>
 </resources>

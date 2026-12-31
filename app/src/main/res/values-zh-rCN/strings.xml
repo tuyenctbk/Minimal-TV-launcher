@@ -408,4 +408,16 @@
     <string name="report_last_7_days">最近 7 天:</string>
     <string name="report_app_usage_limit_item">%1$s: %2$d分 / 限额 %3$d分</string>
     <string name="report_most_launched">最常打开的应用:</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">有可用更新</string>
+    <string name="in_app_update_available_desc">Google Play 上有新版本可用。</string>
+    <string name="in_app_update_btn_update">立即更新</string>
+    <string name="in_app_update_downloading">正在下载更新…</string>
+    <string name="in_app_update_downloading_progress">正在下载更新 (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">更新已准备好安装</string>
+    <string name="in_app_update_ready_desc">重启应用以完成更新。</string>
+    <string name="in_app_update_btn_restart">重启</string>
+    <string name="in_app_update_btn_dismiss">关闭</string>
+    <string name="in_app_update_installing">正在安装更新…</string>
 </resources>

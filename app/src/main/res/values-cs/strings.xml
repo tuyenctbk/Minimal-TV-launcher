@@ -408,4 +408,16 @@
     <string name="report_last_7_days">Posledních 7 dní:</string>
     <string name="report_app_usage_limit_item">%1$s: %2$dm / limit %3$dm</string>
     <string name="report_most_launched">Nejčastěji spouštěné aplikace:</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Je dostupná aktualizace</string>
+    <string name="in_app_update_available_desc">Na Google Play je připravena novější verze.</string>
+    <string name="in_app_update_btn_update">Aktualizovat</string>
+    <string name="in_app_update_downloading">Stahování aktualizace…</string>
+    <string name="in_app_update_downloading_progress">Stahování aktualizace (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Aktualizace je připravena k instalaci</string>
+    <string name="in_app_update_ready_desc">Restartujte aplikaci pro dokončení aktualizace.</string>
+    <string name="in_app_update_btn_restart">Restartovat</string>
+    <string name="in_app_update_btn_dismiss">Zavřít</string>
+    <string name="in_app_update_installing">Instalace aktualizace…</string>
 </resources>
