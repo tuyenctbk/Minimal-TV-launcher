@@ -28,8 +28,8 @@ android {
     applicationId = "com.aistudio.tvlauncher.kidsprotect"
     minSdk = 24
     targetSdk = 36
-    versionCode = 18
-    versionName = "2.7"
+    versionCode = 19
+    versionName = "2.8"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -82,6 +82,7 @@ googleServices { missingGoogleServicesStrategy = MissingGoogleServicesStrategy.W
 // Some unused dependencies are commented out below instead of being removed.
 // This makes it easy to add them back in the future if needed.
 dependencies {
+    implementation(libs.android.billing.ktx)
     implementation(libs.play.review)
     implementation(libs.play.review.ktx)
     implementation(libs.play.app.update)
